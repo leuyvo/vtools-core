@@ -1,0 +1,2955 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Process" xml:space="preserve">
+    <value>Xử lý</value>
+  </data>
+  <data name="Execute" xml:space="preserve">
+    <value>Thực thi</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Đặt lại</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="Input" xml:space="preserve">
+    <value>Đầu vào</value>
+  </data>
+  <data name="Result" xml:space="preserve">
+    <value>Kết quả</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>Tiếng Anh</value>
+  </data>
+  <data name="Vietnamese" xml:space="preserve">
+    <value>Tiếng Việt</value>
+  </data>
+  <data name="Tool1_Title" xml:space="preserve">
+    <value>Tool 1 - Example Tool / Công cụ 1 - Công cụ mẫu</value>
+  </data>
+  <data name="Tool1_Header" xml:space="preserve">
+    <value>Tool 1 / Công cụ 1</value>
+  </data>
+  <data name="Tool1_Description" xml:space="preserve">
+    <value>Ví dụ Tool 1 cho logic nghiệp vụ phức tạp (MVVM + RevitHandler)</value>
+  </data>
+  <data name="Tool1_InputHint" xml:space="preserve">
+    <value>Ví dụ: Tên công việc|priority=high|risk=medium|effort=3</value>
+  </data>
+  <data name="Tool1_ResultsPlaceholder" xml:space="preserve">
+    <value>Kết quả sẽ xuất hiện ở đây</value>
+  </data>
+  <data name="Tool1_BusinessLogicScenario" xml:space="preserve">
+    <value>Kịch bản logic nghiệp vụ phức tạp</value>
+  </data>
+  <data name="Tool1_DecisionDetails" xml:space="preserve">
+    <value>Chi tiết quyết định:</value>
+  </data>
+  <data name="Tool1_Warnings" xml:space="preserve">
+    <value>Cảnh báo:</value>
+  </data>
+  <data name="Formwork_Title" xml:space="preserve">
+    <value>Quản lý Coffa</value>
+  </data>
+  <data name="Formwork_Description" xml:space="preserve">
+    <value>Phân tích các tường, sàn và cấu kiện kết cấu đã chọn để tính khối lượng coffa.</value>
+  </data>
+  <data name="Formwork_SelectedElements" xml:space="preserve">
+    <value>Cấu kiện đã chọn</value>
+  </data>
+  <data name="Formwork_TotalArea" xml:space="preserve">
+    <value>Tổng diện tích Coffa</value>
+  </data>
+  <data name="Formwork_TotalVolume" xml:space="preserve">
+    <value>Tổng thể tích</value>
+  </data>
+  <data name="Formwork_AnalyzeSelection" xml:space="preserve">
+    <value>Phân tích lựa chọn</value>
+  </data>
+  <data name="Formwork_SelectAndAnalyze" xml:space="preserve">
+    <value>Chọn các cấu kiện kết cấu và nhấn Phân tích.</value>
+  </data>
+  <data name="Formwork_ClearedResults" xml:space="preserve">
+    <value>Đã xóa kết quả. Chọn cấu kiện và phân tích lại.</value>
+  </data>
+  <data name="Formwork_RevitContextRequired" xml:space="preserve">
+    <value>Cần ngữ cảnh Revit để phân tích coffa.</value>
+  </data>
+  <data name="Formwork_ColumnID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Formwork_ColumnCategory" xml:space="preserve">
+    <value>Loại</value>
+  </data>
+  <data name="Formwork_ColumnName" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="Formwork_ColumnArea" xml:space="preserve">
+    <value>Diện tích (m²)</value>
+  </data>
+  <data name="Formwork_ColumnVolume" xml:space="preserve">
+    <value>Thể tích (m³)</value>
+  </data>
+  <data name="App_TabName" xml:space="preserve">
+    <value>VTools v4</value>
+  </data>
+  <data name="App_PanelName" xml:space="preserve">
+    <value>Công cụ</value>
+  </data>
+  <data name="App_Tool1Name" xml:space="preserve">
+    <value>Tool 1 / Công cụ 1</value>
+  </data>
+  <data name="App_Tool1Tooltip" xml:space="preserve">
+    <value>Công cụ mẫu thứ nhất sử dụng mô hình MVVM</value>
+  </data>
+  <data name="App_FormworkManagerName" xml:space="preserve">
+    <value>Quản lý Coffa</value>
+  </data>
+  <data name="App_FormworkManagerTooltip" xml:space="preserve">
+    <value>Tính cốp pha cho các đối tượng: sàn, dầm, cột, vách, móng.</value>
+  </data>
+  <data name="App_InitError" xml:space="preserve">
+    <value>Không thể khởi tạo VTools v4: {0}</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Tiến trình</value>
+  </data>
+  <data name="Progress_Message" xml:space="preserve">
+    <value>Đang xử lý, vui lòng đợi...</value>
+  </data>
+  <data name="Progress_Cancelling" xml:space="preserve">
+    <value>Đang hủy...</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Tool1_Progress_GettingRevitInfo" xml:space="preserve">
+    <value>Đang lấy thông tin tài liệu Revit...</value>
+  </data>
+  <data name="Tool1_Progress_ProcessingAdapter" xml:space="preserve">
+    <value>Đang xử lý với adapter Revit...</value>
+  </data>
+  <data name="Tool1_Progress_Complete" xml:space="preserve">
+    <value>Hoàn thành!</value>
+  </data>
+  <data name="Formwork_ColumnOriginalFormworkArea" xml:space="preserve">
+    <value>DT gốc (m²)</value>
+  </data>
+  <data name="Formwork_ColumnIntersectionArea" xml:space="preserve">
+    <value>DT giao (m²)</value>
+  </data>
+  <data name="Formwork_ColumnFormworkArea" xml:space="preserve">
+    <value>DT ván khuôn (m²)</value>
+  </data>
+  <data name="Formwork_Ratio" xml:space="preserve">
+    <value>Hệ số TT/DT</value>
+  </data>
+  <data name="Formwork_AnalysisCompleted" xml:space="preserve">
+    <value>Đã tính toán xong.</value>
+  </data>
+  <data name="Formwork_SaveToParameters" xml:space="preserve">
+    <value>Lưu Vào Parameter</value>
+  </data>
+  <data name="Formwork_ParameterLabel" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="Formwork_MaterialLabel" xml:space="preserve">
+    <value>Vật liệu</value>
+  </data>
+  <data name="Formwork_ErrorCountLabel" xml:space="preserve">
+    <value>Số lỗi: </value>
+  </data>
+  <data name="Formwork_ParameterToolTip" xml:space="preserve">
+    <value>Chọn tham số để áp dụng cho các đối tượng đã lấy</value>
+  </data>
+  <data name="Formwork_MaterialToolTip" xml:space="preserve">
+    <value>Chọn vật liệu để tính diện tích giao nhau</value>
+  </data>
+  <data name="Formwork_TabFloor" xml:space="preserve">
+    <value>Sàn</value>
+  </data>
+  <data name="Formwork_TabBeam" xml:space="preserve">
+    <value>Dầm</value>
+  </data>
+  <data name="Formwork_TabColumn" xml:space="preserve">
+    <value>Cột</value>
+  </data>
+  <data name="Formwork_TabWall" xml:space="preserve">
+    <value>Tường</value>
+  </data>
+  <data name="Formwork_TabFoundation" xml:space="preserve">
+    <value>Móng</value>
+  </data>
+  <data name="Formwork_TabReport" xml:space="preserve">
+    <value>Báo cáo</value>
+  </data>
+  <data name="Formwork_ReportRefresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="Formwork_ReportOpenLog" xml:space="preserve">
+    <value>Mở nhật ký</value>
+  </data>
+  <data name="Formwork_ReportOpenFolder" xml:space="preserve">
+    <value>Mở thư mục</value>
+  </data>
+  <data name="RetrieveSelection" xml:space="preserve">
+    <value>Lấy đối tượng đang chọn</value>
+  </data>
+  <data name="Formwork_NoNewElementsSelected" xml:space="preserve">
+    <value>Không có đối tượng nào mới.</value>
+  </data>
+  <data name="_CancelByUser" xml:space="preserve">
+    <value>Thao tác đã được bạn hủy bỏ</value>
+  </data>
+  <data name="_ProcessingElementId" xml:space="preserve">
+    <value>Đang phân tích đối tượng có ID</value>
+  </data>
+  <data name="_CanNotComputeSolid" xml:space="preserve">
+    <value>Không thể tính toán hình học đối tượng này</value>
+  </data>
+  <data name="Formwork_IntersectionsFailedToCompute" xml:space="preserve">
+    <value>{0}/{1} tiếp xúc không tính được</value>
+  </data>
+  <data name="_NoValidElementToAnalyze" xml:space="preserve">
+    <value>Không có đối tượng nào hợp lệ để tính toán.</value>
+  </data>
+  <data name="_CanNotSaveChanges" xml:space="preserve">
+    <value>Không thể lưu thay đổi!</value>
+  </data>
+  <data name="_CanNotSaveToParameters" xml:space="preserve">
+    <value>Không thể lưu giá trị vào parameter!</value>
+  </data>
+  <data name="_NoActiveDocument" xml:space="preserve">
+    <value>Không có document nào đang hoạt động.</value>
+  </data>
+  <data name="_ElementNotFound" xml:space="preserve">
+    <value>Không tìm thấy đối tượng.</value>
+  </data>
+  <data name="_ErrorDuringAnalysis" xml:space="preserve">
+    <value>Gặp lỗi trong khi tính toán</value>
+  </data>
+  <data name="Formwork_PleaseSelectValidElements" xml:space="preserve">
+    <value>Vui lòng chọn đúng đối tượng: Sàn, dầm, cột, vách, móng.</value>
+  </data>
+  <data name="_SelectedElementId" xml:space="preserve">
+    <value>ID của đối tượng được chọn</value>
+  </data>
+  <data name="App_FormworkManagerName_Line1" xml:space="preserve">
+    <value>Tính toán</value>
+  </data>
+  <data name="App_FormworkManagerName_Line2" xml:space="preserve">
+    <value>Cốp pha</value>
+  </data>
+  <data name="App_FormworkPanelName" xml:space="preserve">
+    <value>Cốp pha</value>
+  </data>
+  <data name="BeamViewSection_ApplyTemplate" xml:space="preserve">
+    <value>Áp dụng mẫu khung nhìn</value>
+  </data>
+  <data name="BeamViewSection_BeamID" xml:space="preserve">
+    <value>ID dầm</value>
+  </data>
+  <data name="BeamViewSection_Beams" xml:space="preserve">
+    <value>Dầm</value>
+  </data>
+  <data name="BeamViewSection_BottomMm" xml:space="preserve">
+    <value>Dưới (mm)</value>
+  </data>
+  <data name="BeamViewSection_CreateDimensions" xml:space="preserve">
+    <value>Tạo kích thước</value>
+  </data>
+  <data name="BeamViewSection_CreateHorizontalSections" xml:space="preserve">
+    <value>Tạo các mặt cắt ngang</value>
+  </data>
+  <data name="BeamViewSection_CreateVerticalSection" xml:space="preserve">
+    <value>Tạo mặt cắt dọc</value>
+  </data>
+  <data name="BeamViewSection_Delete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="BeamViewSection_Family" xml:space="preserve">
+    <value>Họ</value>
+  </data>
+  <data name="BeamViewSection_FarClipMm" xml:space="preserve">
+    <value>Giới hạn cắt xa (mm)</value>
+  </data>
+  <data name="BeamViewSection_HorizontalSection" xml:space="preserve">
+    <value>Mặt cắt ngang</value>
+  </data>
+  <data name="BeamViewSection_Insert" xml:space="preserve">
+    <value>Chèn</value>
+  </data>
+  <data name="BeamViewSection_LeftMm" xml:space="preserve">
+    <value>Trái (mm)</value>
+  </data>
+  <data name="BeamViewSection_Length" xml:space="preserve">
+    <value>Chiều dài</value>
+  </data>
+  <data name="BeamViewSection_Logs" xml:space="preserve">
+    <value>Nhật ký</value>
+  </data>
+  <data name="BeamViewSection_NewProfile" xml:space="preserve">
+    <value>Cấu hình mới</value>
+  </data>
+  <data name="BeamViewSection_OpenFile" xml:space="preserve">
+    <value>Mở tệp</value>
+  </data>
+  <data name="BeamViewSection_PickBeams" xml:space="preserve">
+    <value>Chọn dầm</value>
+  </data>
+  <data name="BeamViewSection_Profile" xml:space="preserve">
+    <value>Cấu hình</value>
+  </data>
+  <data name="BeamViewSection_Profiles" xml:space="preserve">
+    <value>Cấu hình</value>
+  </data>
+  <data name="BeamViewSection_RightMm" xml:space="preserve">
+    <value>Phải (mm)</value>
+  </data>
+  <data name="BeamViewSection_SaveProfile" xml:space="preserve">
+    <value>Lưu cấu hình</value>
+  </data>
+  <data name="BeamViewSection_SectionType" xml:space="preserve">
+    <value>Kiểu mặt cắt</value>
+  </data>
+  <data name="BeamViewSection_ShowElement" xml:space="preserve">
+    <value>Hiển thị phần tử</value>
+  </data>
+  <data name="BeamViewSection_Title" xml:space="preserve">
+    <value>Mặt cắt dầm</value>
+  </data>
+  <data name="BeamViewSection_TopMm" xml:space="preserve">
+    <value>Trên (mm)</value>
+  </data>
+  <data name="BeamViewSection_VerticalSection" xml:space="preserve">
+    <value>Mặt cắt dọc</value>
+  </data>
+  <data name="BeamViewSection_ViewName" xml:space="preserve">
+    <value>Tên khung nhìn</value>
+  </data>
+  <data name="BeamViewSection_Views" xml:space="preserve">
+    <value>Khung nhìn</value>
+  </data>
+  <data name="CatchChanges_BaselineFile" xml:space="preserve">
+    <value>Tệp đối chiếu</value>
+  </data>
+  <data name="CatchChanges_Captured" xml:space="preserve">
+    <value>Đã chụp</value>
+  </data>
+  <data name="CatchChanges_Compare" xml:space="preserve">
+    <value>So sánh</value>
+  </data>
+  <data name="CatchChanges_CreateColored3DReviewView" xml:space="preserve">
+    <value>Tạo khung nhìn 3D tô màu để kiểm tra</value>
+  </data>
+  <data name="CatchChanges_Current" xml:space="preserve">
+    <value>Hiện tại</value>
+  </data>
+  <data name="CatchChanges_Deleted" xml:space="preserve">
+    <value>Đã xóa</value>
+  </data>
+  <data name="CatchChanges_Description" xml:space="preserve">
+    <value>Chụp trạng thái mô hình, so sánh thay đổi và tạo khung nhìn 3D tô màu để kiểm tra.</value>
+  </data>
+  <data name="CatchChanges_Location" xml:space="preserve">
+    <value>Vị trí</value>
+  </data>
+  <data name="CatchChanges_Log" xml:space="preserve">
+    <value>Nhật ký</value>
+  </data>
+  <data name="CatchChanges_Old" xml:space="preserve">
+    <value>Cũ</value>
+  </data>
+  <data name="CatchChanges_Parameter" xml:space="preserve">
+    <value>Tham số</value>
+  </data>
+  <data name="CatchChanges_SavePath" xml:space="preserve">
+    <value>Đường dẫn lưu</value>
+  </data>
+  <data name="CatchChanges_SaveSnapshot" xml:space="preserve">
+    <value>Lưu bản chụp</value>
+  </data>
+  <data name="CatchChanges_Size" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="CatchChanges_Snapshot" xml:space="preserve">
+    <value>Bản chụp</value>
+  </data>
+  <data name="CatchChanges_SnapshotName" xml:space="preserve">
+    <value>Tên bản chụp</value>
+  </data>
+  <data name="CatchChanges_Title" xml:space="preserve">
+    <value>Phát hiện thay đổi</value>
+  </data>
+  <data name="CatchChanges_ZoomDeleted" xml:space="preserve">
+    <value>Phóng tới vị trí đã xóa</value>
+  </data>
+  <data name="Common_Apply" xml:space="preserve">
+    <value>Áp dụng</value>
+  </data>
+  <data name="Common_Area" xml:space="preserve">
+    <value>Diện tích</value>
+  </data>
+  <data name="Common_AreaM2" xml:space="preserve">
+    <value>Diện tích (m²)</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Duyệt</value>
+  </data>
+  <data name="Common_By" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Common_Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Common_Code" xml:space="preserve">
+    <value>Mã</value>
+  </data>
+  <data name="Common_Created" xml:space="preserve">
+    <value>Đã tạo</value>
+  </data>
+  <data name="Common_Document" xml:space="preserve">
+    <value>Tài liệu</value>
+  </data>
+  <data name="Common_Element" xml:space="preserve">
+    <value>Phần tử</value>
+  </data>
+  <data name="Common_ElementID" xml:space="preserve">
+    <value>ID phần tử</value>
+  </data>
+  <data name="Common_Elements" xml:space="preserve">
+    <value>Phần tử</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Xuất</value>
+  </data>
+  <data name="Common_GetSelected" xml:space="preserve">
+    <value>Lấy phần tử đang chọn</value>
+  </data>
+  <data name="Common_Host" xml:space="preserve">
+    <value>Phần tử chủ</value>
+  </data>
+  <data name="Common_Issues" xml:space="preserve">
+    <value>Vấn đề</value>
+  </data>
+  <data name="Common_Level" xml:space="preserve">
+    <value>Cao độ</value>
+  </data>
+  <data name="Common_Links" xml:space="preserve">
+    <value>Liên kết</value>
+  </data>
+  <data name="Common_Message" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="Common_New" xml:space="preserve">
+    <value>Mới</value>
+  </data>
+  <data name="Common_Options" xml:space="preserve">
+    <value>Tùy chọn</value>
+  </data>
+  <data name="Common_Parameters" xml:space="preserve">
+    <value>Tham số</value>
+  </data>
+  <data name="Common_Pick" xml:space="preserve">
+    <value>Chọn</value>
+  </data>
+  <data name="Common_PickElements" xml:space="preserve">
+    <value>Chọn phần tử</value>
+  </data>
+  <data name="Common_PickModel" xml:space="preserve">
+    <value>Chọn trong mô hình</value>
+  </data>
+  <data name="Common_Processed" xml:space="preserve">
+    <value>Đã xử lý</value>
+  </data>
+  <data name="Common_Reports" xml:space="preserve">
+    <value>Báo cáo</value>
+  </data>
+  <data name="Common_Room" xml:space="preserve">
+    <value>Phòng</value>
+  </data>
+  <data name="Common_Run" xml:space="preserve">
+    <value>Chạy</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>Đã chọn</value>
+  </data>
+  <data name="Common_Selection" xml:space="preserve">
+    <value>Phần tử đang chọn</value>
+  </data>
+  <data name="Common_Show" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="Common_Source" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Common_Type" xml:space="preserve">
+    <value>Loại</value>
+  </data>
+  <data name="Common_Updated" xml:space="preserve">
+    <value>Đã cập nhật</value>
+  </data>
+  <data name="Common_Walls" xml:space="preserve">
+    <value>Tường</value>
+  </data>
+  <data name="CopyParameter_AddPair" xml:space="preserve">
+    <value>Thêm cặp</value>
+  </data>
+  <data name="CopyParameter_CheckAll" xml:space="preserve">
+    <value>Chọn tất cả</value>
+  </data>
+  <data name="CopyParameter_Copied" xml:space="preserve">
+    <value>Đã sao chép</value>
+  </data>
+  <data name="CopyParameter_Destination" xml:space="preserve">
+    <value>Đích</value>
+  </data>
+  <data name="CopyParameter_Pairs" xml:space="preserve">
+    <value>Cặp tham số</value>
+  </data>
+  <data name="CopyParameter_RemovePair" xml:space="preserve">
+    <value>Xóa cặp</value>
+  </data>
+  <data name="CopyParameter_Title" xml:space="preserve">
+    <value>Sao chép tham số</value>
+  </data>
+  <data name="CreateTiles_0OrLessThanFromHeightDisablesUpperClipping" xml:space="preserve">
+    <value>Nhập 0 hoặc giá trị thấp hơn chiều cao bắt đầu để bỏ giới hạn cắt phía trên.</value>
+  </data>
+  <data name="CreateTiles_AllByType" xml:space="preserve">
+    <value>Tất cả theo kiểu</value>
+  </data>
+  <data name="CreateTiles_Description" xml:space="preserve">
+    <value>Chọn gạch nguồn, đặt gạch khởi đầu nếu cần, rồi tạo các viên gạch DirectShape.</value>
+  </data>
+  <data name="CreateTiles_DimensionLabel" xml:space="preserve">
+    <value>Kích thước: </value>
+  </data>
+  <data name="CreateTiles_EnabledSourceTilesSuffix" xml:space="preserve">
+    <value> viên gạch nguồn được chọn</value>
+  </data>
+  <data name="CreateTiles_IssuesSuffix" xml:space="preserve">
+    <value> vấn đề</value>
+  </data>
+  <data name="CreateTiles_LoadSample" xml:space="preserve">
+    <value>Nạp mẫu</value>
+  </data>
+  <data name="CreateTiles_PickRoomFloor" xml:space="preserve">
+    <value>Chọn phòng/sàn</value>
+  </data>
+  <data name="CreateTiles_Place" xml:space="preserve">
+    <value>Đặt</value>
+  </data>
+  <data name="CreateTiles_PlaceAdd" xml:space="preserve">
+    <value>Đặt và thêm</value>
+  </data>
+  <data name="CreateTiles_PlaceStarterTiles" xml:space="preserve">
+    <value>Đặt gạch khởi đầu</value>
+  </data>
+  <data name="CreateTiles_PositioningTiles" xml:space="preserve">
+    <value>Gạch định vị</value>
+  </data>
+  <data name="CreateTiles_Results" xml:space="preserve">
+    <value>Kết quả</value>
+  </data>
+  <data name="CreateTiles_ResultsStep" xml:space="preserve">
+    <value>3 Kết quả</value>
+  </data>
+  <data name="CreateTiles_Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="CreateTiles_ShowElements" xml:space="preserve">
+    <value>Hiển thị phần tử</value>
+  </data>
+  <data name="CreateTiles_SourceTilesStep" xml:space="preserve">
+    <value>1 Gạch nguồn</value>
+  </data>
+  <data name="CreateTiles_Staggered" xml:space="preserve">
+    <value>So le</value>
+  </data>
+  <data name="CreateTiles_StarterTilesStep" xml:space="preserve">
+    <value>2 Gạch khởi đầu</value>
+  </data>
+  <data name="CreateTiles_TileFamily" xml:space="preserve">
+    <value>Họ gạch</value>
+  </data>
+  <data name="CreateTiles_TileType" xml:space="preserve">
+    <value>Kiểu gạch</value>
+  </data>
+  <data name="CreateTiles_TileTypeColumn" xml:space="preserve">
+    <value>Kiểu gạch</value>
+  </data>
+  <data name="CreateTiles_Title" xml:space="preserve">
+    <value>Tạo gạch ốp lát</value>
+  </data>
+  <data name="CreateTiles_Use" xml:space="preserve">
+    <value>Dùng</value>
+  </data>
+  <data name="CreateTiles_UseAll" xml:space="preserve">
+    <value>Dùng tất cả</value>
+  </data>
+  <data name="CreateTiles_UseNone" xml:space="preserve">
+    <value>Bỏ chọn tất cả</value>
+  </data>
+  <data name="CreateTiles_UseThisOnlyWhenTheModelDoesNotAlreadyHavePositioningTiles" xml:space="preserve">
+    <value>Chỉ dùng khi mô hình chưa có gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_WallFromHeight" xml:space="preserve">
+    <value>Chiều cao bắt đầu ốp</value>
+  </data>
+  <data name="CreateTiles_WallToHeight" xml:space="preserve">
+    <value>Chiều cao kết thúc ốp</value>
+  </data>
+  <data name="CreateTiles_WillCreate" xml:space="preserve">
+    <value>Sẽ tạo</value>
+  </data>
+  <data name="Excavation_BackfillColor" xml:space="preserve">
+    <value>Màu khối lấp</value>
+  </data>
+  <data name="Excavation_BackfillLabel" xml:space="preserve">
+    <value>Lấp đất: </value>
+  </data>
+  <data name="Excavation_BackfillVolume" xml:space="preserve">
+    <value>Khối lấp</value>
+  </data>
+  <data name="Excavation_Description" xml:space="preserve">
+    <value>Tạo khối DirectShape đào và lấp đất từ bề mặt địa hình và vùng sàn/khối.</value>
+  </data>
+  <data name="Excavation_ExcavationColor" xml:space="preserve">
+    <value>Màu khối đào</value>
+  </data>
+  <data name="Excavation_ExcavationLabel" xml:space="preserve">
+    <value>Đào đất: </value>
+  </data>
+  <data name="Excavation_ExcavationVolume" xml:space="preserve">
+    <value>Khối đào</value>
+  </data>
+  <data name="Excavation_OutputVolumes" xml:space="preserve">
+    <value>Khối đầu ra</value>
+  </data>
+  <data name="Excavation_Title" xml:space="preserve">
+    <value>Đào đất</value>
+  </data>
+  <data name="Excavation_Topos" xml:space="preserve">
+    <value>Địa hình</value>
+  </data>
+  <data name="Excavation_Zones" xml:space="preserve">
+    <value>Vùng</value>
+  </data>
+  <data name="ExportToExcel_Border" xml:space="preserve">
+    <value>Đường viền</value>
+  </data>
+  <data name="ExportToExcel_CombineSchedulesIntoOneFile" xml:space="preserve">
+    <value>Gộp các bảng thống kê vào một tệp</value>
+  </data>
+  <data name="ExportToExcel_ContentBackground" xml:space="preserve">
+    <value>Nền nội dung</value>
+  </data>
+  <data name="ExportToExcel_ContentText" xml:space="preserve">
+    <value>Chữ nội dung</value>
+  </data>
+  <data name="ExportToExcel_Down" xml:space="preserve">
+    <value>Xuống</value>
+  </data>
+  <data name="ExportToExcel_FromElements" xml:space="preserve">
+    <value>Từ phần tử</value>
+  </data>
+  <data name="ExportToExcel_FromSchedule" xml:space="preserve">
+    <value>Từ bảng thống kê</value>
+  </data>
+  <data name="ExportToExcel_FromSchedules" xml:space="preserve">
+    <value>Từ bảng thống kê</value>
+  </data>
+  <data name="ExportToExcel_HeaderBackground" xml:space="preserve">
+    <value>Nền tiêu đề cột</value>
+  </data>
+  <data name="ExportToExcel_HeaderText" xml:space="preserve">
+    <value>Chữ tiêu đề cột</value>
+  </data>
+  <data name="ExportToExcel_IncludeElementID" xml:space="preserve">
+    <value>Kèm ID phần tử</value>
+  </data>
+  <data name="ExportToExcel_LoadSchedules" xml:space="preserve">
+    <value>Nạp bảng thống kê</value>
+  </data>
+  <data name="ExportToExcel_ResetOptions" xml:space="preserve">
+    <value>Đặt lại tùy chọn</value>
+  </data>
+  <data name="ExportToExcel_Schedules" xml:space="preserve">
+    <value>Bảng thống kê</value>
+  </data>
+  <data name="ExportToExcel_SelectVisible" xml:space="preserve">
+    <value>Chọn mục đang hiển thị</value>
+  </data>
+  <data name="ExportToExcel_SelectedSchedulesAreExportedWithVisibleFieldsAndBodyRows" xml:space="preserve">
+    <value>Bảng thống kê đã chọn được xuất cùng các trường hiển thị và các dòng dữ liệu.</value>
+  </data>
+  <data name="ExportToExcel_Title" xml:space="preserve">
+    <value>Xuất sang Excel</value>
+  </data>
+  <data name="ExportToExcel_TitleBackground" xml:space="preserve">
+    <value>Nền tiêu đề bảng</value>
+  </data>
+  <data name="ExportToExcel_TitleText" xml:space="preserve">
+    <value>Chữ tiêu đề bảng</value>
+  </data>
+  <data name="ExportToExcel_Up" xml:space="preserve">
+    <value>Lên</value>
+  </data>
+  <data name="GridGet_ElementSelection" xml:space="preserve">
+    <value>Chọn phần tử</value>
+  </data>
+  <data name="GridGet_FirstDirection" xml:space="preserve">
+    <value>Hướng thứ nhất</value>
+  </data>
+  <data name="GridGet_GridDistance" xml:space="preserve">
+    <value>Khoảng cách đến trục</value>
+  </data>
+  <data name="GridGet_GridLocation" xml:space="preserve">
+    <value>Vị trí theo trục</value>
+  </data>
+  <data name="GridGet_Grids" xml:space="preserve">
+    <value>Trục</value>
+  </data>
+  <data name="GridGet_SecondDirection" xml:space="preserve">
+    <value>Hướng thứ hai</value>
+  </data>
+  <data name="GridGet_Title" xml:space="preserve">
+    <value>Xác định vị trí theo lưới trục</value>
+  </data>
+  <data name="MassByZone_AllCategories" xml:space="preserve">
+    <value>Tất cả danh mục</value>
+  </data>
+  <data name="MassByZone_ApplyToAllElements" xml:space="preserve">
+    <value>Áp dụng cho mọi phần tử</value>
+  </data>
+  <data name="MassByZone_Categories" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="MassByZone_CategoryLabel" xml:space="preserve">
+    <value>Danh mục: </value>
+  </data>
+  <data name="MassByZone_ClearElements" xml:space="preserve">
+    <value>Xóa danh sách phần tử</value>
+  </data>
+  <data name="MassByZone_ClearZones" xml:space="preserve">
+    <value>Xóa danh sách vùng</value>
+  </data>
+  <data name="MassByZone_CopyFromElementParameters" xml:space="preserve">
+    <value>Sao chép tham số từ phần tử</value>
+  </data>
+  <data name="MassByZone_CopyFromZone" xml:space="preserve">
+    <value>Sao chép từ vùng</value>
+  </data>
+  <data name="MassByZone_CreateAsGenericModel" xml:space="preserve">
+    <value>Tạo dưới dạng Generic Model</value>
+  </data>
+  <data name="MassByZone_Description" xml:space="preserve">
+    <value>Chia phần tử từ các tệp liên kết Revit theo vùng khối.</value>
+  </data>
+  <data name="MassByZone_ElementsLabel" xml:space="preserve">
+    <value>Phần tử:</value>
+  </data>
+  <data name="MassByZone_PickZones" xml:space="preserve">
+    <value>Chọn vùng</value>
+  </data>
+  <data name="MassByZone_RUNDIVISION" xml:space="preserve">
+    <value>CHIA THEO VÙNG</value>
+  </data>
+  <data name="MassByZone_RefreshLinks" xml:space="preserve">
+    <value>Làm mới liên kết</value>
+  </data>
+  <data name="MassByZone_RevitLinkedFiles" xml:space="preserve">
+    <value>Tệp liên kết Revit</value>
+  </data>
+  <data name="MassByZone_SelectedZones" xml:space="preserve">
+    <value>Vùng đã chọn</value>
+  </data>
+  <data name="MassByZone_Title" xml:space="preserve">
+    <value>Chia phần tử theo vùng khối</value>
+  </data>
+  <data name="MassByZone_ZonesLabel" xml:space="preserve">
+    <value>Vùng:</value>
+  </data>
+  <data name="ModellingFormwork_ColumnSplitOffset" xml:space="preserve">
+    <value>Độ lệch mặt chia cột</value>
+  </data>
+  <data name="ModellingFormwork_CopyAll" xml:space="preserve">
+    <value>Sao chép tất cả</value>
+  </data>
+  <data name="ModellingFormwork_CopyParametersLabel" xml:space="preserve">
+    <value>Sao chép tham số</value>
+  </data>
+  <data name="ModellingFormwork_Description" xml:space="preserve">
+    <value>Tạo ván khuôn DirectShape từ các phần tử kết cấu liên kết đã chọn.</value>
+  </data>
+  <data name="ModellingFormwork_ExportCSV" xml:space="preserve">
+    <value>Xuất CSV</value>
+  </data>
+  <data name="ModellingFormwork_IgnoreBeamBottom" xml:space="preserve">
+    <value>Bỏ qua đáy dầm</value>
+  </data>
+  <data name="ModellingFormwork_IgnoreFloorBottom" xml:space="preserve">
+    <value>Bỏ qua đáy sàn</value>
+  </data>
+  <data name="ModellingFormwork_LinkElement" xml:space="preserve">
+    <value>Phần tử liên kết</value>
+  </data>
+  <data name="ModellingFormwork_PickLinks" xml:space="preserve">
+    <value>Chọn phần tử liên kết</value>
+  </data>
+  <data name="ModellingFormwork_SeparateColumnBodyHead" xml:space="preserve">
+    <value>Tách thân và đầu cột</value>
+  </data>
+  <data name="ModellingFormwork_SeparateSidesBottom" xml:space="preserve">
+    <value>Tách mặt bên và mặt đáy</value>
+  </data>
+  <data name="ModellingFormwork_Thickness" xml:space="preserve">
+    <value>Chiều dày</value>
+  </data>
+  <data name="ModellingFormwork_Title" xml:space="preserve">
+    <value>Dựng mô hình ván khuôn</value>
+  </data>
+  <data name="OffsetWall_AutoDisjoinJoins" xml:space="preserve">
+    <value>Tự động tách liên kết</value>
+  </data>
+  <data name="OffsetWall_BaseOffset" xml:space="preserve">
+    <value>Độ lệch chân</value>
+  </data>
+  <data name="OffsetWall_Calculation" xml:space="preserve">
+    <value>Tính toán</value>
+  </data>
+  <data name="OffsetWall_CurrentModel" xml:space="preserve">
+    <value>Mô hình hiện tại</value>
+  </data>
+  <data name="OffsetWall_DeepChecking" xml:space="preserve">
+    <value>Kiểm tra chi tiết</value>
+  </data>
+  <data name="OffsetWall_EditWallProfile" xml:space="preserve">
+    <value>Chỉnh biên dạng tường</value>
+  </data>
+  <data name="OffsetWall_LinkedModels" xml:space="preserve">
+    <value>Mô hình liên kết</value>
+  </data>
+  <data name="OffsetWall_Mode" xml:space="preserve">
+    <value>Chế độ</value>
+  </data>
+  <data name="OffsetWall_PickWalls" xml:space="preserve">
+    <value>Chọn tường trong mô hình</value>
+  </data>
+  <data name="OffsetWall_ProcessedLabel" xml:space="preserve">
+    <value>Đã xử lý: </value>
+  </data>
+  <data name="OffsetWall_SelectedLabel" xml:space="preserve">
+    <value>Đã chọn: </value>
+  </data>
+  <data name="OffsetWall_SelectedReport" xml:space="preserve">
+    <value>Báo cáo đã chọn</value>
+  </data>
+  <data name="OffsetWall_SkipModifiedTopOffset" xml:space="preserve">
+    <value>Bỏ qua độ lệch đỉnh đã sửa</value>
+  </data>
+  <data name="OffsetWall_Sources" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="OffsetWall_Title" xml:space="preserve">
+    <value>Điều chỉnh độ lệch tường</value>
+  </data>
+  <data name="OffsetWall_TopOffset" xml:space="preserve">
+    <value>Độ lệch đỉnh</value>
+  </data>
+  <data name="OffsetWall_TopOffsetAddition" xml:space="preserve">
+    <value>Độ lệch đỉnh cộng thêm</value>
+  </data>
+  <data name="OffsetWall_WallHandling" xml:space="preserve">
+    <value>Xử lý tường</value>
+  </data>
+  <data name="OffsetWall_WallSelection" xml:space="preserve">
+    <value>Chọn tường</value>
+  </data>
+  <data name="PropertySelection_AND" xml:space="preserve">
+    <value>VÀ</value>
+  </data>
+  <data name="PropertySelection_CheckedFilterValues" xml:space="preserve">
+    <value>Giá trị lọc đã đánh dấu</value>
+  </data>
+  <data name="PropertySelection_CurrentRevitSelection" xml:space="preserve">
+    <value>Phần tử đang chọn trong Revit</value>
+  </data>
+  <data name="PropertySelection_Description" xml:space="preserve">
+    <value>Lọc phần tử đang chọn hoặc tất cả phần tử mô hình trong khung nhìn hiện hành theo danh mục và giá trị tham số.</value>
+  </data>
+  <data name="PropertySelection_LogicalOperator" xml:space="preserve">
+    <value>Toán tử logic:</value>
+  </data>
+  <data name="PropertySelection_OR" xml:space="preserve">
+    <value>HOẶC</value>
+  </data>
+  <data name="PropertySelection_SelectedElements" xml:space="preserve">
+    <value>Phần tử đã chọn</value>
+  </data>
+  <data name="PropertySelection_SelectedValues" xml:space="preserve">
+    <value>Giá trị đã chọn</value>
+  </data>
+  <data name="PropertySelection_ShowSelected" xml:space="preserve">
+    <value>Hiển thị phần tử đã chọn</value>
+  </data>
+  <data name="PropertySelection_SourceElements" xml:space="preserve">
+    <value>Phần tử nguồn</value>
+  </data>
+  <data name="PropertySelection_Title" xml:space="preserve">
+    <value>Chọn theo thuộc tính</value>
+  </data>
+  <data name="ShadedOnPlane_GroundLevel" xml:space="preserve">
+    <value>Cao độ mặt đất</value>
+  </data>
+  <data name="ShadedOnPlane_Link" xml:space="preserve">
+    <value>Liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_LinkedElements" xml:space="preserve">
+    <value>Phần tử liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_LinkedID" xml:space="preserve">
+    <value>ID liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_Model" xml:space="preserve">
+    <value>Mô hình</value>
+  </data>
+  <data name="ShadedOnPlane_ModelElements" xml:space="preserve">
+    <value>Phần tử mô hình</value>
+  </data>
+  <data name="ShadedOnPlane_PickLink" xml:space="preserve">
+    <value>Chọn phần tử liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_Title" xml:space="preserve">
+    <value>Chiếu bóng lên mặt phẳng</value>
+  </data>
+  <data name="Tool1_ThreadId" xml:space="preserve">
+    <value>Luồng: {0}</value>
+  </data>
+  <data name="WallFinishingByRoom_ArchitecturalType" xml:space="preserve">
+    <value>Kiểu tường kiến trúc</value>
+  </data>
+  <data name="WallFinishingByRoom_CopyParameterValues" xml:space="preserve">
+    <value>Sao chép giá trị tham số</value>
+  </data>
+  <data name="WallFinishingByRoom_Custom" xml:space="preserve">
+    <value>Tùy chỉnh</value>
+  </data>
+  <data name="WallFinishingByRoom_Disjoin" xml:space="preserve">
+    <value>Tách liên kết</value>
+  </data>
+  <data name="WallFinishingByRoom_Height" xml:space="preserve">
+    <value>Chiều cao</value>
+  </data>
+  <data name="WallFinishingByRoom_JoinToHost" xml:space="preserve">
+    <value>Nối với phần tử chủ</value>
+  </data>
+  <data name="WallFinishingByRoom_Number" xml:space="preserve">
+    <value>Số phòng</value>
+  </data>
+  <data name="WallFinishingByRoom_ReadyRoomsSuffix" xml:space="preserve">
+    <value> phòng sẵn sàng</value>
+  </data>
+  <data name="WallFinishingByRoom_Remove" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="WallFinishingByRoom_RoomBounding" xml:space="preserve">
+    <value>Giới hạn phòng</value>
+  </data>
+  <data name="WallFinishingByRoom_RoomParameter" xml:space="preserve">
+    <value>Tham số phòng</value>
+  </data>
+  <data name="WallFinishingByRoom_Rooms" xml:space="preserve">
+    <value>Phòng</value>
+  </data>
+  <data name="WallFinishingByRoom_StructuralType" xml:space="preserve">
+    <value>Kiểu tường kết cấu</value>
+  </data>
+  <data name="WallFinishingByRoom_Title" xml:space="preserve">
+    <value>Hoàn thiện tường theo phòng</value>
+  </data>
+  <data name="WallFinishingByRoom_WallBehavior" xml:space="preserve">
+    <value>Xử lý tường</value>
+  </data>
+  <data name="WallFinishingByRoom_WallParameter" xml:space="preserve">
+    <value>Tham số tường</value>
+  </data>
+  <data name="WallFinishingByRoom_WidthLabel" xml:space="preserve">
+    <value>Chiều dày: </value>
+  </data>
+  <data name="Ribbon_PanelTools" xml:space="preserve">
+    <value>Công cụ</value>
+  </data>
+  <data name="Ribbon_PanelParameters" xml:space="preserve">
+    <value>Tham số</value>
+  </data>
+  <data name="Ribbon_PanelSelection" xml:space="preserve">
+    <value>Lựa chọn</value>
+  </data>
+  <data name="Ribbon_PanelGrid" xml:space="preserve">
+    <value>Lưới trục</value>
+  </data>
+  <data name="Ribbon_PanelWall" xml:space="preserve">
+    <value>Tường</value>
+  </data>
+  <data name="Ribbon_PanelBeam" xml:space="preserve">
+    <value>Dầm</value>
+  </data>
+  <data name="Ribbon_PanelTiles" xml:space="preserve">
+    <value>Gạch</value>
+  </data>
+  <data name="Ribbon_PanelExcavation" xml:space="preserve">
+    <value>Đào đắp</value>
+  </data>
+  <data name="Ribbon_PanelChanges" xml:space="preserve">
+    <value>Thay đổi</value>
+  </data>
+  <data name="Ribbon_PanelExport" xml:space="preserve">
+    <value>Xuất dữ liệu</value>
+  </data>
+  <data name="Ribbon_PanelMass" xml:space="preserve">
+    <value>Phân khối</value>
+  </data>
+  <data name="Ribbon_PanelShading" xml:space="preserve">
+    <value>Bóng đổ</value>
+  </data>
+  <data name="Ribbon_PanelSettings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Ribbon_CopyParameter" xml:space="preserve">
+    <value>Sao chép
+tham số</value>
+  </data>
+  <data name="Ribbon_CopyParameterTooltip" xml:space="preserve">
+    <value>Sao chép giá trị giữa các tham số của phần tử được chọn.</value>
+  </data>
+  <data name="Ribbon_PropertySelection" xml:space="preserve">
+    <value>Lọc theo
+thuộc tính</value>
+  </data>
+  <data name="Ribbon_PropertySelectionTooltip" xml:space="preserve">
+    <value>Lọc phần tử đang chọn hoặc trong view hiện hành theo danh mục và giá trị tham số.</value>
+  </data>
+  <data name="Ribbon_GridGet" xml:space="preserve">
+    <value>Xác định
+vị trí trục</value>
+  </data>
+  <data name="Ribbon_GridGetTooltip" xml:space="preserve">
+    <value>Ghi vị trí theo lưới trục của phần tử được chọn vào tham số LUV.Grid_Location.</value>
+  </data>
+  <data name="Ribbon_OffsetWall" xml:space="preserve">
+    <value>Chỉnh cao độ
+đỉnh tường</value>
+  </data>
+  <data name="Ribbon_OffsetWallTooltip" xml:space="preserve">
+    <value>Chỉnh độ lệch đỉnh tường theo sàn kết cấu và dầm lân cận.</value>
+  </data>
+  <data name="Ribbon_WallFinishingByRoom" xml:space="preserve">
+    <value>Hoàn thiện tường
+theo phòng</value>
+  </data>
+  <data name="Ribbon_WallFinishingByRoomTooltip" xml:space="preserve">
+    <value>Tạo tường hoàn thiện từ các đoạn đường bao của phòng.</value>
+  </data>
+  <data name="Ribbon_BeamViewSection" xml:space="preserve">
+    <value>Mặt cắt
+dầm</value>
+  </data>
+  <data name="Ribbon_BeamViewSectionTooltip" xml:space="preserve">
+    <value>Tạo mặt cắt đứng và ngang cho các dầm kết cấu được chọn.</value>
+  </data>
+  <data name="Ribbon_ModellingFormwork" xml:space="preserve">
+    <value>Dựng
+ván khuôn</value>
+  </data>
+  <data name="Ribbon_ModellingFormworkTooltip" xml:space="preserve">
+    <value>Tạo DirectShape ván khuôn từ các phần tử kết cấu được chọn trong mô hình liên kết.</value>
+  </data>
+  <data name="Ribbon_CreateTiles" xml:space="preserve">
+    <value>Tạo
+gạch lát</value>
+  </data>
+  <data name="Ribbon_CreateTilesTooltip" xml:space="preserve">
+    <value>Tạo các viên gạch dạng DirectShape từ các viên gạch định vị.</value>
+  </data>
+  <data name="Ribbon_Excavation" xml:space="preserve">
+    <value>Đào đắp</value>
+  </data>
+  <data name="Ribbon_ExcavationTooltip" xml:space="preserve">
+    <value>Tạo khối DirectShape đào và đắp từ bề mặt địa hình và vùng tính toán.</value>
+  </data>
+  <data name="Ribbon_CatchChanges" xml:space="preserve">
+    <value>Theo dõi
+thay đổi</value>
+  </data>
+  <data name="Ribbon_CatchChangesTooltip" xml:space="preserve">
+    <value>Chụp và so sánh trạng thái mô hình, sau đó tạo view 3D tô màu để xem kết quả.</value>
+  </data>
+  <data name="Ribbon_ExportToExcel" xml:space="preserve">
+    <value>Xuất
+Excel</value>
+  </data>
+  <data name="Ribbon_ExportToExcelTooltip" xml:space="preserve">
+    <value>Xuất bảng thống kê Revit hoặc tham số của các phần tử được chọn sang Excel.</value>
+  </data>
+  <data name="Ribbon_MassByZone" xml:space="preserve">
+    <value>Chia khối
+theo vùng</value>
+  </data>
+  <data name="Ribbon_MassByZoneTooltip" xml:space="preserve">
+    <value>Chia các phần tử từ mô hình Revit liên kết theo vùng khối.</value>
+  </data>
+  <data name="Ribbon_ShadedOnPlane" xml:space="preserve">
+    <value>Diện tích
+bóng đổ</value>
+  </data>
+  <data name="Ribbon_ShadedOnPlaneTooltip" xml:space="preserve">
+    <value>Tạo DirectShape biểu diễn bóng đổ chiếu lên mặt phẳng cao độ được chọn.</value>
+  </data>
+  <data name="Ribbon_LanguageSwitcher" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Ribbon_LanguageSwitcherTooltip" xml:space="preserve">
+    <value>Chuyển giữa tiếng Anh và tiếng Việt</value>
+  </data>
+  <data name="Ribbon_FormworkManager" xml:space="preserve">
+    <value>Tính toán
+Cốp pha</value>
+  </data>
+  <data name="App_InitializationFailed" xml:space="preserve">
+    <value>Không thể khởi tạo VTools Core: {0}
+
+Dấu vết ngăn xếp:
+{1}</value>
+  </data>
+  <data name="Core_CommandExecutionFailed" xml:space="preserve">
+    <value>Lỗi khi thực thi lệnh: {0}</value>
+  </data>
+  <data name="Core_PickElements" xml:space="preserve">
+    <value>Vui lòng chọn các phần tử.</value>
+  </data>
+  <data name="Core_CannotOpenLog" xml:space="preserve">
+    <value>Không thể mở tệp nhật ký.</value>
+  </data>
+  <data name="Core_CannotOpenLogFolder" xml:space="preserve">
+    <value>Không thể mở thư mục nhật ký.</value>
+  </data>
+  <data name="Core_EmptyLogMessage" xml:space="preserve">
+    <value>(thông báo trống)</value>
+  </data>
+  <data name="Core_InnerError" xml:space="preserve">
+    <value>Lỗi bên trong: {0}</value>
+  </data>
+  <data name="Formwork_AnalysisFailed" xml:space="preserve">
+    <value>Không thể phân tích ván khuôn.</value>
+  </data>
+  <data name="Formwork_Analyzing" xml:space="preserve">
+    <value>Đang phân tích ván khuôn...</value>
+  </data>
+  <data name="Formwork_ApplyingParameters" xml:space="preserve">
+    <value>Đang ghi tham số ván khuôn...</value>
+  </data>
+  <data name="Formwork_ApplyParametersFailed" xml:space="preserve">
+    <value>Không thể ghi tham số ván khuôn.</value>
+  </data>
+  <data name="Formwork_NoItemsToApply" xml:space="preserve">
+    <value>Chưa có kết quả để ghi vào tham số.</value>
+  </data>
+  <data name="Common_ErrorDetail" xml:space="preserve">
+    <value>Lỗi: {0}</value>
+  </data>
+  <data name="Common_NoActiveDocument" xml:space="preserve">
+    <value>Không có tài liệu đang hoạt động.</value>
+  </data>
+  <data name="Common_NoElementsSelected" xml:space="preserve">
+    <value>Chưa chọn phần tử nào.</value>
+  </data>
+  <data name="Common_Completed" xml:space="preserve">
+    <value>Hoàn tất</value>
+  </data>
+  <data name="BeamViewSection_InitialStatus" xml:space="preserve">
+    <value>Nạp dữ liệu dự án, chọn dầm rồi chạy.</value>
+  </data>
+  <data name="Common_ProjectLoaded" xml:space="preserve">
+    <value>Đã nạp dữ liệu dự án.</value>
+  </data>
+  <data name="Common_SettingsSaved" xml:space="preserve">
+    <value>Đã lưu cài đặt.</value>
+  </data>
+  <data name="Common_ProjectLoadFailed" xml:space="preserve">
+    <value>Không thể nạp dữ liệu dự án.</value>
+  </data>
+  <data name="BeamViewSection_PickFailed" xml:space="preserve">
+    <value>Không thể chọn dầm.</value>
+  </data>
+  <data name="Common_SelectionReadFailed" xml:space="preserve">
+    <value>Không thể đọc lựa chọn hiện tại trong Revit.</value>
+  </data>
+  <data name="BeamViewSection_RunFailed" xml:space="preserve">
+    <value>Không thể tạo mặt cắt dầm.</value>
+  </data>
+  <data name="BeamViewSection_RunSummary" xml:space="preserve">
+    <value>Đã xử lý {0}/{1} dầm, tạo {2} khung nhìn, có {3} mục báo cáo.</value>
+  </data>
+  <data name="BeamViewSection_NoValidSelection" xml:space="preserve">
+    <value>Chưa chọn dầm kết cấu hợp lệ.</value>
+  </data>
+  <data name="BeamViewSection_NoNewSelection" xml:space="preserve">
+    <value>Chưa chọn thêm dầm kết cấu hợp lệ.</value>
+  </data>
+  <data name="BeamViewSection_SelectedBeams" xml:space="preserve">
+    <value>Đã chọn {0} dầm.</value>
+  </data>
+  <data name="BeamViewSection_AddedBeams" xml:space="preserve">
+    <value>Đã thêm {0} dầm.</value>
+  </data>
+  <data name="BeamViewSection_ClearedBeams" xml:space="preserve">
+    <value>Đã xóa danh sách dầm đã chọn.</value>
+  </data>
+  <data name="BeamViewSection_PickPrompt" xml:space="preserve">
+    <value>Chọn dầm kết cấu.</value>
+  </data>
+  <data name="BeamViewSection_NoBeams" xml:space="preserve">
+    <value>Chưa chọn dầm.</value>
+  </data>
+  <data name="BeamViewSection_NoDirection" xml:space="preserve">
+    <value>Hãy bật ít nhất một hướng mặt cắt.</value>
+  </data>
+  <data name="CatchChanges_InitialStatus" xml:space="preserve">
+    <value>Chụp trạng thái mô hình hoặc so sánh với bản chụp trước.</value>
+  </data>
+  <data name="CatchChanges_CaptureStarting" xml:space="preserve">
+    <value>Đang bắt đầu chụp trạng thái mô hình...</value>
+  </data>
+  <data name="CatchChanges_CaptureFailed" xml:space="preserve">
+    <value>Không thể chụp trạng thái mô hình.</value>
+  </data>
+  <data name="CatchChanges_SnapshotSaved" xml:space="preserve">
+    <value>Đã lưu bản chụp có {0} phần tử.</value>
+  </data>
+  <data name="CatchChanges_SnapshotPath" xml:space="preserve">
+    <value>{0} Đường dẫn: {1}</value>
+  </data>
+  <data name="CatchChanges_LoadingBaseline" xml:space="preserve">
+    <value>Đang nạp bản chụp gốc...</value>
+  </data>
+  <data name="CatchChanges_CompareStarting" xml:space="preserve">
+    <value>Đang bắt đầu so sánh...</value>
+  </data>
+  <data name="CatchChanges_CompareFailed" xml:space="preserve">
+    <value>Không thể so sánh bản chụp.</value>
+  </data>
+  <data name="CatchChanges_ViewCreated" xml:space="preserve">
+    <value> Đã tạo khung nhìn: {0}.</value>
+  </data>
+  <data name="CatchChanges_Compared" xml:space="preserve">
+    <value>Đã so sánh bản chụp. Số mục báo cáo: {0}.{1}</value>
+  </data>
+  <data name="Common_ReportExported" xml:space="preserve">
+    <value>Đã xuất báo cáo đến {0}.</value>
+  </data>
+  <data name="CatchChanges_ReportCleared" xml:space="preserve">
+    <value>Đã xóa báo cáo theo dõi thay đổi.</value>
+  </data>
+  <data name="CatchChanges_OpenSnapshot" xml:space="preserve">
+    <value>Mở bản chụp theo dõi thay đổi</value>
+  </data>
+  <data name="CatchChanges_SaveReport" xml:space="preserve">
+    <value>Lưu báo cáo theo dõi thay đổi</value>
+  </data>
+  <data name="CatchChanges_BaselineSelected" xml:space="preserve">
+    <value>Đã chọn bản chụp gốc: {0}</value>
+  </data>
+  <data name="FileFilter_Excel" xml:space="preserve">
+    <value>Sổ làm việc Excel (*.xlsx)|*.xlsx</value>
+  </data>
+  <data name="CatchChanges_SaveSnapshotFilter" xml:space="preserve">
+    <value>Bản chụp theo dõi thay đổi (*.luvcc.gz)|*.luvcc.gz|Bản chụp JSON (*.json)|*.json|Mọi tệp (*.*)|*.*</value>
+  </data>
+  <data name="CatchChanges_OpenSnapshotFilter" xml:space="preserve">
+    <value>Bản chụp theo dõi thay đổi (*.luvcc;*.luvcc.gz;*.json)|*.luvcc;*.luvcc.gz;*.json|Mọi tệp (*.*)|*.*</value>
+  </data>
+  <data name="Common_OpenExportedReport" xml:space="preserve">
+    <value>Mở báo cáo vừa xuất?</value>
+  </data>
+  <data name="CatchChanges_DialogTitle" xml:space="preserve">
+    <value>Theo dõi thay đổi</value>
+  </data>
+  <data name="CatchChanges_NewElement" xml:space="preserve">
+    <value>Phần tử mới</value>
+  </data>
+  <data name="CatchChanges_Changed" xml:space="preserve">
+    <value>Đã thay đổi</value>
+  </data>
+  <data name="CatchChanges_New" xml:space="preserve">
+    <value>Mới</value>
+  </data>
+  <data name="Report_ElementId" xml:space="preserve">
+    <value>ID phần tử</value>
+  </data>
+  <data name="Report_UniqueId" xml:space="preserve">
+    <value>ID duy nhất</value>
+  </data>
+  <data name="Report_Name" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="Report_Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Report_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Report_Code" xml:space="preserve">
+    <value>Mã</value>
+  </data>
+  <data name="Report_Message" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="CopyParameter_InitialStatus" xml:space="preserve">
+    <value>Chọn phần tử hoặc lấy lựa chọn hiện tại trong Revit.</value>
+  </data>
+  <data name="CopyParameter_Cleared" xml:space="preserve">
+    <value>Đã xóa danh sách phần tử và cặp tham số.</value>
+  </data>
+  <data name="CopyParameter_PairExists" xml:space="preserve">
+    <value>Cặp tham số này đã tồn tại.</value>
+  </data>
+  <data name="CopyParameter_PairAdded" xml:space="preserve">
+    <value>Đã thêm cặp: {0} =&gt; {1}.</value>
+  </data>
+  <data name="Common_ParameterPairRemoved" xml:space="preserve">
+    <value>Đã xóa cặp tham số.</value>
+  </data>
+  <data name="CopyParameter_CopyFailed" xml:space="preserve">
+    <value>Không thể sao chép tham số.</value>
+  </data>
+  <data name="Common_ReadSelectionFailed" xml:space="preserve">
+    <value>Không thể đọc các phần tử đã chọn.</value>
+  </data>
+  <data name="Common_NoNewElements" xml:space="preserve">
+    <value>Chưa thêm phần tử mới.</value>
+  </data>
+  <data name="CopyParameter_ParameterPairs" xml:space="preserve">
+    <value>Cặp tham số: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_MissingSource" xml:space="preserve">
+    <value>Thiếu tham số nguồn: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_MissingDestination" xml:space="preserve">
+    <value>Thiếu tham số đích: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_ReadOnlyDestination" xml:space="preserve">
+    <value>Tham số đích chỉ đọc: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_FailedCopies" xml:space="preserve">
+    <value>Lượt sao chép thất bại: {0}</value>
+  </data>
+  <data name="CopyParameter_PickPrompt" xml:space="preserve">
+    <value>Chọn phần tử cần sao chép giá trị tham số.</value>
+  </data>
+  <data name="CopyParameter_NoPairs" xml:space="preserve">
+    <value>Chưa chọn cặp tham số.</value>
+  </data>
+  <data name="CopyParameter_Copying" xml:space="preserve">
+    <value>Đang sao chép giá trị tham số.</value>
+  </data>
+  <data name="Common_CanceledPrefix" xml:space="preserve">
+    <value>Đã hủy. </value>
+  </data>
+  <data name="CopyParameter_Summary" xml:space="preserve">
+    <value>{0}Đã sao chép {1} giá trị tham số trên {2}/{3} phần tử.</value>
+  </data>
+  <data name="PropertySelection_Loading" xml:space="preserve">
+    <value>Đang nạp thuộc tính mô hình...</value>
+  </data>
+  <data name="PropertySelection_LoadingValues" xml:space="preserve">
+    <value>Đang nạp giá trị của {0}...</value>
+  </data>
+  <data name="PropertySelection_ValueLoadFailed" xml:space="preserve">
+    <value>Không thể nạp giá trị.</value>
+  </data>
+  <data name="PropertySelection_ValuesLoaded" xml:space="preserve">
+    <value>Đã nạp {0} giá trị của {1}.</value>
+  </data>
+  <data name="PropertySelection_Reading" xml:space="preserve">
+    <value>Đang đọc phần tử và tham số...</value>
+  </data>
+  <data name="PropertySelection_ReadFailed" xml:space="preserve">
+    <value>Không thể đọc thuộc tính mô hình.</value>
+  </data>
+  <data name="PropertySelection_NoBindableElements" xml:space="preserve">
+    <value>Không tìm thấy phần tử mô hình có tham số dùng được.</value>
+  </data>
+  <data name="PropertySelection_Loaded" xml:space="preserve">
+    <value>Đã nạp {0} thuộc tính từ {1} phần tử nguồn.</value>
+  </data>
+  <data name="PropertySelection_Cleared" xml:space="preserve">
+    <value>Đã xóa lựa chọn theo bộ lọc thuộc tính.</value>
+  </data>
+  <data name="Common_ClearSelectionFailed" xml:space="preserve">
+    <value>Không thể xóa lựa chọn.</value>
+  </data>
+  <data name="PropertySelection_Showing" xml:space="preserve">
+    <value>Đang hiển thị {0} phần tử đã chọn.</value>
+  </data>
+  <data name="Common_ShowSelectionFailed" xml:space="preserve">
+    <value>Không thể hiển thị các phần tử đã chọn.</value>
+  </data>
+  <data name="PropertySelection_UpdateFailed" xml:space="preserve">
+    <value>Không thể cập nhật lựa chọn trong Revit.</value>
+  </data>
+  <data name="PropertySelection_NoValuesSelected" xml:space="preserve">
+    <value>Chưa chọn giá trị.</value>
+  </data>
+  <data name="PropertySelection_ParameterNotFound" xml:space="preserve">
+    <value>Không tìm thấy tham số. Hãy làm mới công cụ rồi thử lại.</value>
+  </data>
+  <data name="PropertySelection_NoElementsToShow" xml:space="preserve">
+    <value>Chưa có phần tử được chọn để hiển thị.</value>
+  </data>
+  <data name="Tool1_DocumentDetail" xml:space="preserve">
+    <value>Tài liệu: {0}</value>
+  </data>
+  <data name="Tool1_RevitVersionDetail" xml:space="preserve">
+    <value>Phiên bản Revit: {0} (qua mẫu Adapter)</value>
+  </data>
+  <data name="Tool1_SkippedBlankLine" xml:space="preserve">
+    <value>Bỏ qua dòng trống.</value>
+  </data>
+  <data name="Tool1_MissingFields" xml:space="preserve">
+    <value>{0}: dữ liệu chưa đủ priority, risk, effort.</value>
+  </data>
+  <data name="Tool1_Evaluation" xml:space="preserve">
+    <value>{0}: ưu tiên {1} (điểm {2}), rủi ro {3} (điểm {4}), effort {5} → {6}.</value>
+  </data>
+  <data name="Tool1_RequiresApproval" xml:space="preserve">
+    <value>Cần phê duyệt</value>
+  </data>
+  <data name="Tool1_StandardProcessing" xml:space="preserve">
+    <value>Xử lý tiêu chuẩn</value>
+  </data>
+  <data name="CreateTiles_InitialStatus" xml:space="preserve">
+    <value>Chọn gạch định vị để bắt đầu.</value>
+  </data>
+  <data name="CreateTiles_FamiliesLoaded" xml:space="preserve">
+    <value>Đã nạp {0} mục family gạch.</value>
+  </data>
+  <data name="CreateTiles_SelectType" xml:space="preserve">
+    <value>Hãy chọn loại gạch trước.</value>
+  </data>
+  <data name="CreateTiles_PickRoomsFailed" xml:space="preserve">
+    <value>Không thể chọn phòng hoặc sàn.</value>
+  </data>
+  <data name="CreateTiles_RoomsAdded" xml:space="preserve">
+    <value>Đã thêm {0} mục phòng hoặc sàn.</value>
+  </data>
+  <data name="CreateTiles_PlacementFailed" xml:space="preserve">
+    <value>Không thể đặt gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_PlacementSummary" xml:space="preserve">
+    <value>{0} Đã thêm {1} viên gạch định vị vào danh sách nguồn.</value>
+  </data>
+  <data name="CreateTiles_RunFailed" xml:space="preserve">
+    <value>Không thể tạo gạch.</value>
+  </data>
+  <data name="CreateTiles_RunSummary" xml:space="preserve">
+    <value>Đã tạo {0} viên gạch từ {1}/{2} viên gạch định vị hợp lệ.</value>
+  </data>
+  <data name="CreateTiles_Cleared" xml:space="preserve">
+    <value>Đã xóa dữ liệu tạo gạch.</value>
+  </data>
+  <data name="CreateTiles_SampleLoadFailed" xml:space="preserve">
+    <value>Không thể nạp gạch mẫu.</value>
+  </data>
+  <data name="CreateTiles_PositioningLoadFailed" xml:space="preserve">
+    <value>Không thể lấy gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_PositioningAdded" xml:space="preserve">
+    <value>Đã thêm {0} viên gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_FamilyLoadFailed" xml:space="preserve">
+    <value>Không thể nạp family gạch.</value>
+  </data>
+  <data name="Excavation_InitialStatus" xml:space="preserve">
+    <value>Chọn địa hình và vùng tính toán để bắt đầu.</value>
+  </data>
+  <data name="Color_Blue" xml:space="preserve">
+    <value>Xanh dương</value>
+  </data>
+  <data name="Color_Red" xml:space="preserve">
+    <value>Đỏ</value>
+  </data>
+  <data name="Color_Amber" xml:space="preserve">
+    <value>Vàng hổ phách</value>
+  </data>
+  <data name="Color_Green" xml:space="preserve">
+    <value>Xanh lá</value>
+  </data>
+  <data name="Color_Cyan" xml:space="preserve">
+    <value>Xanh lơ</value>
+  </data>
+  <data name="Color_Purple" xml:space="preserve">
+    <value>Tím</value>
+  </data>
+  <data name="Excavation_RunFailed" xml:space="preserve">
+    <value>Không thể tạo khối đào đắp.</value>
+  </data>
+  <data name="Excavation_RunSummary" xml:space="preserve">
+    <value>Đã xử lý {0}/{1} vùng và tạo {2} khối.</value>
+  </data>
+  <data name="Excavation_Cleared" xml:space="preserve">
+    <value>Đã xóa dữ liệu đào đắp.</value>
+  </data>
+  <data name="Excavation_GetItemsFailed" xml:space="preserve">
+    <value>Không thể lấy phần tử thuộc nhóm {0}.</value>
+  </data>
+  <data name="Excavation_ItemsAdded" xml:space="preserve">
+    <value>Đã thêm {0} phần tử thuộc nhóm {1}.</value>
+  </data>
+  <data name="GridGet_InitialStatus" xml:space="preserve">
+    <value>Thêm phần tử để bắt đầu.</value>
+  </data>
+  <data name="Common_SettingsSaveFailed" xml:space="preserve">
+    <value>Không thể lưu cài đặt: {0}</value>
+  </data>
+  <data name="GridGet_LoadFailed" xml:space="preserve">
+    <value>Không thể nạp lưới trục.</value>
+  </data>
+  <data name="GridGet_RunFailed" xml:space="preserve">
+    <value>Không thể xác định vị trí theo lưới trục.</value>
+  </data>
+  <data name="GridGet_Cleared" xml:space="preserve">
+    <value>Đã xóa dữ liệu vị trí lưới trục.</value>
+  </data>
+  <data name="Common_GetElementsFailed" xml:space="preserve">
+    <value>Không thể lấy phần tử.</value>
+  </data>
+  <data name="Common_ElementsAdded" xml:space="preserve">
+    <value>Đã thêm {0} phần tử.</value>
+  </data>
+  <data name="ShadedOnPlane_InitialStatus" xml:space="preserve">
+    <value>Chọn cao độ mặt đất và thêm phần tử.</value>
+  </data>
+  <data name="ShadedOnPlane_LoadLevelsFailed" xml:space="preserve">
+    <value>Không thể nạp cao độ.</value>
+  </data>
+  <data name="ShadedOnPlane_NoLevels" xml:space="preserve">
+    <value>Không tìm thấy cao độ trong tài liệu hiện hành.</value>
+  </data>
+  <data name="ShadedOnPlane_Ready" xml:space="preserve">
+    <value>Chọn phần tử rồi chạy tính diện tích bóng đổ.</value>
+  </data>
+  <data name="ShadedOnPlane_SelectLevel" xml:space="preserve">
+    <value>Hãy chọn cao độ mặt đất trước khi chạy.</value>
+  </data>
+  <data name="ShadedOnPlane_RunFailed" xml:space="preserve">
+    <value>Không thể tính bóng đổ.</value>
+  </data>
+  <data name="ShadedOnPlane_ClearedModel" xml:space="preserve">
+    <value>Đã xóa danh sách phần tử mô hình.</value>
+  </data>
+  <data name="ShadedOnPlane_ClearedLinks" xml:space="preserve">
+    <value>Đã xóa danh sách phần tử liên kết.</value>
+  </data>
+  <data name="Common_ClearedReport" xml:space="preserve">
+    <value>Đã xóa báo cáo.</value>
+  </data>
+  <data name="ShadedOnPlane_StatusModelElements" xml:space="preserve">
+    <value>phần tử mô hình</value>
+  </data>
+  <data name="ShadedOnPlane_StatusLinkedElements" xml:space="preserve">
+    <value>phần tử liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_StatusGetItemsFailed" xml:space="preserve">
+    <value>Không thể lấy {0}.</value>
+  </data>
+  <data name="ShadedOnPlane_StatusNoNewItems" xml:space="preserve">
+    <value>Chưa thêm {0} mới.</value>
+  </data>
+  <data name="ShadedOnPlane_StatusItemsAdded" xml:space="preserve">
+    <value>Đã thêm {0} {1}.</value>
+  </data>
+  <data name="OffsetWall_InitialStatus" xml:space="preserve">
+    <value>Thêm tường để bắt đầu.</value>
+  </data>
+  <data name="OffsetWall_LegacyMode" xml:space="preserve">
+    <value>Tương thích công cụ cũ</value>
+  </data>
+  <data name="OffsetWall_SmartMode" xml:space="preserve">
+    <value>Thông minh theo cao độ</value>
+  </data>
+  <data name="OffsetWall_AddMode" xml:space="preserve">
+    <value>Cộng vào độ lệch đỉnh hiện tại</value>
+  </data>
+  <data name="OffsetWall_SetMode" xml:space="preserve">
+    <value>Đặt độ lệch đỉnh theo giá trị chỉ định</value>
+  </data>
+  <data name="OffsetWall_LoadLinksFailed" xml:space="preserve">
+    <value>Không thể nạp mô hình liên kết.</value>
+  </data>
+  <data name="Common_NoLoadedLinks" xml:space="preserve">
+    <value>Không tìm thấy liên kết Revit đã nạp.</value>
+  </data>
+  <data name="Common_LinkedModelsLoaded" xml:space="preserve">
+    <value>Đã nạp {0} mô hình liên kết.</value>
+  </data>
+  <data name="OffsetWall_RunFailed" xml:space="preserve">
+    <value>Không thể chỉnh độ lệch đỉnh tường.</value>
+  </data>
+  <data name="OffsetWall_Cleared" xml:space="preserve">
+    <value>Đã xóa dữ liệu chỉnh đỉnh tường.</value>
+  </data>
+  <data name="OffsetWall_GetWallsFailed" xml:space="preserve">
+    <value>Không thể lấy phần tử tường.</value>
+  </data>
+  <data name="OffsetWall_NoNewWalls" xml:space="preserve">
+    <value>Chưa thêm tường mới.</value>
+  </data>
+  <data name="OffsetWall_WallsAdded" xml:space="preserve">
+    <value>Đã thêm {0} tường.</value>
+  </data>
+  <data name="MassByZone_InitialStatus" xml:space="preserve">
+    <value>Sẵn sàng. Chọn vùng khối và phần tử rồi chạy chia khối.</value>
+  </data>
+  <data name="Common_LoadingRevitLinks" xml:space="preserve">
+    <value>Đang nạp liên kết Revit...</value>
+  </data>
+  <data name="MassByZone_FoundLinks" xml:space="preserve">
+    <value>Tìm thấy {0} liên kết Revit.</value>
+  </data>
+  <data name="MassByZone_NoLinks" xml:space="preserve">
+    <value>Không tìm thấy liên kết Revit. Hãy thêm tệp liên kết.</value>
+  </data>
+  <data name="MassByZone_LoadLinksFailed" xml:space="preserve">
+    <value>Không thể nạp liên kết.</value>
+  </data>
+  <data name="MassByZone_PickingMass" xml:space="preserve">
+    <value>Chọn phần tử khối trong Revit...</value>
+  </data>
+  <data name="MassByZone_ZonesPicked" xml:space="preserve">
+    <value>Đã chọn {0} vùng. Tổng: {1}</value>
+  </data>
+  <data name="MassByZone_PickingLinked" xml:space="preserve">
+    <value>Chọn phần tử từ tệp liên kết trong Revit...</value>
+  </data>
+  <data name="MassByZone_SelectLink" xml:space="preserve">
+    <value>Hãy chọn liên kết Revit trước.</value>
+  </data>
+  <data name="MassByZone_ElementsPicked" xml:space="preserve">
+    <value>Đã chọn {0} phần tử. Tổng: {1}</value>
+  </data>
+  <data name="MassByZone_Dividing" xml:space="preserve">
+    <value>Đang chia khối...</value>
+  </data>
+  <data name="Common_OperationCanceled" xml:space="preserve">
+    <value>Đã hủy thao tác.</value>
+  </data>
+  <data name="MassByZone_SummaryZones" xml:space="preserve">
+    <value>Hoàn tất. Vùng: {0}/{1}, </value>
+  </data>
+  <data name="MassByZone_SummaryElements" xml:space="preserve">
+    <value>phần tử: {0}/{1}, </value>
+  </data>
+  <data name="MassByZone_SummaryCreated" xml:space="preserve">
+    <value>đã tạo: {0}.</value>
+  </data>
+  <data name="Common_OperationFailed" xml:space="preserve">
+    <value>Thao tác thất bại.</value>
+  </data>
+  <data name="MassByZone_ZonesCleared" xml:space="preserve">
+    <value>Đã xóa danh sách vùng.</value>
+  </data>
+  <data name="Common_ElementsCleared" xml:space="preserve">
+    <value>Đã xóa danh sách phần tử.</value>
+  </data>
+  <data name="WallFinishing_InitialStatus" xml:space="preserve">
+    <value>Thêm phòng để bắt đầu.</value>
+  </data>
+  <data name="WallFinishing_LoadFailed" xml:space="preserve">
+    <value>Không thể nạp dữ liệu ban đầu.</value>
+  </data>
+  <data name="WallFinishing_TypesLoaded" xml:space="preserve">
+    <value>Đã nạp {0} loại tường.</value>
+  </data>
+  <data name="WallFinishing_RunFailed" xml:space="preserve">
+    <value>Không thể tạo tường hoàn thiện theo phòng.</value>
+  </data>
+  <data name="WallFinishing_GetRoomsFailed" xml:space="preserve">
+    <value>Không thể lấy phòng.</value>
+  </data>
+  <data name="WallFinishing_NoNewRooms" xml:space="preserve">
+    <value>Chưa thêm phòng mới.</value>
+  </data>
+  <data name="WallFinishing_AddedRooms" xml:space="preserve">
+    <value>Đã thêm {0} phòng.</value>
+  </data>
+  <data name="WallFinishing_ClearedRooms" xml:space="preserve">
+    <value>Đã xóa danh sách phòng.</value>
+  </data>
+  <data name="WallFinishing_ParameterPaired" xml:space="preserve">
+    <value>Tham số tường này đã được ghép cặp.</value>
+  </data>
+  <data name="Common_ParametersIncompatible" xml:space="preserve">
+    <value>Các tham số đã chọn không tương thích.</value>
+  </data>
+  <data name="WallFinishing_AddedPair" xml:space="preserve">
+    <value>Đã thêm cặp tham số: {0} =&gt; {1}.</value>
+  </data>
+  <data name="ModellingFormwork_Picking" xml:space="preserve">
+    <value>Đang chọn phần tử liên kết...</value>
+  </data>
+  <data name="ModellingFormwork_PickFailed" xml:space="preserve">
+    <value>Không thể chọn phần tử liên kết.</value>
+  </data>
+  <data name="ModellingFormwork_NoSupportedSelection" xml:space="preserve">
+    <value>Chưa chọn phần tử liên kết được hỗ trợ.</value>
+  </data>
+  <data name="ModellingFormwork_Selected" xml:space="preserve">
+    <value>Đã chọn {0} phần tử liên kết.</value>
+  </data>
+  <data name="ModellingFormwork_SourceLoadFailed" xml:space="preserve">
+    <value>Không thể nạp tham số nguồn.</value>
+  </data>
+  <data name="ModellingFormwork_Creating" xml:space="preserve">
+    <value>Đang tạo ván khuôn...</value>
+  </data>
+  <data name="ModellingFormwork_RunFailed" xml:space="preserve">
+    <value>Không thể tạo ván khuôn.</value>
+  </data>
+  <data name="ModellingFormwork_ShowingElement" xml:space="preserve">
+    <value>Đang hiển thị phần tử {0}.</value>
+  </data>
+  <data name="FileFilter_Csv" xml:space="preserve">
+    <value>Tệp CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="Common_Cleared" xml:space="preserve">
+    <value>Đã xóa.</value>
+  </data>
+  <data name="ExportToExcel_InitialStatus" xml:space="preserve">
+    <value>Nạp bảng thống kê hoặc chọn phần tử để bắt đầu.</value>
+  </data>
+  <data name="ExportToExcel_Opened" xml:space="preserve">
+    <value>Đã mở cửa sổ Xuất Excel.</value>
+  </data>
+  <data name="ExportToExcel_Closed" xml:space="preserve">
+    <value>Đã đóng cửa sổ Xuất Excel.</value>
+  </data>
+  <data name="Common_SettingsCouldNotSave" xml:space="preserve">
+    <value>Không thể lưu cài đặt.</value>
+  </data>
+  <data name="ExportToExcel_LoadingSchedules" xml:space="preserve">
+    <value>Đang nạp bảng thống kê...</value>
+  </data>
+  <data name="ExportToExcel_LoadSchedulesFailed" xml:space="preserve">
+    <value>Không thể nạp bảng thống kê.</value>
+  </data>
+  <data name="ExportToExcel_SchedulesLoaded" xml:space="preserve">
+    <value>Đã nạp {0} bảng thống kê.</value>
+  </data>
+  <data name="ExportToExcel_PreparingSchedules" xml:space="preserve">
+    <value>Đang chuẩn bị dữ liệu bảng thống kê...</value>
+  </data>
+  <data name="ExportToExcel_PrepareSchedulesFailed" xml:space="preserve">
+    <value>Không thể chuẩn bị dữ liệu bảng thống kê.</value>
+  </data>
+  <data name="ExportToExcel_NoSchedulesExported" xml:space="preserve">
+    <value>Chưa xuất được bảng thống kê nào.</value>
+  </data>
+  <data name="ExportToExcel_SchedulesExported" xml:space="preserve">
+    <value>Đã xuất {0} bảng thống kê.</value>
+  </data>
+  <data name="ExportToExcel_LogPath" xml:space="preserve">
+    <value>{0} Đường dẫn: {1}</value>
+  </data>
+  <data name="Common_PickFailed" xml:space="preserve">
+    <value>Không thể chọn phần tử.</value>
+  </data>
+  <data name="Common_GetSelectionFailed" xml:space="preserve">
+    <value>Không thể lấy các phần tử đã chọn.</value>
+  </data>
+  <data name="ExportToExcel_PreparingElements" xml:space="preserve">
+    <value>Đang chuẩn bị dữ liệu phần tử...</value>
+  </data>
+  <data name="ExportToExcel_PrepareElementsFailed" xml:space="preserve">
+    <value>Không thể chuẩn bị dữ liệu phần tử.</value>
+  </data>
+  <data name="ExportToExcel_ElementsExported" xml:space="preserve">
+    <value>Đã xuất {0} phần tử.</value>
+  </data>
+  <data name="ExportToExcel_NoElementsExported" xml:space="preserve">
+    <value>Chưa xuất được phần tử nào.</value>
+  </data>
+  <data name="ExportToExcel_SheetExported" xml:space="preserve">
+    <value>Đã xuất trang tính: {0}. Đường dẫn: {1}</value>
+  </data>
+  <data name="FileDialog_SaveAs" xml:space="preserve">
+    <value>Lưu tệp dưới tên</value>
+  </data>
+  <data name="ExportToExcel_NoNewElements" xml:space="preserve">
+    <value>Chưa thêm phần tử mới.</value>
+  </data>
+  <data name="ExportToExcel_ClearedSelection" xml:space="preserve">
+    <value>Đã xóa danh sách phần tử đã chọn.</value>
+  </data>
+  <data name="ExportToExcel_OpenFileQuestion" xml:space="preserve">
+    <value>Bạn có muốn mở tệp Excel vừa xuất?</value>
+  </data>
+  <data name="ExportToExcel_DialogTitle" xml:space="preserve">
+    <value>Xuất Excel</value>
+  </data>
+  <data name="ExportToExcel_OpenFileFailed" xml:space="preserve">
+    <value>Không thể mở tệp Excel vừa xuất.</value>
+  </data>
+  <data name="ExportToExcel_OpenFileError" xml:space="preserve">
+    <value>Không thể mở tệp Excel vừa xuất.
+{0}</value>
+  </data>
+  <data name="Formwork_WindowOpened" xml:space="preserve">
+    <value>Đã mở cửa sổ Quản lý ván khuôn.</value>
+  </data>
+  <data name="Formwork_WindowClosed" xml:space="preserve">
+    <value>Đã đóng cửa sổ Quản lý ván khuôn.</value>
+  </data>
+  <data name="Formwork_GettingSelection" xml:space="preserve">
+    <value>Đang lấy các phần tử đã chọn.</value>
+  </data>
+  <data name="Formwork_ElementsSelected" xml:space="preserve">
+    <value>Đã chọn {0} phần tử. Bấm Phân tích để tính toán.</value>
+  </data>
+  <data name="Formwork_AnalysisLog" xml:space="preserve">
+    <value>{0} Phần tử: {1}. Tổng diện tích: {2:F2} m². Tổng thể tích: {3:F2} m³. Lỗi: {4}.</value>
+  </data>
+  <data name="Formwork_ParametersApplied" xml:space="preserve">
+    <value>Đã ghi tham số cho {0} phần tử.</value>
+  </data>
+  <data name="BeamViewSection_VerticalTypeNotFound" xml:space="preserve">
+    <value>Không tìm thấy loại mặt cắt đứng: {0}</value>
+  </data>
+  <data name="BeamViewSection_HorizontalTypeNotFound" xml:space="preserve">
+    <value>Không tìm thấy loại mặt cắt ngang: {0}</value>
+  </data>
+  <data name="BeamViewSection_NotABeam" xml:space="preserve">
+    <value>Phần tử không phải là dầm.</value>
+  </data>
+  <data name="BeamViewSection_NotStructuralFraming" xml:space="preserve">
+    <value>Phần tử không thuộc nhóm khung kết cấu.</value>
+  </data>
+  <data name="BeamViewSection_NoCurve" xml:space="preserve">
+    <value>Dầm không có đường định vị.</value>
+  </data>
+  <data name="BeamViewSection_NoDimensions" xml:space="preserve">
+    <value>Không thể đọc tham số kích thước b/h của loại dầm.</value>
+  </data>
+  <data name="BeamViewSection_NoBounds" xml:space="preserve">
+    <value>Dầm không có hộp bao.</value>
+  </data>
+  <data name="BeamViewSection_CreateViewFailed" xml:space="preserve">
+    <value>Không thể tạo mặt cắt {0}: {1}</value>
+  </data>
+  <data name="BeamViewSection_ConfigureViewFailed" xml:space="preserve">
+    <value>Không thể cấu hình mặt cắt {0}: {1}</value>
+  </data>
+  <data name="BeamViewSection_NoSolid" xml:space="preserve">
+    <value>Không thể đọc khối hình học dầm để ghi kích thước.</value>
+  </data>
+  <data name="BeamViewSection_NoFaceReference" xml:space="preserve">
+    <value>Không tìm thấy tham chiếu mặt dầm để ghi kích thước.</value>
+  </data>
+  <data name="BeamViewSection_DimensionFailed" xml:space="preserve">
+    <value>Không thể tạo đường kích thước: {0}</value>
+  </data>
+  <data name="Undo_BeamSections" xml:space="preserve">
+    <value>Tạo mặt cắt dầm</value>
+  </data>
+  <data name="Undo_BeamSectionCreate" xml:space="preserve">
+    <value>Tạo mặt cắt {0} của dầm</value>
+  </data>
+  <data name="Undo_BeamSectionConfigure" xml:space="preserve">
+    <value>Cấu hình mặt cắt {0} của dầm</value>
+  </data>
+  <data name="Undo_BeamDimensions" xml:space="preserve">
+    <value>Ghi kích thước mặt cắt dầm</value>
+  </data>
+  <data name="CatchChanges_Collecting" xml:space="preserve">
+    <value>Đang thu thập phần tử mô hình...</value>
+  </data>
+  <data name="CatchChanges_Found" xml:space="preserve">
+    <value>Tìm thấy {0} phần tử để chụp.</value>
+  </data>
+  <data name="CatchChanges_CollectingCurrent" xml:space="preserve">
+    <value>Đang thu thập các phần tử hiện tại...</value>
+  </data>
+  <data name="CatchChanges_ComparisonCounts" xml:space="preserve">
+    <value>Phần tử hiện tại: {0}. Phần tử trong bản chụp gốc: {1}.</value>
+  </data>
+  <data name="CatchChanges_NewDeletedCounts" xml:space="preserve">
+    <value>Mới: {0}. Đã xóa: {1}.</value>
+  </data>
+  <data name="CatchChanges_Analyzing" xml:space="preserve">
+    <value>Đang phân tích phần tử thay đổi...</value>
+  </data>
+  <data name="CatchChanges_ChangeCounts" xml:space="preserve">
+    <value>Thay đổi: {0}. Kích thước: {1}. Vị trí: {2}. Tham số: {3}.</value>
+  </data>
+  <data name="CatchChanges_ColoredViewCreated" xml:space="preserve">
+    <value>Đã tạo khung nhìn 3D tô màu: {0}.</value>
+  </data>
+  <data name="Undo_CatchChangesView" xml:space="preserve">
+    <value>Tạo khung nhìn 3D theo dõi thay đổi</value>
+  </data>
+  <data name="CatchChanges_NewElements" xml:space="preserve">
+    <value>Phần tử mới: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_SizeChanged" xml:space="preserve">
+    <value>Phần tử đổi kích thước: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_LocationChanged" xml:space="preserve">
+    <value>Phần tử đổi vị trí: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_PropertyChanged" xml:space="preserve">
+    <value>Phần tử đổi thuộc tính: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_DeletedElements" xml:space="preserve">
+    <value>Phần tử đã xóa: {0}.</value>
+  </data>
+  <data name="CopyParameter_ProgressCounts" xml:space="preserve">
+    <value>Phần tử: {0} | Đã sao chép: {1}</value>
+  </data>
+  <data name="CreateTiles_PickPositioning" xml:space="preserve">
+    <value>Hãy chọn các viên gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_InvalidType" xml:space="preserve">
+    <value>Hãy chọn một loại gạch hợp lệ.</value>
+  </data>
+  <data name="CreateTiles_PickRoomsAndFloors" xml:space="preserve">
+    <value>Hãy chọn phòng hoặc sàn.</value>
+  </data>
+  <data name="CreateTiles_TypeOrElementMissing" xml:space="preserve">
+    <value>Không tìm thấy phần tử hoặc loại gạch.</value>
+  </data>
+  <data name="CreateTiles_CouldNotPlace" xml:space="preserve">
+    <value>Không thể đặt gạch trên phần tử này.</value>
+  </data>
+  <data name="CreateTiles_Placed" xml:space="preserve">
+    <value>Đã đặt.</value>
+  </data>
+  <data name="CreateTiles_PlacementCount" xml:space="preserve">
+    <value>Đã đặt {0} viên gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_NoElements" xml:space="preserve">
+    <value>Không có phần tử.</value>
+  </data>
+  <data name="CreateTiles_NoAppliedTiles" xml:space="preserve">
+    <value>Chưa có viên gạch định vị được áp dụng.</value>
+  </data>
+  <data name="CreateTiles_PositioningMissing" xml:space="preserve">
+    <value>Không tìm thấy viên gạch định vị.</value>
+  </data>
+  <data name="CreateTiles_ShapeTypeMissing" xml:space="preserve">
+    <value>Chưa tạo được loại DirectShape.</value>
+  </data>
+  <data name="CreateTiles_AnalysisFailed" xml:space="preserve">
+    <value>Không thể phân tích viên gạch định vị này.</value>
+  </data>
+  <data name="CreateTiles_EmptyGeometry" xml:space="preserve">
+    <value>Không tạo được hình học gạch hợp lệ.</value>
+  </data>
+  <data name="CreateTiles_RecipeCount" xml:space="preserve">
+    <value>Đã tạo {0} viên: {1} viên nguyên và {2} viên cắt.</value>
+  </data>
+  <data name="CreateTiles_SampleFileMissing" xml:space="preserve">
+    <value>Không tìm thấy Tile_Sample.rfa trong thư mục nội dung của CreateTiles.</value>
+  </data>
+  <data name="CreateTiles_SampleLoaded" xml:space="preserve">
+    <value>Đã nạp family gạch mẫu.</value>
+  </data>
+  <data name="CreateTiles_SampleFamilyFailed" xml:space="preserve">
+    <value>Không thể nạp family gạch mẫu.</value>
+  </data>
+  <data name="Undo_CreateTilesPlacement" xml:space="preserve">
+    <value>Đặt gạch định vị</value>
+  </data>
+  <data name="Undo_CreateTilesRun" xml:space="preserve">
+    <value>Tạo gạch</value>
+  </data>
+  <data name="Undo_CreateTileParameters" xml:space="preserve">
+    <value>Tạo tham số gạch</value>
+  </data>
+  <data name="Undo_CreateTileTypes" xml:space="preserve">
+    <value>Tạo loại DirectShape cho gạch</value>
+  </data>
+  <data name="Undo_LoadSampleTile" xml:space="preserve">
+    <value>Nạp gạch mẫu</value>
+  </data>
+  <data name="Excavation_PickTopo" xml:space="preserve">
+    <value>Chọn phần tử địa hình.</value>
+  </data>
+  <data name="Excavation_PickZone" xml:space="preserve">
+    <value>Chọn sàn hoặc phần tử khối làm vùng tính toán.</value>
+  </data>
+  <data name="Excavation_NoMode" xml:space="preserve">
+    <value>Chọn đào, đắp hoặc cả hai trước khi chạy.</value>
+  </data>
+  <data name="Excavation_NoSelection" xml:space="preserve">
+    <value>Chọn ít nhất một phần tử địa hình và một vùng trước khi chạy.</value>
+  </data>
+  <data name="Excavation_CreatingVolumes" xml:space="preserve">
+    <value>Đang tạo khối đào đắp.</value>
+  </data>
+  <data name="Excavation_ProcessingTopos" xml:space="preserve">
+    <value>Đang xử lý địa hình...</value>
+  </data>
+  <data name="Common_CanceledByUser" xml:space="preserve">
+    <value>Người dùng đã hủy.</value>
+  </data>
+  <data name="Excavation_TopoMissing" xml:space="preserve">
+    <value>Không tìm thấy phần tử địa hình.</value>
+  </data>
+  <data name="Excavation_NoTopoGeometry" xml:space="preserve">
+    <value>Không thể lấy hình học địa hình.</value>
+  </data>
+  <data name="Excavation_TopoProgress" xml:space="preserve">
+    <value>Địa hình {0}/{1}</value>
+  </data>
+  <data name="Excavation_NoValidMesh" xml:space="preserve">
+    <value>Không tìm thấy lưới địa hình hợp lệ.</value>
+  </data>
+  <data name="Excavation_ZoneMissing" xml:space="preserve">
+    <value>Không tìm thấy phần tử vùng.</value>
+  </data>
+  <data name="Excavation_ZoneProgress" xml:space="preserve">
+    <value>Vùng {0}/{1}</value>
+  </data>
+  <data name="Excavation_NoZoneGeometry" xml:space="preserve">
+    <value>Không thể lấy hình học của vùng.</value>
+  </data>
+  <data name="Excavation_ZoneTooThin" xml:space="preserve">
+    <value>Vùng quá mỏng.</value>
+  </data>
+  <data name="Excavation_NoBottomFace" xml:space="preserve">
+    <value>Không thể lấy mặt đáy của vùng.</value>
+  </data>
+  <data name="Excavation_ZoneIncomplete" xml:space="preserve">
+    <value>Vùng này bị thiếu một phần.</value>
+  </data>
+  <data name="Excavation_NoSolids" xml:space="preserve">
+    <value>Không tạo được khối đào đắp.</value>
+  </data>
+  <data name="Excavation_CreatingDirectShapes" xml:space="preserve">
+    <value>Đang tạo khối DirectShape...</value>
+  </data>
+  <data name="Excavation_VolumeProgress" xml:space="preserve">
+    <value>Khối {0}/{1}</value>
+  </data>
+  <data name="Excavation_IncompleteCut" xml:space="preserve">
+    <value>Khối đào của vùng bị thiếu một phần.</value>
+  </data>
+  <data name="Excavation_IncompleteFill" xml:space="preserve">
+    <value>Khối đắp của vùng bị thiếu một phần.</value>
+  </data>
+  <data name="Excavation_CutOverrideFailed" xml:space="preserve">
+    <value>Không thể ghi đè màu hoặc đặt thể tích khối đào.</value>
+  </data>
+  <data name="Excavation_FillOverrideFailed" xml:space="preserve">
+    <value>Không thể ghi đè màu hoặc đặt thể tích khối đắp.</value>
+  </data>
+  <data name="Excavation_NoCut" xml:space="preserve">
+    <value>Vùng này không có khối đào.</value>
+  </data>
+  <data name="Excavation_NoFill" xml:space="preserve">
+    <value>Vùng này không có khối đắp.</value>
+  </data>
+  <data name="Excavation_CutCreated" xml:space="preserve">
+    <value>Đã tạo khối đào.</value>
+  </data>
+  <data name="Excavation_FillCreated" xml:space="preserve">
+    <value>Đã tạo khối đắp.</value>
+  </data>
+  <data name="Undo_Excavation" xml:space="preserve">
+    <value>Đào đắp</value>
+  </data>
+  <data name="Undo_ExcavationVolume" xml:space="preserve">
+    <value>Tạo khối đào đắp</value>
+  </data>
+  <data name="Undo_ExcavationParameters" xml:space="preserve">
+    <value>Tạo tham số đào đắp</value>
+  </data>
+  <data name="GridGet_SelectionEmpty" xml:space="preserve">
+    <value>Bạn chưa chọn phần tử nào.</value>
+  </data>
+  <data name="GridGet_PickPrompt" xml:space="preserve">
+    <value>Chọn phần tử cần xác định vị trí lưới trục.</value>
+  </data>
+  <data name="GridGet_NotEnoughDirections" xml:space="preserve">
+    <value>Cần ít nhất hai hướng lưới trục thẳng.</value>
+  </data>
+  <data name="GridGet_Calculating" xml:space="preserve">
+    <value>Đang tính vị trí theo lưới trục.</value>
+  </data>
+  <data name="Common_NoValidElements" xml:space="preserve">
+    <value>Không tìm thấy phần tử hợp lệ.</value>
+  </data>
+  <data name="GridGet_Analyzing" xml:space="preserve">
+    <value>Đang phân tích phần tử {0}</value>
+  </data>
+  <data name="GridGet_ApplyFailed" xml:space="preserve">
+    <value>Không thể ghi tham số {0}.</value>
+  </data>
+  <data name="GridGet_Applying" xml:space="preserve">
+    <value>Đang ghi giá trị cho phần tử {0}</value>
+  </data>
+  <data name="GridGet_SaveFailed" xml:space="preserve">
+    <value>Không thể lưu thay đổi vị trí lưới trục.</value>
+  </data>
+  <data name="GridGet_Summary" xml:space="preserve">
+    <value>Đã xử lý {0} phần tử, cập nhật {1}, có {2} vấn đề.</value>
+  </data>
+  <data name="GridGet_Canceled" xml:space="preserve">
+    <value>Đã hủy. Chưa lưu thay đổi.</value>
+  </data>
+  <data name="Undo_GridGet" xml:space="preserve">
+    <value>Xác định vị trí lưới trục</value>
+  </data>
+  <data name="Undo_GridLocationParameter" xml:space="preserve">
+    <value>Tạo tham số vị trí lưới trục</value>
+  </data>
+  <data name="Undo_GridLocationValues" xml:space="preserve">
+    <value>Ghi giá trị vị trí lưới trục</value>
+  </data>
+  <data name="GridGet_NoStraightGrids" xml:space="preserve">
+    <value>Không tìm thấy lưới trục thẳng trong tài liệu hiện hành.</value>
+  </data>
+  <data name="ExportToExcel_NoScheduleSelected" xml:space="preserve">
+    <value>Chưa chọn bảng thống kê.</value>
+  </data>
+  <data name="ExportToExcel_PickPrompt" xml:space="preserve">
+    <value>Chọn phần tử cần xuất.</value>
+  </data>
+  <data name="ExportToExcel_NoParameterSelected" xml:space="preserve">
+    <value>Chưa chọn tham số.</value>
+  </data>
+  <data name="ExportToExcel_CustomSchedule" xml:space="preserve">
+    <value>Bảng tùy chỉnh</value>
+  </data>
+  <data name="Formwork_AnalysisError" xml:space="preserve">
+    <value>Lỗi khi phân tích: {0}</value>
+  </data>
+  <data name="Formwork_SolidCalculationFailed" xml:space="preserve">
+    <value>Không thể tính toán hai khối hình học.</value>
+  </data>
+  <data name="Formwork_NoValidApplyElements" xml:space="preserve">
+    <value>Không có phần tử hợp lệ để ghi tham số.</value>
+  </data>
+  <data name="Formwork_StartGroupFailed" xml:space="preserve">
+    <value>Không thể bắt đầu nhóm giao dịch.</value>
+  </data>
+  <data name="Formwork_AddParametersError" xml:space="preserve">
+    <value>Lỗi khi thêm tham số: {0}</value>
+  </data>
+  <data name="Formwork_AddParametersFailed" xml:space="preserve">
+    <value>Không thể thêm tham số tùy chỉnh.</value>
+  </data>
+  <data name="Formwork_GetParametersFailed" xml:space="preserve">
+    <value>Không thể lấy tham số để ghi giá trị.</value>
+  </data>
+  <data name="Undo_FormworkArea" xml:space="preserve">
+    <value>Diện tích ván khuôn</value>
+  </data>
+  <data name="Undo_FormworkAddParameters" xml:space="preserve">
+    <value>Thêm tham số ván khuôn</value>
+  </data>
+  <data name="Undo_FormworkApplyParameters" xml:space="preserve">
+    <value>Ghi tham số ván khuôn</value>
+  </data>
+  <data name="MassByZone_UnnamedLink" xml:space="preserve">
+    <value>Liên kết chưa có tên</value>
+  </data>
+  <data name="MassByZone_PickMassPrompt" xml:space="preserve">
+    <value>Chọn phần tử khối làm vùng. Bấm Finish để hoàn tất.</value>
+  </data>
+  <data name="MassByZone_PickLinkedPrompt" xml:space="preserve">
+    <value>Chọn phần tử trong tệp liên kết. Bấm Finish để hoàn tất.</value>
+  </data>
+  <data name="MassByZone_MissingSharedParameters" xml:space="preserve">
+    <value>Không thể tạo tham số. Hãy thêm tệp tham số dùng chung vào dự án Revit trước.</value>
+  </data>
+  <data name="MassByZone_Processing" xml:space="preserve">
+    <value>Đang xử lý chia khối...</value>
+  </data>
+  <data name="MassByZone_NoValidZones" xml:space="preserve">
+    <value>Không tìm thấy vùng khối hợp lệ.</value>
+  </data>
+  <data name="MassByZone_ZoneProgress" xml:space="preserve">
+    <value>Đang xử lý vùng: {0}</value>
+  </data>
+  <data name="MassByZone_ElementProgress" xml:space="preserve">
+    <value>Phần tử: {0}/{1}</value>
+  </data>
+  <data name="MassByZone_FatalError" xml:space="preserve">
+    <value>Lỗi nghiêm trọng: {0}</value>
+  </data>
+  <data name="MassByZone_ElementCreated" xml:space="preserve">
+    <value>Đã tạo thành công.</value>
+  </data>
+  <data name="Undo_MassByZone" xml:space="preserve">
+    <value>Chia phần tử theo vùng khối</value>
+  </data>
+  <data name="Undo_CreateDividedElements" xml:space="preserve">
+    <value>Tạo phần tử đã chia</value>
+  </data>
+  <data name="Undo_MassParameters" xml:space="preserve">
+    <value>Chuẩn bị tham số chia khối</value>
+  </data>
+  <data name="ModellingFormwork_PickPrompt" xml:space="preserve">
+    <value>Chọn phần tử nguồn cho ván khuôn trong các mô hình liên kết.</value>
+  </data>
+  <data name="ModellingFormwork_NoInput" xml:space="preserve">
+    <value>Chọn ít nhất một phần tử liên kết trước khi chạy.</value>
+  </data>
+  <data name="ModellingFormwork_CreatingShapes" xml:space="preserve">
+    <value>Đang tạo DirectShape ván khuôn.</value>
+  </data>
+  <data name="ModellingFormwork_LinkedMissing" xml:space="preserve">
+    <value>Không tìm thấy phần tử liên kết.</value>
+  </data>
+  <data name="ModellingFormwork_ResolvingLinked" xml:space="preserve">
+    <value>Đang xác định phần tử liên kết</value>
+  </data>
+  <data name="ModellingFormwork_NonStructuralWall" xml:space="preserve">
+    <value>Đã bỏ qua tường phi kết cấu.</value>
+  </data>
+  <data name="ModellingFormwork_UnsupportedElement" xml:space="preserve">
+    <value>Đã bỏ qua phần tử liên kết chưa được hỗ trợ.</value>
+  </data>
+  <data name="ModellingFormwork_Filtering" xml:space="preserve">
+    <value>Đang lọc phần tử liên kết</value>
+  </data>
+  <data name="ModellingFormwork_NoSourceSolid" xml:space="preserve">
+    <value>Không thể lấy khối hình học của phần tử nguồn.</value>
+  </data>
+  <data name="ModellingFormwork_ReadingGeometry" xml:space="preserve">
+    <value>Đang đọc hình học</value>
+  </data>
+  <data name="ModellingFormwork_NoFormworkSolid" xml:space="preserve">
+    <value>Không thể lấy khối ván khuôn cho phần tử này.</value>
+  </data>
+  <data name="ModellingFormwork_CreatingSolids" xml:space="preserve">
+    <value>Đang tạo khối ván khuôn nguồn</value>
+  </data>
+  <data name="ModellingFormwork_SubtractFailed" xml:space="preserve">
+    <value>Không thể trừ phần hình học giao với phần tử {0}.</value>
+  </data>
+  <data name="ModellingFormwork_TransformFailed" xml:space="preserve">
+    <value>Không thể chuyển khối liên kết sang tọa độ mô hình chủ.</value>
+  </data>
+  <data name="ModellingFormwork_Transforming" xml:space="preserve">
+    <value>Đang chuyển đổi tọa độ khối ván khuôn</value>
+  </data>
+  <data name="ModellingFormwork_AnalyzingIntersections" xml:space="preserve">
+    <value>Đang phân tích giao nhau</value>
+  </data>
+  <data name="ModellingFormwork_NoShapes" xml:space="preserve">
+    <value>Chưa tạo được DirectShape ván khuôn nào.</value>
+  </data>
+  <data name="ModellingFormwork_ElementFailed" xml:space="preserve">
+    <value>Không thể tạo ván khuôn cho phần tử này.</value>
+  </data>
+  <data name="ModellingFormwork_ElementCreated" xml:space="preserve">
+    <value>Đã tạo ván khuôn.</value>
+  </data>
+  <data name="ModellingFormwork_ApproximateArea" xml:space="preserve">
+    <value>Đã dùng diện tích gần đúng vì không xác định được diện tích ván khuôn chính xác.</value>
+  </data>
+  <data name="ModellingFormwork_SetAreaFailed" xml:space="preserve">
+    <value>Không thể ghi tham số diện tích ván khuôn.</value>
+  </data>
+  <data name="ModellingFormwork_CopyParameterFailed" xml:space="preserve">
+    <value>Không thể sao chép tham số '{0}'.</value>
+  </data>
+  <data name="ModellingFormwork_CommitFailed" xml:space="preserve">
+    <value>Không thể lưu giao dịch dựng ván khuôn.</value>
+  </data>
+  <data name="ModellingFormwork_Result" xml:space="preserve">
+    <value>Đã tạo {0}/{1} DirectShape ván khuôn.</value>
+  </data>
+  <data name="ModellingFormwork_CreateParameterFailed" xml:space="preserve">
+    <value>Không thể tạo tham số '{0}': {1}</value>
+  </data>
+  <data name="ModellingFormwork_LinkedModelLabel" xml:space="preserve">
+    <value>Mô hình liên kết</value>
+  </data>
+  <data name="ModellingFormwork_SplitColumnFailed" xml:space="preserve">
+    <value>Đã dùng nguyên khối ván khuôn cột vì không thể chia khối.</value>
+  </data>
+  <data name="ModellingFormwork_SplitSidesFailed" xml:space="preserve">
+    <value>Đã dùng nguyên khối ván khuôn vì không thể tách phần bên và đáy.</value>
+  </data>
+  <data name="ModellingFormwork_TrimWarning" xml:space="preserve">
+    <value>Ván khuôn này có thể sai sau khi cắt giao với ván khuôn khác đã tạo.</value>
+  </data>
+  <data name="ModellingFormwork_EmptyElement" xml:space="preserve">
+    <value>Ván khuôn của phần tử này rỗng.</value>
+  </data>
+  <data name="ModellingFormwork_Progress" xml:space="preserve">
+    <value>{0}: {1}/{2}. Mục báo cáo: {3}</value>
+  </data>
+  <data name="Common_CanceledNoChanges" xml:space="preserve">
+    <value>Đã hủy. Dữ liệu chưa thay đổi.</value>
+  </data>
+  <data name="Undo_ModellingFormworkCreate" xml:space="preserve">
+    <value>Tạo DirectShape ván khuôn</value>
+  </data>
+  <data name="Undo_ModellingFormworkTrim" xml:space="preserve">
+    <value>Cắt giao DirectShape ván khuôn</value>
+  </data>
+  <data name="Undo_ModellingFormworkSet" xml:space="preserve">
+    <value>Ghi tham số dựng ván khuôn</value>
+  </data>
+  <data name="Undo_ModellingFormworkParameters" xml:space="preserve">
+    <value>Tạo tham số dựng ván khuôn</value>
+  </data>
+  <data name="ShadedOnPlane_PickPrompt" xml:space="preserve">
+    <value>Chọn phần tử để tính bóng đổ.</value>
+  </data>
+  <data name="ShadedOnPlane_PickLinkedPrompt" xml:space="preserve">
+    <value>Chọn phần tử trong mô hình liên kết.</value>
+  </data>
+  <data name="ShadedOnPlane_Only3D" xml:space="preserve">
+    <value>Công cụ này chỉ dùng được trong khung nhìn 3D.</value>
+  </data>
+  <data name="ShadedOnPlane_NoInputs" xml:space="preserve">
+    <value>Thêm ít nhất một phần tử mô hình hoặc phần tử liên kết trước khi chạy.</value>
+  </data>
+  <data name="ShadedOnPlane_Calculating" xml:space="preserve">
+    <value>Đang tính bóng đổ trên mặt phẳng cao độ đã chọn.</value>
+  </data>
+  <data name="ShadedOnPlane_AnalyzingModel" xml:space="preserve">
+    <value>Đang phân tích phần tử mô hình</value>
+  </data>
+  <data name="ShadedOnPlane_AnalyzingLinks" xml:space="preserve">
+    <value>Đang phân tích phần tử liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_NoResult" xml:space="preserve">
+    <value>Không tạo được kết quả bóng đổ.</value>
+  </data>
+  <data name="ShadedOnPlane_CreatingShape" xml:space="preserve">
+    <value>Đang tạo DirectShape bóng đổ</value>
+  </data>
+  <data name="ShadedOnPlane_SetAreaFailed" xml:space="preserve">
+    <value>Không thể ghi diện tích bóng đổ vào tham số.</value>
+  </data>
+  <data name="ShadedOnPlane_CommitFailed" xml:space="preserve">
+    <value>Không thể lưu giao dịch chiếu bóng. Revit có thể đã hoàn tác DirectShape vừa tạo.</value>
+  </data>
+  <data name="ShadedOnPlane_ShapeCreated" xml:space="preserve">
+    <value>Đã tạo DirectShape bóng đổ.</value>
+  </data>
+  <data name="ShadedOnPlane_Result" xml:space="preserve">
+    <value>Đã tạo bóng đổ trên cao độ {0}.</value>
+  </data>
+  <data name="ShadedOnPlane_ElementMissing" xml:space="preserve">
+    <value>Không tìm thấy phần tử hoặc danh mục của phần tử chưa được hỗ trợ.</value>
+  </data>
+  <data name="ShadedOnPlane_NoSolid" xml:space="preserve">
+    <value>Phần tử này không có khối hình học dùng được.</value>
+  </data>
+  <data name="ShadedOnPlane_TransformFailed" xml:space="preserve">
+    <value>Không thể chuyển khối phần tử liên kết sang tọa độ mô hình chủ.</value>
+  </data>
+  <data name="ShadedOnPlane_CalculationFailed" xml:space="preserve">
+    <value>Không thể tính bóng đổ của phần tử này.</value>
+  </data>
+  <data name="ShadedOnPlane_SolidJoinFailed" xml:space="preserve">
+    <value>Kết quả bóng đổ thiếu phần tử này vì không thể hợp nhất khối hình học của nó.</value>
+  </data>
+  <data name="ShadedOnPlane_Progress" xml:space="preserve">
+    <value>{0}: {1}/{2}. Vấn đề: {3}</value>
+  </data>
+  <data name="Undo_ShadedOnPlaneCreate" xml:space="preserve">
+    <value>Tạo bóng đổ trên mặt phẳng</value>
+  </data>
+  <data name="Undo_ShadedOnPlaneParameter" xml:space="preserve">
+    <value>Tạo tham số bóng đổ</value>
+  </data>
+  <data name="WallFinishing_PickPrompt" xml:space="preserve">
+    <value>Chọn phòng.</value>
+  </data>
+  <data name="WallFinishing_NoInputRooms" xml:space="preserve">
+    <value>Thêm ít nhất một phòng trước khi chạy.</value>
+  </data>
+  <data name="WallFinishing_SelectTypes" xml:space="preserve">
+    <value>Chọn cả loại tường kiến trúc và loại tường kết cấu.</value>
+  </data>
+  <data name="WallFinishing_RunningTitle" xml:space="preserve">
+    <value>Hoàn thiện tường theo phòng</value>
+  </data>
+  <data name="WallFinishing_Creating" xml:space="preserve">
+    <value>Đang tạo tường hoàn thiện từ đường bao phòng.</value>
+  </data>
+  <data name="WallFinishing_Canceled" xml:space="preserve">
+    <value>Đã hủy. Dữ liệu chưa thay đổi.</value>
+  </data>
+  <data name="WallFinishing_Processing" xml:space="preserve">
+    <value>Đang xử lý phòng {0}</value>
+  </data>
+  <data name="WallFinishing_RoomMissing" xml:space="preserve">
+    <value>Không tìm thấy phòng.</value>
+  </data>
+  <data name="WallFinishing_CreatedForRoom" xml:space="preserve">
+    <value>Đã tạo {0} tường cho phòng {1}</value>
+  </data>
+  <data name="WallFinishing_Summary" xml:space="preserve">
+    <value>Đã xử lý {0} phòng, tạo {1} tường. Số mục báo cáo: {2}.</value>
+  </data>
+  <data name="WallFinishing_ValidSegments" xml:space="preserve">
+    <value>Có {0} đoạn tường hợp lệ và {1} vấn đề.</value>
+  </data>
+  <data name="WallFinishing_WallsCreated" xml:space="preserve">
+    <value>Đã tạo {0} tường.</value>
+  </data>
+  <data name="WallFinishing_ExpectedWalls" xml:space="preserve">
+    <value> Dự kiến {0} tường.</value>
+  </data>
+  <data name="WallFinishing_NoBoundary" xml:space="preserve">
+    <value>Không thể lấy đường bao phòng.</value>
+  </data>
+  <data name="WallFinishing_NoHost" xml:space="preserve">
+    <value>Không tìm thấy phần tử chủ cho đoạn tường này.</value>
+  </data>
+  <data name="WallFinishing_UnknownHostType" xml:space="preserve">
+    <value>Không thể xác định loại tường kiến trúc hay kết cấu từ phần tử chủ.</value>
+  </data>
+  <data name="WallFinishing_SkippedSeparator" xml:space="preserve">
+    <value>Đã bỏ qua cạnh phân cách phòng.</value>
+  </data>
+  <data name="WallFinishing_NoSegment" xml:space="preserve">
+    <value>Không thể tạo đoạn tường hoàn thiện nào.</value>
+  </data>
+  <data name="WallFinishing_OffsetFailed" xml:space="preserve">
+    <value>Không thể tạo đường cong lệch từ đường bao.</value>
+  </data>
+  <data name="WallFinishing_CurveTooShort" xml:space="preserve">
+    <value>Đường định vị tường vừa tạo quá ngắn.</value>
+  </data>
+  <data name="WallFinishing_CreateFailed" xml:space="preserve">
+    <value>Không thể tạo tường: {0}</value>
+  </data>
+  <data name="WallFinishing_UpdateJoinFailed" xml:space="preserve">
+    <value>Không thể cập nhật thiết lập nối tường: {0}</value>
+  </data>
+  <data name="WallFinishing_SetHeightFailed" xml:space="preserve">
+    <value>Không thể đặt chiều cao tường vừa tạo.</value>
+  </data>
+  <data name="WallFinishing_SetHeightError" xml:space="preserve">
+    <value>Không thể đặt chiều cao tường vừa tạo: {0}</value>
+  </data>
+  <data name="WallFinishing_SetLocationFailed" xml:space="preserve">
+    <value>Không thể đặt đường định vị tường: {0}</value>
+  </data>
+  <data name="WallFinishing_SetRoomBoundingFailed" xml:space="preserve">
+    <value>Không thể đặt thuộc tính bao phòng: {0}</value>
+  </data>
+  <data name="WallFinishing_CopyFailed" xml:space="preserve">
+    <value>Không thể sao chép {0} sang {1}.</value>
+  </data>
+  <data name="WallFinishing_CopyError" xml:space="preserve">
+    <value>Không thể sao chép giá trị tham số: {0}</value>
+  </data>
+  <data name="WallFinishing_JoinFailed" xml:space="preserve">
+    <value>Không thể nối tường vừa tạo vào phần tử chủ {0}: {1}</value>
+  </data>
+  <data name="WallFinishing_NoHostCategory" xml:space="preserve">
+    <value>Phần tử chủ không có danh mục.</value>
+  </data>
+  <data name="WallFinishing_ArchitecturalColumn" xml:space="preserve">
+    <value>cột kiến trúc</value>
+  </data>
+  <data name="WallFinishing_StructuralColumn" xml:space="preserve">
+    <value>cột kết cấu</value>
+  </data>
+  <data name="WallFinishing_NoLinkedHost" xml:space="preserve">
+    <value>Không tìm thấy phần tử chủ trong mô hình liên kết.</value>
+  </data>
+  <data name="WallFinishing_NoHostHeight" xml:space="preserve">
+    <value>Không thể lấy chiều cao phần tử chủ ({0}).</value>
+  </data>
+  <data name="WallFinishing_Progress" xml:space="preserve">
+    <value>Phòng: {0}/{1}   Tường đã tạo: {2}</value>
+  </data>
+  <data name="Undo_WallFinishingCreate" xml:space="preserve">
+    <value>Tạo tường hoàn thiện</value>
+  </data>
+  <data name="Undo_WallFinishingJoin" xml:space="preserve">
+    <value>Nối tường hoàn thiện vào phần tử chủ</value>
+  </data>
+  <data name="WallFinishing_RoomIssue" xml:space="preserve">
+    <value>Có vấn đề</value>
+  </data>
+  <data name="WallFinishing_RoomReady" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="OffsetWall_PickPrompt" xml:space="preserve">
+    <value>Chọn tường.</value>
+  </data>
+  <data name="OffsetWall_NoInput" xml:space="preserve">
+    <value>Thêm ít nhất một tường trước khi chạy.</value>
+  </data>
+  <data name="OffsetWall_NoStructuralSource" xml:space="preserve">
+    <value>Chọn mô hình hiện tại hoặc ít nhất một mô hình liên kết làm nguồn kết cấu.</value>
+  </data>
+  <data name="OffsetWall_Running" xml:space="preserve">
+    <value>Đang tìm giao với kết cấu và cập nhật độ lệch đỉnh tường.</value>
+  </data>
+  <data name="OffsetWall_CanceledBeforeChanges" xml:space="preserve">
+    <value>Đã hủy trước khi thay đổi phần tử Revit.</value>
+  </data>
+  <data name="OffsetWall_WallMissing" xml:space="preserve">
+    <value>Không tìm thấy tường.</value>
+  </data>
+  <data name="OffsetWall_SkippedWall" xml:space="preserve">
+    <value>Đã bỏ qua tường {0}.</value>
+  </data>
+  <data name="OffsetWall_TopOffsetAlreadyModified" xml:space="preserve">
+    <value>Độ lệch đỉnh đã được chỉnh. Tắt tùy chọn bỏ qua để xử lý tường này.</value>
+  </data>
+  <data name="OffsetWall_WallProcessed" xml:space="preserve">
+    <value>Đã xử lý tường {0}.</value>
+  </data>
+  <data name="OffsetWall_NoOffset" xml:space="preserve">
+    <value>Tường không cần chỉnh độ lệch.</value>
+  </data>
+  <data name="OffsetWall_NoUpdates" xml:space="preserve">
+    <value>Hoàn tất. Đã xử lý {0} tường, chưa cập nhật tường nào.</value>
+  </data>
+  <data name="Undo_OffsetWalls" xml:space="preserve">
+    <value>Chỉnh đỉnh tường</value>
+  </data>
+  <data name="OffsetWall_RolledBack" xml:space="preserve">
+    <value>Đã hủy và hoàn tác giao dịch. Dữ liệu chưa thay đổi.</value>
+  </data>
+  <data name="OffsetWall_TopOffsetReadOnly" xml:space="preserve">
+    <value>Tham số độ lệch đỉnh chỉ đọc.</value>
+  </data>
+  <data name="OffsetWall_SetTopOffsetFailed" xml:space="preserve">
+    <value>Không thể ghi tham số độ lệch đỉnh.</value>
+  </data>
+  <data name="OffsetWall_BaseOffsetReadOnly" xml:space="preserve">
+    <value>Tham số độ lệch chân tường chỉ đọc.</value>
+  </data>
+  <data name="OffsetWall_SetBaseOffsetFailed" xml:space="preserve">
+    <value>Không thể ghi tham số độ lệch chân tường.</value>
+  </data>
+  <data name="OffsetWall_WallApplied" xml:space="preserve">
+    <value>Đã áp dụng cho tường {0}.</value>
+  </data>
+  <data name="OffsetWall_CanceledDeepCheck" xml:space="preserve">
+    <value>Đã hủy khi kiểm tra chi tiết sau khi chỉnh độ lệch.</value>
+  </data>
+  <data name="OffsetWall_ReviewMessage" xml:space="preserve">
+    <value>Vui lòng kiểm tra. {0}</value>
+  </data>
+  <data name="OffsetWall_WallDeepChecked" xml:space="preserve">
+    <value>Đã kiểm tra chi tiết tường {0}.</value>
+  </data>
+  <data name="OffsetWall_CanceledAfterUpdate" xml:space="preserve">
+    <value>Đã hủy sau khi cập nhật {0} tường.</value>
+  </data>
+  <data name="OffsetWall_SummaryWithProfiles" xml:space="preserve">
+    <value>Hoàn tất. Đã xử lý {0} tường, cập nhật {1} và sửa biên dạng {2} tường.</value>
+  </data>
+  <data name="OffsetWall_Summary" xml:space="preserve">
+    <value>Hoàn tất. Đã xử lý {0} tường và cập nhật {1} tường.</value>
+  </data>
+  <data name="OffsetWall_ProfileChecked" xml:space="preserve">
+    <value>Đã kiểm tra biên dạng tường {0}.</value>
+  </data>
+  <data name="OffsetWall_ProfileEdited" xml:space="preserve">
+    <value>Đã sửa biên dạng.</value>
+  </data>
+  <data name="OffsetWall_StraightWallsOnly" xml:space="preserve">
+    <value>Chỉ có thể sửa biên dạng tường thẳng.</value>
+  </data>
+  <data name="OffsetWall_NoUsableStructure" xml:space="preserve">
+    <value>Không tìm thấy khối kết cấu dùng được để sửa biên dạng tường.</value>
+  </data>
+  <data name="OffsetWall_NoWallSolid" xml:space="preserve">
+    <value>Không thể lấy khối hình học tường để sửa biên dạng.</value>
+  </data>
+  <data name="OffsetWall_NoProfileCurves" xml:space="preserve">
+    <value>Không thể xác định đường biên dạng tường sau khi cắt giao với khối kết cấu.</value>
+  </data>
+  <data name="OffsetWall_InvalidProfileWall" xml:space="preserve">
+    <value>Revit không tạo được tường có biên dạng hợp lệ.</value>
+  </data>
+  <data name="OffsetWall_ProfileAdjusted" xml:space="preserve">
+    <value>Đã sửa biên dạng và chỉnh độ lệch đỉnh theo khung kết cấu.</value>
+  </data>
+  <data name="OffsetWall_EditError" xml:space="preserve">
+    <value>Không thể sửa biên dạng tường: {0}</value>
+  </data>
+  <data name="OffsetWall_CannotValidateCreatedSolid" xml:space="preserve">
+    <value>Không thể xác thực khối tường vừa tạo để chỉnh độ lệch theo khung kết cấu.</value>
+  </data>
+  <data name="OffsetWall_ReadOnlyAfterEdit" xml:space="preserve">
+    <value>Không thể chỉnh độ lệch đỉnh sau khi sửa biên dạng vì tham số chỉ đọc.</value>
+  </data>
+  <data name="OffsetWall_CannotAdjustAfterEdit" xml:space="preserve">
+    <value>Không thể chỉnh độ lệch đỉnh sau khi sửa biên dạng.</value>
+  </data>
+  <data name="OffsetWall_AdjustAfterEditError" xml:space="preserve">
+    <value>Không thể chỉnh độ lệch đỉnh sau khi sửa biên dạng: {0}</value>
+  </data>
+  <data name="OffsetWall_CutError" xml:space="preserve">
+    <value>Không thể cắt phần kết cấu giao với tường: {0}</value>
+  </data>
+  <data name="OffsetWall_WouldRemoveSolid" xml:space="preserve">
+    <value>Sửa biên dạng này sẽ làm mất toàn bộ khối tường.</value>
+  </data>
+  <data name="OffsetWall_FindInsertsFailed" xml:space="preserve">
+    <value>Không thể tìm các phần tử gắn vào tường: {0}</value>
+  </data>
+  <data name="OffsetWall_SnapshotOpeningFailed" xml:space="preserve">
+    <value>Không thể ghi lại lỗ mở trên tường {0}.</value>
+  </data>
+  <data name="OffsetWall_SnapshotFamilyFailed" xml:space="preserve">
+    <value>Không thể ghi lại phiên bản family gắn tường {0}.</value>
+  </data>
+  <data name="OffsetWall_HostedLevelFailed" xml:space="preserve">
+    <value>Không thể lấy cao độ của phiên bản family gắn tường {0}.</value>
+  </data>
+  <data name="OffsetWall_UnsupportedInsert" xml:space="preserve">
+    <value>Chưa hỗ trợ phần tử gắn tường {0}.</value>
+  </data>
+  <data name="OffsetWall_RestoreInsertFailed" xml:space="preserve">
+    <value>Không thể khôi phục phần tử gắn tường {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_UnjoinFailed" xml:space="preserve">
+    <value>Không thể hủy nối tường với phần tử {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_RejoinFailed" xml:space="preserve">
+    <value>Không thể nối lại tường với phần tử {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_DisallowJoinFailed" xml:space="preserve">
+    <value>Không thể chặn nối tại đầu tường {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_ProfileEditedDetail" xml:space="preserve">
+    <value>{0}. Đã sửa biên dạng.</value>
+  </data>
+  <data name="OffsetWall_IntersectionCounts" xml:space="preserve">
+    <value>Phần tử giao trong mô hình hiện tại/liên kết: {0}/{1}</value>
+  </data>
+  <data name="OffsetWall_BasicWallsOnly" xml:space="preserve">
+    <value>Công cụ chỉ chỉnh được độ lệch tường cơ bản.</value>
+  </data>
+  <data name="OffsetWall_NoTopLevel" xml:space="preserve">
+    <value>Tường phải có cao độ ràng buộc đỉnh.</value>
+  </data>
+  <data name="OffsetWall_TopAttached" xml:space="preserve">
+    <value>Đỉnh tường đang gắn với phần tử khác nên không thể chỉnh độ lệch an toàn.</value>
+  </data>
+  <data name="OffsetWall_SkippedStructural" xml:space="preserve">
+    <value>Tường kết cấu được bỏ qua.</value>
+  </data>
+  <data name="OffsetWall_ValidateFailed" xml:space="preserve">
+    <value>Không thể xác thực tường: {0}</value>
+  </data>
+  <data name="OffsetWall_RevitFailureUnknown" xml:space="preserve">
+    <value>Lỗi Revit chưa xác định.</value>
+  </data>
+  <data name="Undo_OffsetWallEditProfile" xml:space="preserve">
+    <value>Sửa biên dạng tường</value>
+  </data>
+  <data name="Undo_OffsetWallPrepareProfile" xml:space="preserve">
+    <value>Chuẩn bị sửa biên dạng tường</value>
+  </data>
+  <data name="Undo_OffsetWallCreateProfile" xml:space="preserve">
+    <value>Tạo tường theo biên dạng</value>
+  </data>
+  <data name="Undo_OffsetWallReplaceProfile" xml:space="preserve">
+    <value>Thay tường bằng tường có biên dạng mới</value>
+  </data>
+  <data name="Undo_OffsetWallRestore" xml:space="preserve">
+    <value>Khôi phục phần tử gắn tường và liên kết nối</value>
+  </data>
+  <data name="Undo_OffsetWallAgain" xml:space="preserve">
+    <value>Chỉnh lại độ lệch tường</value>
+  </data>
+  <data name="OffsetWall_NoProfileCut" xml:space="preserve">
+    <value>Các khối kết cấu không cắt vào tường sau khi chỉnh độ lệch đỉnh.</value>
+  </data>
+  <data name="OffsetWall_Done" xml:space="preserve">
+    <value>Hoàn tất.</value>
+  </data>
+  <data name="ReportLabel_Success" xml:space="preserve">
+    <value>Thành công</value>
+  </data>
+  <data name="ReportLabel_Fail" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="ReportLabel_Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="ReportLabel_Warning" xml:space="preserve">
+    <value>Cảnh báo</value>
+  </data>
+  <data name="ReportLabel_Missing" xml:space="preserve">
+    <value>Thiếu</value>
+  </data>
+  <data name="ReportLabel_Skipped" xml:space="preserve">
+    <value>Đã bỏ qua</value>
+  </data>
+  <data name="ReportLabel_Review" xml:space="preserve">
+    <value>Cần kiểm tra</value>
+  </data>
+  <data name="ReportLabel_Tool" xml:space="preserve">
+    <value>Công cụ</value>
+  </data>
+  <data name="ReportLabel_System" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="ReportLabel_Info" xml:space="preserve">
+    <value>Thông tin</value>
+  </data>
+  <data name="Common_Ready" xml:space="preserve">
+    <value>Sẵn sàng.</value>
+  </data>
+  <data name="Formwork_SelectSupported" xml:space="preserve">
+    <value>Hãy chọn các phần tử kết cấu được hỗ trợ trong Revit.</value>
+  </data>
+  <data name="Formwork_AnalysisSummary" xml:space="preserve">
+    <value>Đã phân tích {0} phần tử. Tổng diện tích ván khuôn: {1:F2} m², tổng thể tích: {2:F2} m³</value>
+  </data>
+  <data name="Formwork_NoSupportedElements" xml:space="preserve">
+    <value>Không tìm thấy phần tử được hỗ trợ trong lựa chọn hiện tại.</value>
+  </data>
+  <data name="CatchChanges_FileMissing" xml:space="preserve">
+    <value>Không tìm thấy tệp bản chụp.</value>
+  </data>
+  <data name="CatchChanges_FileInvalid" xml:space="preserve">
+    <value>Tệp bản chụp trống hoặc không hợp lệ.</value>
+  </data>
+  <data name="CopyParameter_Picked" xml:space="preserve">
+    <value>Đã chọn</value>
+  </data>
+  <data name="CopyParameter_Added" xml:space="preserve">
+    <value>Đã thêm</value>
+  </data>
+  <data name="CopyParameter_SelectionSummary" xml:space="preserve">
+    <value>{0} {1} phần tử và nạp {2} định nghĩa tham số.</value>
+  </data>
+  <data name="Excavation_LabelTopo" xml:space="preserve">
+    <value>địa hình</value>
+  </data>
+  <data name="Excavation_LabelZone" xml:space="preserve">
+    <value>vùng tính toán</value>
+  </data>
+  <data name="PropertySelection_CurrentSelection" xml:space="preserve">
+    <value>Lựa chọn hiện tại</value>
+  </data>
+  <data name="PropertySelection_ActiveView" xml:space="preserve">
+    <value>Khung nhìn hiện hành</value>
+  </data>
+  <data name="PropertySelection_ActiveViewDetail" xml:space="preserve">
+    <value>Khung nhìn hiện hành: {0}</value>
+  </data>
+  <data name="StorageType_Integer" xml:space="preserve">
+    <value>Số nguyên</value>
+  </data>
+  <data name="StorageType_Double" xml:space="preserve">
+    <value>Số thực</value>
+  </data>
+  <data name="StorageType_String" xml:space="preserve">
+    <value>Văn bản</value>
+  </data>
+  <data name="StorageType_ElementId" xml:space="preserve">
+    <value>ID phần tử</value>
+  </data>
+  <data name="StorageType_None" xml:space="preserve">
+    <value>Không có</value>
+  </data>
+  <data name="BeamViewSection_DirectionVertical" xml:space="preserve">
+    <value>đứng</value>
+  </data>
+  <data name="BeamViewSection_DirectionHorizontal" xml:space="preserve">
+    <value>ngang</value>
+  </data>
+  <data name="Tool1_NoInput" xml:space="preserve">
+    <value>Chưa có dữ liệu để xử lý.</value>
+  </data>
+  <data name="Tool1_Summary" xml:space="preserve">
+    <value>Đã đánh giá {0} hạng mục. Tổng điểm ưu tiên: {1}. {2}.</value>
+  </data>
+  <data name="Tool1_ApprovalCount" xml:space="preserve">
+    <value>Số mục cần phê duyệt: {0}</value>
+  </data>
+  <data name="Tool1_NoApprovals" xml:space="preserve">
+    <value>Không có mục cần phê duyệt</value>
+  </data>
+  <data name="Tool1_PriorityHigh" xml:space="preserve">
+    <value>cao</value>
+  </data>
+  <data name="Tool1_PriorityMedium" xml:space="preserve">
+    <value>trung bình</value>
+  </data>
+  <data name="Tool1_PriorityLow" xml:space="preserve">
+    <value>thấp</value>
+  </data>
+  <data name="Report_PrefixFailed" xml:space="preserve">
+    <value>[Thất bại] {0}</value>
+  </data>
+  <data name="Report_PrefixWarning" xml:space="preserve">
+    <value>[Cảnh báo] {0}</value>
+  </data>
+  <data name="Core_NullParameterElement" xml:space="preserve">
+    <value>Không thể lấy giá trị tham số vì thiếu phần tử.</value>
+  </data>
+  <data name="Core_SharedParameterFileFailed" xml:space="preserve">
+    <value>Không thể tạo tệp tham số dùng chung.</value>
+  </data>
+  <data name="Core_ParameterBindingFailed" xml:space="preserve">
+    <value>Không thể tạo hoặc cập nhật liên kết tham số.</value>
+  </data>
+  <data name="ShadedOnPlane_ParallelProjection" xml:space="preserve">
+    <value>Hướng chiếu song song với mặt phẳng đích.</value>
+  </data>
+  <data name="Category_StructuralFraming" xml:space="preserve">
+    <value>Khung kết cấu</value>
+  </data>
+</root>

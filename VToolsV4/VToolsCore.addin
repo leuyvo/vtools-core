@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>VTools Core</Name>
+    <Assembly>VTools Core\VToolsCore.dll</Assembly>
+    <AddInId>BAE4CE75-07E0-4896-A9B1-DCCA2DB34C6D</AddInId>
+    <FullClassName>VToolsV4.Application</FullClassName>
+    <VendorId>VTLU</VendorId>
+    <VendorDescription>VTools Core</VendorDescription>
+  </AddIn>
+</RevitAddIns>

@@ -1,0 +1,69 @@
+## .gitignore for VTools Revit Plugin Project
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Build results
+# =========================
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+bld/
+artifacts/
+
+# =========================
+# NuGet
+# =========================
+*.nupkg
+*.snupkg
+packages/
+!packages/repositories.config
+
+# =========================
+# .NET / MSBuild
+# =========================
+project.lock.json
+project.fragment.lock.json
+*.binlog
+
+# =========================
+# Test Results
+# =========================
+[Tt]est[Rr]esult*/
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+CodeCoverage/
+
+# =========================
+# Temporary files
+# =========================
+~$*
+*~
+*.tmp
+*.temp
+*.cache
+
+# =========================
+# JetBrains Rider
+# =========================
+.idea/
+*.sln.iml
+
+# =========================
+# macOS / Linux
+# =========================
+.DS_Store
+Thumbs.db

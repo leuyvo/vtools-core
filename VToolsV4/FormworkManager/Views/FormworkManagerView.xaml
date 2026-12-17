@@ -1,0 +1,351 @@
+<Window x:Class="VToolsV4.FormworkManager.Views.FormworkManagerView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize Formwork_Title}"
+        Topmost="True"
+        Height="800"
+        Width="1080"
+        MinHeight="680"
+        MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SummaryLabelText" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            </Style>
+
+            <Style x:Key="SummaryValueText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="26"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+                <Setter Property="Margin" Value="0,4,0,0"/>
+            </Style>
+
+            <Style x:Key="FormworkFieldLabelText" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
+            <StackPanel>
+                <TextBlock Style="{StaticResource WindowHeaderText}"
+                           Text="{core:Localize Formwork_Title}"
+                           Foreground="{StaticResource PrimaryBrush}"/>
+                <TextBlock Text="{core:Localize Formwork_Description}"
+                           Foreground="{StaticResource SecondaryTextBrush}"
+                           TextWrapping="Wrap"
+                           Margin="10,0,10,10"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Summary -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
+            <UniformGrid Columns="4">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Style="{StaticResource SummaryLabelText}"
+                               Text="{core:Localize Formwork_SelectedElements}"/>
+                    <TextBlock Style="{StaticResource SummaryValueText}"
+                               Text="{Binding ElementCount}"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Style="{StaticResource SummaryLabelText}"
+                               Text="{core:Localize Formwork_TotalArea}"/>
+                    <TextBlock Style="{StaticResource SummaryValueText}"
+                               Text="{Binding TotalArea, StringFormat={}{0:F2} m²}"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Style="{StaticResource SummaryLabelText}"
+                               Text="{core:Localize Formwork_TotalVolume}"/>
+                    <TextBlock Style="{StaticResource SummaryValueText}"
+                               Text="{Binding TotalVolume, StringFormat={}{0:F2} m³}"/>
+                </StackPanel>
+
+                <Grid>
+                    <Button Padding="12,6"
+                            MinWidth="120"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource RaisedButton}"
+                            Background="{StaticResource WarningBrush}"
+                            Command="{Binding ShowErrorsCommand}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center">
+                                <Run Text="{core:Localize Formwork_ErrorCountLabel}"/><Run Text="{Binding TotalErrorCount, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </UniformGrid>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Selection / setup -->
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="0,0,16,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FormworkFieldLabelText}"
+                                       Text="{core:Localize Formwork_ParameterLabel}"/>
+                            <ComboBox ItemsSource="{Binding AvailableParameters}"
+                                      SelectedItem="{Binding SelectedNameDefinition}"
+                                      MinWidth="220"
+                                      HorizontalAlignment="Stretch"
+                                      DisplayMemberPath="Name">
+                                <ComboBox.ToolTip>
+                                    <TextBlock Text="{core:Localize Formwork_ParameterToolTip}"/>
+                                </ComboBox.ToolTip>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FormworkFieldLabelText}"
+                                       Text="{core:Localize Formwork_MaterialLabel}"/>
+                            <ComboBox ItemsSource="{Binding AvailableMaterials}"
+                                      SelectedItem="{Binding SelectedFormworkMaterial}"
+                                      MinWidth="220"
+                                      HorizontalAlignment="Stretch"
+                                      DisplayMemberPath="Name">
+                                <ComboBox.ToolTip>
+                                    <TextBlock Text="{core:Localize Formwork_MaterialToolTip}"/>
+                                </ComboBox.ToolTip>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Bottom">
+                        <Button Content="{core:Localize RetrieveSelection}"
+                                Command="{Binding RetrieveSelectionCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="150"
+                                Margin="0,0,8,0"/>
+
+                        <Button Content="{core:Localize Clear}"
+                                Command="{Binding ClearCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="120"
+                                Margin="0"/>
+                    </StackPanel>
+                </Grid>
+
+                <TabControl Grid.Row="1">
+                    <TabItem Header="{core:Localize Formwork_TabFloor}">
+                        <DataGrid ItemsSource="{Binding FloorItems}"
+                                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  IsReadOnly="True"
+                                  SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnID}" Binding="{Binding ElementId}" Width="80"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnOriginalFormworkArea}" Binding="{Binding OriginalFormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnIntersectionArea}" Binding="{Binding IntersectionAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnFormworkArea}" Binding="{Binding FormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnVolume}" Binding="{Binding VolumeDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_Ratio}" Binding="{Binding VolumeFormworkAreaRatioDisplay}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+
+                    <TabItem Header="{core:Localize Formwork_TabBeam}">
+                        <DataGrid ItemsSource="{Binding BeamItems}"
+                                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  IsReadOnly="True"
+                                  SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnID}" Binding="{Binding ElementId}" Width="80"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnOriginalFormworkArea}" Binding="{Binding OriginalFormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnIntersectionArea}" Binding="{Binding IntersectionAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnFormworkArea}" Binding="{Binding FormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnVolume}" Binding="{Binding VolumeDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_Ratio}" Binding="{Binding VolumeFormworkAreaRatioDisplay}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+
+                    <TabItem Header="{core:Localize Formwork_TabColumn}">
+                        <DataGrid ItemsSource="{Binding ColumnItems}"
+                                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  IsReadOnly="True"
+                                  SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnID}" Binding="{Binding ElementId}" Width="80"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnOriginalFormworkArea}" Binding="{Binding OriginalFormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnIntersectionArea}" Binding="{Binding IntersectionAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnFormworkArea}" Binding="{Binding FormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnVolume}" Binding="{Binding VolumeDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_Ratio}" Binding="{Binding VolumeFormworkAreaRatioDisplay}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+
+                    <TabItem Header="{core:Localize Formwork_TabWall}">
+                        <DataGrid ItemsSource="{Binding WallItems}"
+                                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  IsReadOnly="True"
+                                  SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnID}" Binding="{Binding ElementId}" Width="80"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnOriginalFormworkArea}" Binding="{Binding OriginalFormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnIntersectionArea}" Binding="{Binding IntersectionAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnFormworkArea}" Binding="{Binding FormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnVolume}" Binding="{Binding VolumeDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_Ratio}" Binding="{Binding VolumeFormworkAreaRatioDisplay}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+
+                    <TabItem Header="{core:Localize Formwork_TabFoundation}">
+                        <DataGrid ItemsSource="{Binding FoundationItems}"
+                                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  IsReadOnly="True"
+                                  SelectionChanged="DataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnID}" Binding="{Binding ElementId}" Width="80"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnOriginalFormworkArea}" Binding="{Binding OriginalFormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnIntersectionArea}" Binding="{Binding IntersectionAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnFormworkArea}" Binding="{Binding FormworkAreaDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnVolume}" Binding="{Binding VolumeDisplay}" Width="Auto"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_Ratio}" Binding="{Binding VolumeFormworkAreaRatioDisplay}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+
+                    <TabItem Header="{core:Localize Formwork_TabReport}">
+                        <Grid Margin="0,8,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+                                <Button Content="{core:Localize Formwork_ReportRefresh}"
+                                        Command="{Binding Report.RefreshCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="100"
+                                        Margin="0,0,8,0"/>
+                                <Button Content="{core:Localize Formwork_ReportOpenLog}"
+                                        Command="{Binding Report.OpenLogFileCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="100"
+                                        Margin="0,0,8,0"/>
+                                <Button Content="{core:Localize Formwork_ReportOpenFolder}"
+                                        Command="{Binding Report.OpenLogFolderCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="120"/>
+                            </StackPanel>
+
+                            <ListBox Grid.Row="1"
+                                     ItemsSource="{Binding Report.Lines}"
+                                     FontFamily="Consolas"
+                                     FontSize="12"/>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="{Binding StatusMessage}"
+                       Foreground="{StaticResource SecondaryTextBrush}"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="0,0,16,0"/>
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Content="{core:Localize Formwork_AnalyzeSelection}"
+                        Command="{Binding AnalyzeCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        MinWidth="140"
+                        Margin="0,0,8,0"/>
+
+                <Button Content="{core:Localize Formwork_SaveToParameters}"
+                        Command="{Binding ApplyCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        MinWidth="150"
+                        Margin="0,0,8,0"/>
+
+                <Button Content="{core:Localize Close}"
+                        Command="{Binding CloseCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                        Style="{StaticResource SecondaryButton}"
+                        MinWidth="90"
+                        Margin="0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

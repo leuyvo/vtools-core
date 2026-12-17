@@ -1,0 +1,2955 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Process" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Execute" xml:space="preserve">
+    <value>Execute</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Input" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="Result" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Vietnamese" xml:space="preserve">
+    <value>Vietnamese</value>
+  </data>
+  <data name="Tool1_Title" xml:space="preserve">
+    <value>Tool 1 - Example Tool / Công cụ 1 - Công cụ mẫu</value>
+  </data>
+  <data name="Tool1_Header" xml:space="preserve">
+    <value>Tool 1 / Công cụ 1</value>
+  </data>
+  <data name="Tool1_Description" xml:space="preserve">
+    <value>Example Tool 1 for complex business logic (MVVM + RevitHandler)</value>
+  </data>
+  <data name="Tool1_InputHint" xml:space="preserve">
+    <value>Example: Task name|priority=high|risk=medium|effort=3</value>
+  </data>
+  <data name="Tool1_ResultsPlaceholder" xml:space="preserve">
+    <value>Results will appear here</value>
+  </data>
+  <data name="Tool1_BusinessLogicScenario" xml:space="preserve">
+    <value>Complex Business Logic Scenario</value>
+  </data>
+  <data name="Tool1_DecisionDetails" xml:space="preserve">
+    <value>Decision Details:</value>
+  </data>
+  <data name="Tool1_Warnings" xml:space="preserve">
+    <value>Warnings:</value>
+  </data>
+  <data name="Formwork_Title" xml:space="preserve">
+    <value>Formwork Manager</value>
+  </data>
+  <data name="Formwork_Description" xml:space="preserve">
+    <value>Analyze selected walls, floors, and structural elements for formwork quantities.</value>
+  </data>
+  <data name="Formwork_SelectedElements" xml:space="preserve">
+    <value>Selected Elements</value>
+  </data>
+  <data name="Formwork_TotalArea" xml:space="preserve">
+    <value>Total Formwork Area</value>
+  </data>
+  <data name="Formwork_TotalVolume" xml:space="preserve">
+    <value>Total Volume</value>
+  </data>
+  <data name="Formwork_AnalyzeSelection" xml:space="preserve">
+    <value>Analyze Selection</value>
+  </data>
+  <data name="Formwork_SelectAndAnalyze" xml:space="preserve">
+    <value>Select structural elements and click Analyze.</value>
+  </data>
+  <data name="Formwork_ClearedResults" xml:space="preserve">
+    <value>Cleared results. Select elements and analyze again.</value>
+  </data>
+  <data name="Formwork_RevitContextRequired" xml:space="preserve">
+    <value>Revit context is required to analyze formwork.</value>
+  </data>
+  <data name="Formwork_ColumnID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Formwork_ColumnCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Formwork_ColumnName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Formwork_ColumnArea" xml:space="preserve">
+    <value>Area (m²)</value>
+  </data>
+  <data name="Formwork_ColumnVolume" xml:space="preserve">
+    <value>Volume (m³)</value>
+  </data>
+  <data name="App_TabName" xml:space="preserve">
+    <value>VTools v4</value>
+  </data>
+  <data name="App_PanelName" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="App_Tool1Name" xml:space="preserve">
+    <value>Tool 1 / Công cụ 1</value>
+  </data>
+  <data name="App_Tool1Tooltip" xml:space="preserve">
+    <value>First example tool using MVVM pattern</value>
+  </data>
+  <data name="App_FormworkManagerName" xml:space="preserve">
+    <value>Formwork Manager</value>
+  </data>
+  <data name="App_FormworkManagerTooltip" xml:space="preserve">
+    <value>Calculate formwork for: Floors, Columns, Beams, Walls, Foundations.</value>
+  </data>
+  <data name="App_InitError" xml:space="preserve">
+    <value>Failed to initialize VTools v4: {0}</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Progress_Message" xml:space="preserve">
+    <value>Processing, please wait...</value>
+  </data>
+  <data name="Progress_Cancelling" xml:space="preserve">
+    <value>Cancelling...</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Tool1_Progress_GettingRevitInfo" xml:space="preserve">
+    <value>Getting Revit document info...</value>
+  </data>
+  <data name="Tool1_Progress_ProcessingAdapter" xml:space="preserve">
+    <value>Processing with Revit adapter...</value>
+  </data>
+  <data name="Tool1_Progress_Complete" xml:space="preserve">
+    <value>Complete!</value>
+  </data>
+  <data name="Formwork_ColumnOriginalFormworkArea" xml:space="preserve">
+    <value>Original (m²)</value>
+  </data>
+  <data name="Formwork_ColumnIntersectionArea" xml:space="preserve">
+    <value>Intersection (m²)</value>
+  </data>
+  <data name="Formwork_ColumnFormworkArea" xml:space="preserve">
+    <value>Formwork (m²)</value>
+  </data>
+  <data name="Formwork_Ratio" xml:space="preserve">
+    <value>Ratio Volume/Area</value>
+  </data>
+  <data name="Formwork_AnalysisCompleted" xml:space="preserve">
+    <value>Analysis completed.</value>
+  </data>
+  <data name="Formwork_SaveToParameters" xml:space="preserve">
+    <value>Save To Parameters</value>
+  </data>
+  <data name="Formwork_ParameterLabel" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="Formwork_MaterialLabel" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Formwork_ErrorCountLabel" xml:space="preserve">
+    <value>Errors: </value>
+  </data>
+  <data name="Formwork_ParameterToolTip" xml:space="preserve">
+    <value>Select a parameter to apply to retrieved elements</value>
+  </data>
+  <data name="Formwork_MaterialToolTip" xml:space="preserve">
+    <value>Select a material to calculate intersection area</value>
+  </data>
+  <data name="Formwork_TabFloor" xml:space="preserve">
+    <value>Floor</value>
+  </data>
+  <data name="Formwork_TabBeam" xml:space="preserve">
+    <value>Beam</value>
+  </data>
+  <data name="Formwork_TabColumn" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="Formwork_TabWall" xml:space="preserve">
+    <value>Wall</value>
+  </data>
+  <data name="Formwork_TabFoundation" xml:space="preserve">
+    <value>Foundation</value>
+  </data>
+  <data name="Formwork_TabReport" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="Formwork_ReportRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Formwork_ReportOpenLog" xml:space="preserve">
+    <value>Open Log</value>
+  </data>
+  <data name="Formwork_ReportOpenFolder" xml:space="preserve">
+    <value>Open Folder</value>
+  </data>
+  <data name="RetrieveSelection" xml:space="preserve">
+    <value>Retrieve Selection</value>
+  </data>
+  <data name="Formwork_NoNewElementsSelected" xml:space="preserve">
+    <value>No new elements.</value>
+  </data>
+  <data name="_CancelByUser" xml:space="preserve">
+    <value>Operation cancelled by user</value>
+  </data>
+  <data name="_ProcessingElementId" xml:space="preserve">
+    <value>Processing element ID</value>
+  </data>
+  <data name="_CanNotComputeSolid" xml:space="preserve">
+    <value>Can not compute solid of this element</value>
+  </data>
+  <data name="Formwork_IntersectionsFailedToCompute" xml:space="preserve">
+    <value>{0}/{1} intersections failed to compute</value>
+  </data>
+  <data name="_NoValidElementToAnalyze" xml:space="preserve">
+    <value>No valid elements to analyze.</value>
+  </data>
+  <data name="_CanNotSaveChanges" xml:space="preserve">
+    <value>Can not save changes!</value>
+  </data>
+  <data name="_CanNotSaveToParameters" xml:space="preserve">
+    <value>Can not save to parameter!</value>
+  </data>
+  <data name="_NoActiveDocument" xml:space="preserve">
+    <value>No active document.</value>
+  </data>
+  <data name="_ElementNotFound" xml:space="preserve">
+    <value>Element not found.</value>
+  </data>
+  <data name="_ErrorDuringAnalysis" xml:space="preserve">
+    <value>Error during analysis</value>
+  </data>
+  <data name="Formwork_PleaseSelectValidElements" xml:space="preserve">
+    <value>Please select valid elements: Floors, Structural Columns, Structural Framing (Beams), Structural Walls, Structural Foundations.</value>
+  </data>
+  <data name="_SelectedElementId" xml:space="preserve">
+    <value>Selected Element ID</value>
+  </data>
+  <data name="App_FormworkManagerName_Line1" xml:space="preserve">
+    <value>Calculate</value>
+  </data>
+  <data name="App_FormworkManagerName_Line2" xml:space="preserve">
+    <value>Formwork</value>
+  </data>
+  <data name="App_FormworkPanelName" xml:space="preserve">
+    <value>Formwork</value>
+  </data>
+  <data name="BeamViewSection_ApplyTemplate" xml:space="preserve">
+    <value>Apply template</value>
+  </data>
+  <data name="BeamViewSection_BeamID" xml:space="preserve">
+    <value>Beam ID</value>
+  </data>
+  <data name="BeamViewSection_Beams" xml:space="preserve">
+    <value>Beams</value>
+  </data>
+  <data name="BeamViewSection_BottomMm" xml:space="preserve">
+    <value>Bottom (mm)</value>
+  </data>
+  <data name="BeamViewSection_CreateDimensions" xml:space="preserve">
+    <value>Create dimensions</value>
+  </data>
+  <data name="BeamViewSection_CreateHorizontalSections" xml:space="preserve">
+    <value>Create horizontal sections</value>
+  </data>
+  <data name="BeamViewSection_CreateVerticalSection" xml:space="preserve">
+    <value>Create vertical section</value>
+  </data>
+  <data name="BeamViewSection_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="BeamViewSection_Family" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="BeamViewSection_FarClipMm" xml:space="preserve">
+    <value>Far clip (mm)</value>
+  </data>
+  <data name="BeamViewSection_HorizontalSection" xml:space="preserve">
+    <value>Horizontal Section</value>
+  </data>
+  <data name="BeamViewSection_Insert" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="BeamViewSection_LeftMm" xml:space="preserve">
+    <value>Left (mm)</value>
+  </data>
+  <data name="BeamViewSection_Length" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="BeamViewSection_Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="BeamViewSection_NewProfile" xml:space="preserve">
+    <value>New profile</value>
+  </data>
+  <data name="BeamViewSection_OpenFile" xml:space="preserve">
+    <value>Open File</value>
+  </data>
+  <data name="BeamViewSection_PickBeams" xml:space="preserve">
+    <value>Pick Beams</value>
+  </data>
+  <data name="BeamViewSection_Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="BeamViewSection_Profiles" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="BeamViewSection_RightMm" xml:space="preserve">
+    <value>Right (mm)</value>
+  </data>
+  <data name="BeamViewSection_SaveProfile" xml:space="preserve">
+    <value>Save Profile</value>
+  </data>
+  <data name="BeamViewSection_SectionType" xml:space="preserve">
+    <value>Section type</value>
+  </data>
+  <data name="BeamViewSection_ShowElement" xml:space="preserve">
+    <value>Show Element</value>
+  </data>
+  <data name="BeamViewSection_Title" xml:space="preserve">
+    <value>Section for Beam</value>
+  </data>
+  <data name="BeamViewSection_TopMm" xml:space="preserve">
+    <value>Top (mm)</value>
+  </data>
+  <data name="BeamViewSection_VerticalSection" xml:space="preserve">
+    <value>Vertical Section</value>
+  </data>
+  <data name="BeamViewSection_ViewName" xml:space="preserve">
+    <value>View name</value>
+  </data>
+  <data name="BeamViewSection_Views" xml:space="preserve">
+    <value>Views</value>
+  </data>
+  <data name="CatchChanges_BaselineFile" xml:space="preserve">
+    <value>Baseline file</value>
+  </data>
+  <data name="CatchChanges_Captured" xml:space="preserve">
+    <value>Captured</value>
+  </data>
+  <data name="CatchChanges_Compare" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CatchChanges_CreateColored3DReviewView" xml:space="preserve">
+    <value>Create colored 3D review view</value>
+  </data>
+  <data name="CatchChanges_Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="CatchChanges_Deleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="CatchChanges_Description" xml:space="preserve">
+    <value>Capture model snapshots, compare changes, and create a colored 3D review view.</value>
+  </data>
+  <data name="CatchChanges_Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="CatchChanges_Log" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="CatchChanges_Old" xml:space="preserve">
+    <value>Old</value>
+  </data>
+  <data name="CatchChanges_Parameter" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="CatchChanges_SavePath" xml:space="preserve">
+    <value>Save path</value>
+  </data>
+  <data name="CatchChanges_SaveSnapshot" xml:space="preserve">
+    <value>Save Snapshot</value>
+  </data>
+  <data name="CatchChanges_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="CatchChanges_Snapshot" xml:space="preserve">
+    <value>Snapshot</value>
+  </data>
+  <data name="CatchChanges_SnapshotName" xml:space="preserve">
+    <value>Snapshot name</value>
+  </data>
+  <data name="CatchChanges_Title" xml:space="preserve">
+    <value>Catch Changes</value>
+  </data>
+  <data name="CatchChanges_ZoomDeleted" xml:space="preserve">
+    <value>Zoom Deleted</value>
+  </data>
+  <data name="Common_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Common_Area" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="Common_AreaM2" xml:space="preserve">
+    <value>Area m2</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Common_By" xml:space="preserve">
+    <value>By</value>
+  </data>
+  <data name="Common_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Common_Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Common_Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Common_Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Common_Element" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="Common_ElementID" xml:space="preserve">
+    <value>Element ID</value>
+  </data>
+  <data name="Common_Elements" xml:space="preserve">
+    <value>Elements</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Common_GetSelected" xml:space="preserve">
+    <value>Get Selected</value>
+  </data>
+  <data name="Common_Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="Common_Issues" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="Common_Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Common_Links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Common_Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Common_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Common_Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Common_Parameters" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="Common_Pick" xml:space="preserve">
+    <value>Pick</value>
+  </data>
+  <data name="Common_PickElements" xml:space="preserve">
+    <value>Pick Elements</value>
+  </data>
+  <data name="Common_PickModel" xml:space="preserve">
+    <value>Pick Model</value>
+  </data>
+  <data name="Common_Processed" xml:space="preserve">
+    <value>Processed</value>
+  </data>
+  <data name="Common_Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Common_Room" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="Common_Run" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="Common_Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="Common_Selection" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="Common_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Common_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Common_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Common_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="Common_Walls" xml:space="preserve">
+    <value>Walls</value>
+  </data>
+  <data name="CopyParameter_AddPair" xml:space="preserve">
+    <value>Add Pair</value>
+  </data>
+  <data name="CopyParameter_CheckAll" xml:space="preserve">
+    <value>Check All</value>
+  </data>
+  <data name="CopyParameter_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="CopyParameter_Destination" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="CopyParameter_Pairs" xml:space="preserve">
+    <value>Pairs</value>
+  </data>
+  <data name="CopyParameter_RemovePair" xml:space="preserve">
+    <value>Remove Pair</value>
+  </data>
+  <data name="CopyParameter_Title" xml:space="preserve">
+    <value>Copy Parameter</value>
+  </data>
+  <data name="CreateTiles_0OrLessThanFromHeightDisablesUpperClipping" xml:space="preserve">
+    <value>0 or less than from height disables upper clipping.</value>
+  </data>
+  <data name="CreateTiles_AllByType" xml:space="preserve">
+    <value>All By Type</value>
+  </data>
+  <data name="CreateTiles_Description" xml:space="preserve">
+    <value>Select source tiles, optionally place starter tiles, then create DirectShape tile pieces.</value>
+  </data>
+  <data name="CreateTiles_DimensionLabel" xml:space="preserve">
+    <value>Dimension: </value>
+  </data>
+  <data name="CreateTiles_EnabledSourceTilesSuffix" xml:space="preserve">
+    <value> source tile(s) enabled</value>
+  </data>
+  <data name="CreateTiles_IssuesSuffix" xml:space="preserve">
+    <value> issue(s)</value>
+  </data>
+  <data name="CreateTiles_LoadSample" xml:space="preserve">
+    <value>Load Sample</value>
+  </data>
+  <data name="CreateTiles_PickRoomFloor" xml:space="preserve">
+    <value>Pick Room/Floor</value>
+  </data>
+  <data name="CreateTiles_Place" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="CreateTiles_PlaceAdd" xml:space="preserve">
+    <value>Place + Add</value>
+  </data>
+  <data name="CreateTiles_PlaceStarterTiles" xml:space="preserve">
+    <value>Place Starter Tiles</value>
+  </data>
+  <data name="CreateTiles_PositioningTiles" xml:space="preserve">
+    <value>Positioning Tiles</value>
+  </data>
+  <data name="CreateTiles_Results" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="CreateTiles_ResultsStep" xml:space="preserve">
+    <value>3 Results</value>
+  </data>
+  <data name="CreateTiles_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="CreateTiles_ShowElements" xml:space="preserve">
+    <value>Show Elements</value>
+  </data>
+  <data name="CreateTiles_SourceTilesStep" xml:space="preserve">
+    <value>1 Source Tiles</value>
+  </data>
+  <data name="CreateTiles_Staggered" xml:space="preserve">
+    <value>Staggered</value>
+  </data>
+  <data name="CreateTiles_StarterTilesStep" xml:space="preserve">
+    <value>2 Starter Tiles</value>
+  </data>
+  <data name="CreateTiles_TileFamily" xml:space="preserve">
+    <value>Tile family</value>
+  </data>
+  <data name="CreateTiles_TileType" xml:space="preserve">
+    <value>Tile type</value>
+  </data>
+  <data name="CreateTiles_TileTypeColumn" xml:space="preserve">
+    <value>Tile Type</value>
+  </data>
+  <data name="CreateTiles_Title" xml:space="preserve">
+    <value>Create Tiles</value>
+  </data>
+  <data name="CreateTiles_Use" xml:space="preserve">
+    <value>Use</value>
+  </data>
+  <data name="CreateTiles_UseAll" xml:space="preserve">
+    <value>Use All</value>
+  </data>
+  <data name="CreateTiles_UseNone" xml:space="preserve">
+    <value>Use None</value>
+  </data>
+  <data name="CreateTiles_UseThisOnlyWhenTheModelDoesNotAlreadyHavePositioningTiles" xml:space="preserve">
+    <value>Use this only when the model does not already have positioning tiles.</value>
+  </data>
+  <data name="CreateTiles_WallFromHeight" xml:space="preserve">
+    <value>Wall from height</value>
+  </data>
+  <data name="CreateTiles_WallToHeight" xml:space="preserve">
+    <value>Wall to height</value>
+  </data>
+  <data name="CreateTiles_WillCreate" xml:space="preserve">
+    <value>Will Create</value>
+  </data>
+  <data name="Excavation_BackfillColor" xml:space="preserve">
+    <value>Backfill color</value>
+  </data>
+  <data name="Excavation_BackfillLabel" xml:space="preserve">
+    <value>Backfill: </value>
+  </data>
+  <data name="Excavation_BackfillVolume" xml:space="preserve">
+    <value>Backfill volume</value>
+  </data>
+  <data name="Excavation_Description" xml:space="preserve">
+    <value>Create excavation and backfill DirectShape volumes from topo surfaces and floor/mass zones.</value>
+  </data>
+  <data name="Excavation_ExcavationColor" xml:space="preserve">
+    <value>Excavation color</value>
+  </data>
+  <data name="Excavation_ExcavationLabel" xml:space="preserve">
+    <value>Excavation: </value>
+  </data>
+  <data name="Excavation_ExcavationVolume" xml:space="preserve">
+    <value>Excavation volume</value>
+  </data>
+  <data name="Excavation_OutputVolumes" xml:space="preserve">
+    <value>Output volumes</value>
+  </data>
+  <data name="Excavation_Title" xml:space="preserve">
+    <value>Excavation</value>
+  </data>
+  <data name="Excavation_Topos" xml:space="preserve">
+    <value>Topos</value>
+  </data>
+  <data name="Excavation_Zones" xml:space="preserve">
+    <value>Zones</value>
+  </data>
+  <data name="ExportToExcel_Border" xml:space="preserve">
+    <value>Border</value>
+  </data>
+  <data name="ExportToExcel_CombineSchedulesIntoOneFile" xml:space="preserve">
+    <value>Combine schedules into one file</value>
+  </data>
+  <data name="ExportToExcel_ContentBackground" xml:space="preserve">
+    <value>Content Background</value>
+  </data>
+  <data name="ExportToExcel_ContentText" xml:space="preserve">
+    <value>Content Text</value>
+  </data>
+  <data name="ExportToExcel_Down" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="ExportToExcel_FromElements" xml:space="preserve">
+    <value>From Elements</value>
+  </data>
+  <data name="ExportToExcel_FromSchedule" xml:space="preserve">
+    <value>From Schedule</value>
+  </data>
+  <data name="ExportToExcel_FromSchedules" xml:space="preserve">
+    <value>From Schedules</value>
+  </data>
+  <data name="ExportToExcel_HeaderBackground" xml:space="preserve">
+    <value>Header Background</value>
+  </data>
+  <data name="ExportToExcel_HeaderText" xml:space="preserve">
+    <value>Header Text</value>
+  </data>
+  <data name="ExportToExcel_IncludeElementID" xml:space="preserve">
+    <value>Include Element ID</value>
+  </data>
+  <data name="ExportToExcel_LoadSchedules" xml:space="preserve">
+    <value>Load Schedules</value>
+  </data>
+  <data name="ExportToExcel_ResetOptions" xml:space="preserve">
+    <value>Reset Options</value>
+  </data>
+  <data name="ExportToExcel_Schedules" xml:space="preserve">
+    <value>Schedules</value>
+  </data>
+  <data name="ExportToExcel_SelectVisible" xml:space="preserve">
+    <value>Select Visible</value>
+  </data>
+  <data name="ExportToExcel_SelectedSchedulesAreExportedWithVisibleFieldsAndBodyRows" xml:space="preserve">
+    <value>Selected schedules are exported with visible fields and body rows.</value>
+  </data>
+  <data name="ExportToExcel_Title" xml:space="preserve">
+    <value>Export To Excel</value>
+  </data>
+  <data name="ExportToExcel_TitleBackground" xml:space="preserve">
+    <value>Title Background</value>
+  </data>
+  <data name="ExportToExcel_TitleText" xml:space="preserve">
+    <value>Title Text</value>
+  </data>
+  <data name="ExportToExcel_Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="GridGet_ElementSelection" xml:space="preserve">
+    <value>Element selection</value>
+  </data>
+  <data name="GridGet_FirstDirection" xml:space="preserve">
+    <value>First direction</value>
+  </data>
+  <data name="GridGet_GridDistance" xml:space="preserve">
+    <value>Grid distance</value>
+  </data>
+  <data name="GridGet_GridLocation" xml:space="preserve">
+    <value>Grid Location</value>
+  </data>
+  <data name="GridGet_Grids" xml:space="preserve">
+    <value>Grids</value>
+  </data>
+  <data name="GridGet_SecondDirection" xml:space="preserve">
+    <value>Second direction</value>
+  </data>
+  <data name="GridGet_Title" xml:space="preserve">
+    <value>Grid Get</value>
+  </data>
+  <data name="MassByZone_AllCategories" xml:space="preserve">
+    <value>All Categories</value>
+  </data>
+  <data name="MassByZone_ApplyToAllElements" xml:space="preserve">
+    <value>Apply to all elements</value>
+  </data>
+  <data name="MassByZone_Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="MassByZone_CategoryLabel" xml:space="preserve">
+    <value>Category: </value>
+  </data>
+  <data name="MassByZone_ClearElements" xml:space="preserve">
+    <value>Clear Elements</value>
+  </data>
+  <data name="MassByZone_ClearZones" xml:space="preserve">
+    <value>Clear Zones</value>
+  </data>
+  <data name="MassByZone_CopyFromElementParameters" xml:space="preserve">
+    <value>Copy From Element Parameters</value>
+  </data>
+  <data name="MassByZone_CopyFromZone" xml:space="preserve">
+    <value>Copy From Zone</value>
+  </data>
+  <data name="MassByZone_CreateAsGenericModel" xml:space="preserve">
+    <value>Create as Generic Model</value>
+  </data>
+  <data name="MassByZone_Description" xml:space="preserve">
+    <value>Divide elements from Revit linked files by mass zones.</value>
+  </data>
+  <data name="MassByZone_ElementsLabel" xml:space="preserve">
+    <value>Elements:</value>
+  </data>
+  <data name="MassByZone_PickZones" xml:space="preserve">
+    <value>Pick Zones</value>
+  </data>
+  <data name="MassByZone_RUNDIVISION" xml:space="preserve">
+    <value>RUN DIVISION</value>
+  </data>
+  <data name="MassByZone_RefreshLinks" xml:space="preserve">
+    <value>Refresh Links</value>
+  </data>
+  <data name="MassByZone_RevitLinkedFiles" xml:space="preserve">
+    <value>Revit Linked Files</value>
+  </data>
+  <data name="MassByZone_SelectedZones" xml:space="preserve">
+    <value>Selected Zones</value>
+  </data>
+  <data name="MassByZone_Title" xml:space="preserve">
+    <value>Mass By Zone</value>
+  </data>
+  <data name="MassByZone_ZonesLabel" xml:space="preserve">
+    <value>Zones:</value>
+  </data>
+  <data name="ModellingFormwork_ColumnSplitOffset" xml:space="preserve">
+    <value>Column split offset</value>
+  </data>
+  <data name="ModellingFormwork_CopyAll" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="ModellingFormwork_CopyParametersLabel" xml:space="preserve">
+    <value>Copy Parameters</value>
+  </data>
+  <data name="ModellingFormwork_Description" xml:space="preserve">
+    <value>Create formwork DirectShapes from selected linked structural elements.</value>
+  </data>
+  <data name="ModellingFormwork_ExportCSV" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="ModellingFormwork_IgnoreBeamBottom" xml:space="preserve">
+    <value>Ignore beam bottom</value>
+  </data>
+  <data name="ModellingFormwork_IgnoreFloorBottom" xml:space="preserve">
+    <value>Ignore floor bottom</value>
+  </data>
+  <data name="ModellingFormwork_LinkElement" xml:space="preserve">
+    <value>Link Element</value>
+  </data>
+  <data name="ModellingFormwork_PickLinks" xml:space="preserve">
+    <value>Pick Links</value>
+  </data>
+  <data name="ModellingFormwork_SeparateColumnBodyHead" xml:space="preserve">
+    <value>Separate column body/head</value>
+  </data>
+  <data name="ModellingFormwork_SeparateSidesBottom" xml:space="preserve">
+    <value>Separate sides/bottom</value>
+  </data>
+  <data name="ModellingFormwork_Thickness" xml:space="preserve">
+    <value>Thickness</value>
+  </data>
+  <data name="ModellingFormwork_Title" xml:space="preserve">
+    <value>Modelling Formwork</value>
+  </data>
+  <data name="OffsetWall_AutoDisjoinJoins" xml:space="preserve">
+    <value>Auto disjoin joins</value>
+  </data>
+  <data name="OffsetWall_BaseOffset" xml:space="preserve">
+    <value>Base Offset</value>
+  </data>
+  <data name="OffsetWall_Calculation" xml:space="preserve">
+    <value>Calculation</value>
+  </data>
+  <data name="OffsetWall_CurrentModel" xml:space="preserve">
+    <value>Current model</value>
+  </data>
+  <data name="OffsetWall_DeepChecking" xml:space="preserve">
+    <value>Deep checking</value>
+  </data>
+  <data name="OffsetWall_EditWallProfile" xml:space="preserve">
+    <value>Edit wall profile</value>
+  </data>
+  <data name="OffsetWall_LinkedModels" xml:space="preserve">
+    <value>Linked models</value>
+  </data>
+  <data name="OffsetWall_Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="OffsetWall_PickWalls" xml:space="preserve">
+    <value>Pick Walls</value>
+  </data>
+  <data name="OffsetWall_ProcessedLabel" xml:space="preserve">
+    <value>Processed: </value>
+  </data>
+  <data name="OffsetWall_SelectedLabel" xml:space="preserve">
+    <value>Selected: </value>
+  </data>
+  <data name="OffsetWall_SelectedReport" xml:space="preserve">
+    <value>Selected report</value>
+  </data>
+  <data name="OffsetWall_SkipModifiedTopOffset" xml:space="preserve">
+    <value>Skip modified Top Offset</value>
+  </data>
+  <data name="OffsetWall_Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="OffsetWall_Title" xml:space="preserve">
+    <value>Offset Wall</value>
+  </data>
+  <data name="OffsetWall_TopOffset" xml:space="preserve">
+    <value>Top Offset</value>
+  </data>
+  <data name="OffsetWall_TopOffsetAddition" xml:space="preserve">
+    <value>Top Offset Addition</value>
+  </data>
+  <data name="OffsetWall_WallHandling" xml:space="preserve">
+    <value>Wall handling</value>
+  </data>
+  <data name="OffsetWall_WallSelection" xml:space="preserve">
+    <value>Wall selection</value>
+  </data>
+  <data name="PropertySelection_AND" xml:space="preserve">
+    <value>AND</value>
+  </data>
+  <data name="PropertySelection_CheckedFilterValues" xml:space="preserve">
+    <value>Checked filter values</value>
+  </data>
+  <data name="PropertySelection_CurrentRevitSelection" xml:space="preserve">
+    <value>Current Revit selection</value>
+  </data>
+  <data name="PropertySelection_Description" xml:space="preserve">
+    <value>Filter the current selection, or all model elements in the active view, by category and parameter values.</value>
+  </data>
+  <data name="PropertySelection_LogicalOperator" xml:space="preserve">
+    <value>Logical Operator:</value>
+  </data>
+  <data name="PropertySelection_OR" xml:space="preserve">
+    <value>OR</value>
+  </data>
+  <data name="PropertySelection_SelectedElements" xml:space="preserve">
+    <value>Selected Elements</value>
+  </data>
+  <data name="PropertySelection_SelectedValues" xml:space="preserve">
+    <value>Selected Values</value>
+  </data>
+  <data name="PropertySelection_ShowSelected" xml:space="preserve">
+    <value>Show Selected</value>
+  </data>
+  <data name="PropertySelection_SourceElements" xml:space="preserve">
+    <value>Source Elements</value>
+  </data>
+  <data name="PropertySelection_Title" xml:space="preserve">
+    <value>Property Selection</value>
+  </data>
+  <data name="ShadedOnPlane_GroundLevel" xml:space="preserve">
+    <value>Ground level</value>
+  </data>
+  <data name="ShadedOnPlane_Link" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="ShadedOnPlane_LinkedElements" xml:space="preserve">
+    <value>Linked Elements</value>
+  </data>
+  <data name="ShadedOnPlane_LinkedID" xml:space="preserve">
+    <value>Linked ID</value>
+  </data>
+  <data name="ShadedOnPlane_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="ShadedOnPlane_ModelElements" xml:space="preserve">
+    <value>Model Elements</value>
+  </data>
+  <data name="ShadedOnPlane_PickLink" xml:space="preserve">
+    <value>Pick Link</value>
+  </data>
+  <data name="ShadedOnPlane_Title" xml:space="preserve">
+    <value>Shaded On Plane</value>
+  </data>
+  <data name="Tool1_ThreadId" xml:space="preserve">
+    <value>Thread: {0}</value>
+  </data>
+  <data name="WallFinishingByRoom_ArchitecturalType" xml:space="preserve">
+    <value>Architectural type</value>
+  </data>
+  <data name="WallFinishingByRoom_CopyParameterValues" xml:space="preserve">
+    <value>Copy Parameter Values</value>
+  </data>
+  <data name="WallFinishingByRoom_Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="WallFinishingByRoom_Disjoin" xml:space="preserve">
+    <value>Disjoin</value>
+  </data>
+  <data name="WallFinishingByRoom_Height" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="WallFinishingByRoom_JoinToHost" xml:space="preserve">
+    <value>Join To Host</value>
+  </data>
+  <data name="WallFinishingByRoom_Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="WallFinishingByRoom_ReadyRoomsSuffix" xml:space="preserve">
+    <value> room(s) ready</value>
+  </data>
+  <data name="WallFinishingByRoom_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="WallFinishingByRoom_RoomBounding" xml:space="preserve">
+    <value>Room Bounding</value>
+  </data>
+  <data name="WallFinishingByRoom_RoomParameter" xml:space="preserve">
+    <value>Room parameter</value>
+  </data>
+  <data name="WallFinishingByRoom_Rooms" xml:space="preserve">
+    <value>Rooms</value>
+  </data>
+  <data name="WallFinishingByRoom_StructuralType" xml:space="preserve">
+    <value>Structural type</value>
+  </data>
+  <data name="WallFinishingByRoom_Title" xml:space="preserve">
+    <value>Wall Finishing By Room</value>
+  </data>
+  <data name="WallFinishingByRoom_WallBehavior" xml:space="preserve">
+    <value>Wall Behavior</value>
+  </data>
+  <data name="WallFinishingByRoom_WallParameter" xml:space="preserve">
+    <value>Wall parameter</value>
+  </data>
+  <data name="WallFinishingByRoom_WidthLabel" xml:space="preserve">
+    <value>Width: </value>
+  </data>
+  <data name="Ribbon_PanelTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="Ribbon_PanelParameters" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="Ribbon_PanelSelection" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="Ribbon_PanelGrid" xml:space="preserve">
+    <value>Grid</value>
+  </data>
+  <data name="Ribbon_PanelWall" xml:space="preserve">
+    <value>Wall</value>
+  </data>
+  <data name="Ribbon_PanelBeam" xml:space="preserve">
+    <value>Beam</value>
+  </data>
+  <data name="Ribbon_PanelTiles" xml:space="preserve">
+    <value>Tiles</value>
+  </data>
+  <data name="Ribbon_PanelExcavation" xml:space="preserve">
+    <value>Excavation</value>
+  </data>
+  <data name="Ribbon_PanelChanges" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="Ribbon_PanelExport" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Ribbon_PanelMass" xml:space="preserve">
+    <value>Mass</value>
+  </data>
+  <data name="Ribbon_PanelShading" xml:space="preserve">
+    <value>Shading</value>
+  </data>
+  <data name="Ribbon_PanelSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Ribbon_CopyParameter" xml:space="preserve">
+    <value>Copy
+Parameter</value>
+  </data>
+  <data name="Ribbon_CopyParameterTooltip" xml:space="preserve">
+    <value>Copy values from one parameter to another across selected elements.</value>
+  </data>
+  <data name="Ribbon_PropertySelection" xml:space="preserve">
+    <value>Property
+Selection</value>
+  </data>
+  <data name="Ribbon_PropertySelectionTooltip" xml:space="preserve">
+    <value>Filter selected or active-view model elements by category and parameter values.</value>
+  </data>
+  <data name="Ribbon_GridGet" xml:space="preserve">
+    <value>Grid
+Get</value>
+  </data>
+  <data name="Ribbon_GridGetTooltip" xml:space="preserve">
+    <value>Write selected element grid locations to the LUV.Grid_Location parameter.</value>
+  </data>
+  <data name="Ribbon_OffsetWall" xml:space="preserve">
+    <value>Offset
+Wall</value>
+  </data>
+  <data name="Ribbon_OffsetWallTooltip" xml:space="preserve">
+    <value>Adjust selected wall top offsets to nearby structural floors and framing.</value>
+  </data>
+  <data name="Ribbon_WallFinishingByRoom" xml:space="preserve">
+    <value>Wall Finishing
+By Room</value>
+  </data>
+  <data name="Ribbon_WallFinishingByRoomTooltip" xml:space="preserve">
+    <value>Create wall finishing from room boundary segments.</value>
+  </data>
+  <data name="Ribbon_BeamViewSection" xml:space="preserve">
+    <value>Section
+for Beam</value>
+  </data>
+  <data name="Ribbon_BeamViewSectionTooltip" xml:space="preserve">
+    <value>Create vertical and horizontal section views for selected structural beams.</value>
+  </data>
+  <data name="Ribbon_ModellingFormwork" xml:space="preserve">
+    <value>Modelling
+Formwork</value>
+  </data>
+  <data name="Ribbon_ModellingFormworkTooltip" xml:space="preserve">
+    <value>Create formwork DirectShapes from selected linked structural elements.</value>
+  </data>
+  <data name="Ribbon_CreateTiles" xml:space="preserve">
+    <value>Create
+Tiles</value>
+  </data>
+  <data name="Ribbon_CreateTilesTooltip" xml:space="preserve">
+    <value>Generate DirectShape tile pieces from positioning tile instances.</value>
+  </data>
+  <data name="Ribbon_Excavation" xml:space="preserve">
+    <value>Excavation</value>
+  </data>
+  <data name="Ribbon_ExcavationTooltip" xml:space="preserve">
+    <value>Create excavation and backfill DirectShape volumes from topo surfaces and zones.</value>
+  </data>
+  <data name="Ribbon_CatchChanges" xml:space="preserve">
+    <value>Catch
+Changes</value>
+  </data>
+  <data name="Ribbon_CatchChangesTooltip" xml:space="preserve">
+    <value>Capture and compare model snapshots, then create a colored 3D review view.</value>
+  </data>
+  <data name="Ribbon_ExportToExcel" xml:space="preserve">
+    <value>Export
+Excel</value>
+  </data>
+  <data name="Ribbon_ExportToExcelTooltip" xml:space="preserve">
+    <value>Export Revit schedules or selected element parameters to Excel.</value>
+  </data>
+  <data name="Ribbon_MassByZone" xml:space="preserve">
+    <value>Mass
+By Zone</value>
+  </data>
+  <data name="Ribbon_MassByZoneTooltip" xml:space="preserve">
+    <value>Divide elements from Revit linked files by mass zones.</value>
+  </data>
+  <data name="Ribbon_ShadedOnPlane" xml:space="preserve">
+    <value>Shaded
+On Plane</value>
+  </data>
+  <data name="Ribbon_ShadedOnPlaneTooltip" xml:space="preserve">
+    <value>Create a DirectShape representing the shaded area projected onto a selected level plane.</value>
+  </data>
+  <data name="Ribbon_LanguageSwitcher" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Ribbon_LanguageSwitcherTooltip" xml:space="preserve">
+    <value>Switch between English and Vietnamese</value>
+  </data>
+  <data name="Ribbon_FormworkManager" xml:space="preserve">
+    <value>Calculate
+Formwork</value>
+  </data>
+  <data name="App_InitializationFailed" xml:space="preserve">
+    <value>Failed to initialize VTools Core: {0}
+
+Stack Trace:
+{1}</value>
+  </data>
+  <data name="Core_CommandExecutionFailed" xml:space="preserve">
+    <value>Error executing command: {0}</value>
+  </data>
+  <data name="Core_PickElements" xml:space="preserve">
+    <value>Please select the elements..</value>
+  </data>
+  <data name="Core_CannotOpenLog" xml:space="preserve">
+    <value>Could not open log file.</value>
+  </data>
+  <data name="Core_CannotOpenLogFolder" xml:space="preserve">
+    <value>Could not open log folder.</value>
+  </data>
+  <data name="Core_EmptyLogMessage" xml:space="preserve">
+    <value>(empty message)</value>
+  </data>
+  <data name="Core_InnerError" xml:space="preserve">
+    <value>Inner error: {0}</value>
+  </data>
+  <data name="Formwork_AnalysisFailed" xml:space="preserve">
+    <value>Formwork analysis failed.</value>
+  </data>
+  <data name="Formwork_Analyzing" xml:space="preserve">
+    <value>Analyzing formwork...</value>
+  </data>
+  <data name="Formwork_ApplyingParameters" xml:space="preserve">
+    <value>Applying formwork parameters...</value>
+  </data>
+  <data name="Formwork_ApplyParametersFailed" xml:space="preserve">
+    <value>Could not apply formwork parameters.</value>
+  </data>
+  <data name="Formwork_NoItemsToApply" xml:space="preserve">
+    <value>There are no results to apply.</value>
+  </data>
+  <data name="Common_ErrorDetail" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Common_NoActiveDocument" xml:space="preserve">
+    <value>No active document.</value>
+  </data>
+  <data name="Common_NoElementsSelected" xml:space="preserve">
+    <value>No elements selected.</value>
+  </data>
+  <data name="Common_Completed" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="BeamViewSection_InitialStatus" xml:space="preserve">
+    <value>Load project data, choose beams, then run.</value>
+  </data>
+  <data name="Common_ProjectLoaded" xml:space="preserve">
+    <value>Project data loaded.</value>
+  </data>
+  <data name="Common_SettingsSaved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="Common_ProjectLoadFailed" xml:space="preserve">
+    <value>Could not load project data.</value>
+  </data>
+  <data name="BeamViewSection_PickFailed" xml:space="preserve">
+    <value>Could not pick beams.</value>
+  </data>
+  <data name="Common_SelectionReadFailed" xml:space="preserve">
+    <value>Could not read Revit selection.</value>
+  </data>
+  <data name="BeamViewSection_RunFailed" xml:space="preserve">
+    <value>Could not create beam sections.</value>
+  </data>
+  <data name="BeamViewSection_RunSummary" xml:space="preserve">
+    <value>Processed {0}/{1} beam(s), created {2} view(s), reports {3}.</value>
+  </data>
+  <data name="BeamViewSection_NoValidSelection" xml:space="preserve">
+    <value>No valid structural framing beam selected.</value>
+  </data>
+  <data name="BeamViewSection_NoNewSelection" xml:space="preserve">
+    <value>No new valid structural framing beam selected.</value>
+  </data>
+  <data name="BeamViewSection_SelectedBeams" xml:space="preserve">
+    <value>Selected {0} beam(s).</value>
+  </data>
+  <data name="BeamViewSection_AddedBeams" xml:space="preserve">
+    <value>Added {0} beam(s).</value>
+  </data>
+  <data name="BeamViewSection_ClearedBeams" xml:space="preserve">
+    <value>Cleared selected beams.</value>
+  </data>
+  <data name="BeamViewSection_PickPrompt" xml:space="preserve">
+    <value>Pick structural framing beams.</value>
+  </data>
+  <data name="BeamViewSection_NoBeams" xml:space="preserve">
+    <value>No beam selected.</value>
+  </data>
+  <data name="BeamViewSection_NoDirection" xml:space="preserve">
+    <value>Enable at least one section direction.</value>
+  </data>
+  <data name="CatchChanges_InitialStatus" xml:space="preserve">
+    <value>Capture a snapshot or compare against a previous snapshot.</value>
+  </data>
+  <data name="CatchChanges_CaptureStarting" xml:space="preserve">
+    <value>Starting snapshot capture...</value>
+  </data>
+  <data name="CatchChanges_CaptureFailed" xml:space="preserve">
+    <value>Could not capture snapshot.</value>
+  </data>
+  <data name="CatchChanges_SnapshotSaved" xml:space="preserve">
+    <value>Saved snapshot with {0} element(s).</value>
+  </data>
+  <data name="CatchChanges_SnapshotPath" xml:space="preserve">
+    <value>{0} Path: {1}</value>
+  </data>
+  <data name="CatchChanges_LoadingBaseline" xml:space="preserve">
+    <value>Loading baseline snapshot...</value>
+  </data>
+  <data name="CatchChanges_CompareStarting" xml:space="preserve">
+    <value>Starting comparison...</value>
+  </data>
+  <data name="CatchChanges_CompareFailed" xml:space="preserve">
+    <value>Could not compare snapshot.</value>
+  </data>
+  <data name="CatchChanges_ViewCreated" xml:space="preserve">
+    <value> Created view: {0}.</value>
+  </data>
+  <data name="CatchChanges_Compared" xml:space="preserve">
+    <value>Compared snapshot. Reports: {0}.{1}</value>
+  </data>
+  <data name="Common_ReportExported" xml:space="preserve">
+    <value>Exported report to {0}.</value>
+  </data>
+  <data name="CatchChanges_ReportCleared" xml:space="preserve">
+    <value>Cleared Catch Changes report.</value>
+  </data>
+  <data name="CatchChanges_OpenSnapshot" xml:space="preserve">
+    <value>Open Catch Changes snapshot</value>
+  </data>
+  <data name="CatchChanges_SaveReport" xml:space="preserve">
+    <value>Save Catch Changes report</value>
+  </data>
+  <data name="CatchChanges_BaselineSelected" xml:space="preserve">
+    <value>Selected baseline: {0}</value>
+  </data>
+  <data name="FileFilter_Excel" xml:space="preserve">
+    <value>Excel Workbook (*.xlsx)|*.xlsx</value>
+  </data>
+  <data name="CatchChanges_SaveSnapshotFilter" xml:space="preserve">
+    <value>Catch Changes Snapshot (*.luvcc.gz)|*.luvcc.gz|JSON Snapshot (*.json)|*.json|All Files (*.*)|*.*</value>
+  </data>
+  <data name="CatchChanges_OpenSnapshotFilter" xml:space="preserve">
+    <value>Catch Changes Snapshot (*.luvcc;*.luvcc.gz;*.json)|*.luvcc;*.luvcc.gz;*.json|All Files (*.*)|*.*</value>
+  </data>
+  <data name="Common_OpenExportedReport" xml:space="preserve">
+    <value>Open the exported report?</value>
+  </data>
+  <data name="CatchChanges_DialogTitle" xml:space="preserve">
+    <value>Catch Changes</value>
+  </data>
+  <data name="CatchChanges_NewElement" xml:space="preserve">
+    <value>New element</value>
+  </data>
+  <data name="CatchChanges_Changed" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="CatchChanges_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Report_ElementId" xml:space="preserve">
+    <value>ElementId</value>
+  </data>
+  <data name="Report_UniqueId" xml:space="preserve">
+    <value>UniqueId</value>
+  </data>
+  <data name="Report_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Report_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Report_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Report_Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Report_Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="CopyParameter_InitialStatus" xml:space="preserve">
+    <value>Pick elements or get the current Revit selection.</value>
+  </data>
+  <data name="CopyParameter_Cleared" xml:space="preserve">
+    <value>Cleared elements and parameter pairs.</value>
+  </data>
+  <data name="CopyParameter_PairExists" xml:space="preserve">
+    <value>This parameter pair already exists.</value>
+  </data>
+  <data name="CopyParameter_PairAdded" xml:space="preserve">
+    <value>Added pair: {0} =&gt; {1}.</value>
+  </data>
+  <data name="Common_ParameterPairRemoved" xml:space="preserve">
+    <value>Removed parameter pair.</value>
+  </data>
+  <data name="CopyParameter_CopyFailed" xml:space="preserve">
+    <value>Copy failed.</value>
+  </data>
+  <data name="Common_ReadSelectionFailed" xml:space="preserve">
+    <value>Could not read selected elements.</value>
+  </data>
+  <data name="Common_NoNewElements" xml:space="preserve">
+    <value>No new elements were added.</value>
+  </data>
+  <data name="CopyParameter_ParameterPairs" xml:space="preserve">
+    <value>Parameter pairs: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_MissingSource" xml:space="preserve">
+    <value>Missing source: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_MissingDestination" xml:space="preserve">
+    <value>Missing destination: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_ReadOnlyDestination" xml:space="preserve">
+    <value>Read-only destination: {0}{1}</value>
+  </data>
+  <data name="CopyParameter_FailedCopies" xml:space="preserve">
+    <value>Failed copies: {0}</value>
+  </data>
+  <data name="CopyParameter_PickPrompt" xml:space="preserve">
+    <value>Pick elements to copy parameter values.</value>
+  </data>
+  <data name="CopyParameter_NoPairs" xml:space="preserve">
+    <value>No parameter pairs selected.</value>
+  </data>
+  <data name="CopyParameter_Copying" xml:space="preserve">
+    <value>Copying parameter values.</value>
+  </data>
+  <data name="Common_CanceledPrefix" xml:space="preserve">
+    <value>Canceled. </value>
+  </data>
+  <data name="CopyParameter_Summary" xml:space="preserve">
+    <value>{0}Copied {1} parameter values across {2}/{3} elements.</value>
+  </data>
+  <data name="PropertySelection_Loading" xml:space="preserve">
+    <value>Loading model properties...</value>
+  </data>
+  <data name="PropertySelection_LoadingValues" xml:space="preserve">
+    <value>Loading values for {0}...</value>
+  </data>
+  <data name="PropertySelection_ValueLoadFailed" xml:space="preserve">
+    <value>Could not load values.</value>
+  </data>
+  <data name="PropertySelection_ValuesLoaded" xml:space="preserve">
+    <value>Loaded {0} values for {1}.</value>
+  </data>
+  <data name="PropertySelection_Reading" xml:space="preserve">
+    <value>Reading elements and parameters...</value>
+  </data>
+  <data name="PropertySelection_ReadFailed" xml:space="preserve">
+    <value>Could not read model properties.</value>
+  </data>
+  <data name="PropertySelection_NoBindableElements" xml:space="preserve">
+    <value>No model elements with bindable parameters were found.</value>
+  </data>
+  <data name="PropertySelection_Loaded" xml:space="preserve">
+    <value>Loaded {0} properties from {1} source elements.</value>
+  </data>
+  <data name="PropertySelection_Cleared" xml:space="preserve">
+    <value>Cleared property filter selection.</value>
+  </data>
+  <data name="Common_ClearSelectionFailed" xml:space="preserve">
+    <value>Could not clear selection.</value>
+  </data>
+  <data name="PropertySelection_Showing" xml:space="preserve">
+    <value>Showing {0} selected elements.</value>
+  </data>
+  <data name="Common_ShowSelectionFailed" xml:space="preserve">
+    <value>Could not show selected elements.</value>
+  </data>
+  <data name="PropertySelection_UpdateFailed" xml:space="preserve">
+    <value>Could not update Revit selection.</value>
+  </data>
+  <data name="PropertySelection_NoValuesSelected" xml:space="preserve">
+    <value>No values selected.</value>
+  </data>
+  <data name="PropertySelection_ParameterNotFound" xml:space="preserve">
+    <value>Parameter was not found. Refresh the tool and try again.</value>
+  </data>
+  <data name="PropertySelection_NoElementsToShow" xml:space="preserve">
+    <value>No selected elements to show.</value>
+  </data>
+  <data name="Tool1_DocumentDetail" xml:space="preserve">
+    <value>Document: {0}</value>
+  </data>
+  <data name="Tool1_RevitVersionDetail" xml:space="preserve">
+    <value>Revit Version: {0} (via Adapter Pattern)</value>
+  </data>
+  <data name="Tool1_SkippedBlankLine" xml:space="preserve">
+    <value>Skipped a blank line.</value>
+  </data>
+  <data name="Tool1_MissingFields" xml:space="preserve">
+    <value>{0}: priority, risk, or effort is missing.</value>
+  </data>
+  <data name="Tool1_Evaluation" xml:space="preserve">
+    <value>{0}: priority {1} (score {2}), risk {3} (score {4}), effort {5} → {6}.</value>
+  </data>
+  <data name="Tool1_RequiresApproval" xml:space="preserve">
+    <value>Approval required</value>
+  </data>
+  <data name="Tool1_StandardProcessing" xml:space="preserve">
+    <value>Standard processing</value>
+  </data>
+  <data name="CreateTiles_InitialStatus" xml:space="preserve">
+    <value>Select positioning tiles to begin.</value>
+  </data>
+  <data name="CreateTiles_FamiliesLoaded" xml:space="preserve">
+    <value>Loaded {0} tile family item(s).</value>
+  </data>
+  <data name="CreateTiles_SelectType" xml:space="preserve">
+    <value>Select a tile type first.</value>
+  </data>
+  <data name="CreateTiles_PickRoomsFailed" xml:space="preserve">
+    <value>Could not pick rooms/floors.</value>
+  </data>
+  <data name="CreateTiles_RoomsAdded" xml:space="preserve">
+    <value>Added {0} room/floor item(s).</value>
+  </data>
+  <data name="CreateTiles_PlacementFailed" xml:space="preserve">
+    <value>Could not place positioning tiles.</value>
+  </data>
+  <data name="CreateTiles_PlacementSummary" xml:space="preserve">
+    <value>{0} Added {1} starter tile(s) to source.</value>
+  </data>
+  <data name="CreateTiles_RunFailed" xml:space="preserve">
+    <value>Create Tiles failed.</value>
+  </data>
+  <data name="CreateTiles_RunSummary" xml:space="preserve">
+    <value>Created {0} tile(s) from {1}/{2} valid positioning tile(s).</value>
+  </data>
+  <data name="CreateTiles_Cleared" xml:space="preserve">
+    <value>Cleared Create Tiles data.</value>
+  </data>
+  <data name="CreateTiles_SampleLoadFailed" xml:space="preserve">
+    <value>Could not load sample tile.</value>
+  </data>
+  <data name="CreateTiles_PositioningLoadFailed" xml:space="preserve">
+    <value>Could not get positioning tiles.</value>
+  </data>
+  <data name="CreateTiles_PositioningAdded" xml:space="preserve">
+    <value>Added {0} positioning tile(s).</value>
+  </data>
+  <data name="CreateTiles_FamilyLoadFailed" xml:space="preserve">
+    <value>Could not load tile families.</value>
+  </data>
+  <data name="Excavation_InitialStatus" xml:space="preserve">
+    <value>Pick topo and zone elements to begin.</value>
+  </data>
+  <data name="Color_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Color_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Color_Amber" xml:space="preserve">
+    <value>Amber</value>
+  </data>
+  <data name="Color_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Color_Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="Color_Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Excavation_RunFailed" xml:space="preserve">
+    <value>Excavation failed.</value>
+  </data>
+  <data name="Excavation_RunSummary" xml:space="preserve">
+    <value>Finished. Processed {0}/{1} zone(s), created {2} volume(s).</value>
+  </data>
+  <data name="Excavation_Cleared" xml:space="preserve">
+    <value>Cleared Excavation data.</value>
+  </data>
+  <data name="Excavation_GetItemsFailed" xml:space="preserve">
+    <value>Could not get {0} elements.</value>
+  </data>
+  <data name="Excavation_ItemsAdded" xml:space="preserve">
+    <value>Added {0} {1} element(s).</value>
+  </data>
+  <data name="GridGet_InitialStatus" xml:space="preserve">
+    <value>Add elements to begin.</value>
+  </data>
+  <data name="Common_SettingsSaveFailed" xml:space="preserve">
+    <value>Could not save settings: {0}</value>
+  </data>
+  <data name="GridGet_LoadFailed" xml:space="preserve">
+    <value>Could not load grids.</value>
+  </data>
+  <data name="GridGet_RunFailed" xml:space="preserve">
+    <value>Grid Get failed.</value>
+  </data>
+  <data name="GridGet_Cleared" xml:space="preserve">
+    <value>Cleared Grid Get data.</value>
+  </data>
+  <data name="Common_GetElementsFailed" xml:space="preserve">
+    <value>Could not get elements.</value>
+  </data>
+  <data name="Common_ElementsAdded" xml:space="preserve">
+    <value>Added {0} element(s).</value>
+  </data>
+  <data name="ShadedOnPlane_InitialStatus" xml:space="preserve">
+    <value>Select a ground level and add elements.</value>
+  </data>
+  <data name="ShadedOnPlane_LoadLevelsFailed" xml:space="preserve">
+    <value>Could not load levels.</value>
+  </data>
+  <data name="ShadedOnPlane_NoLevels" xml:space="preserve">
+    <value>No levels were found in the active document.</value>
+  </data>
+  <data name="ShadedOnPlane_Ready" xml:space="preserve">
+    <value>Select elements and run shaded area calculation.</value>
+  </data>
+  <data name="ShadedOnPlane_SelectLevel" xml:space="preserve">
+    <value>Select a ground level before running.</value>
+  </data>
+  <data name="ShadedOnPlane_RunFailed" xml:space="preserve">
+    <value>Shaded On Plane failed.</value>
+  </data>
+  <data name="ShadedOnPlane_ClearedModel" xml:space="preserve">
+    <value>Cleared model elements.</value>
+  </data>
+  <data name="ShadedOnPlane_ClearedLinks" xml:space="preserve">
+    <value>Cleared linked elements.</value>
+  </data>
+  <data name="Common_ClearedReport" xml:space="preserve">
+    <value>Cleared report.</value>
+  </data>
+  <data name="ShadedOnPlane_StatusModelElements" xml:space="preserve">
+    <value>model elements</value>
+  </data>
+  <data name="ShadedOnPlane_StatusLinkedElements" xml:space="preserve">
+    <value>linked elements</value>
+  </data>
+  <data name="ShadedOnPlane_StatusGetItemsFailed" xml:space="preserve">
+    <value>Could not get {0}.</value>
+  </data>
+  <data name="ShadedOnPlane_StatusNoNewItems" xml:space="preserve">
+    <value>No new {0} were added.</value>
+  </data>
+  <data name="ShadedOnPlane_StatusItemsAdded" xml:space="preserve">
+    <value>Added {0} {1}.</value>
+  </data>
+  <data name="OffsetWall_InitialStatus" xml:space="preserve">
+    <value>Add walls to begin.</value>
+  </data>
+  <data name="OffsetWall_LegacyMode" xml:space="preserve">
+    <value>Legacy / Match old tool</value>
+  </data>
+  <data name="OffsetWall_SmartMode" xml:space="preserve">
+    <value>Smart / Level-based</value>
+  </data>
+  <data name="OffsetWall_AddMode" xml:space="preserve">
+    <value>Add to existing Top Offset</value>
+  </data>
+  <data name="OffsetWall_SetMode" xml:space="preserve">
+    <value>Set exact Top Offset</value>
+  </data>
+  <data name="OffsetWall_LoadLinksFailed" xml:space="preserve">
+    <value>Could not load linked models.</value>
+  </data>
+  <data name="Common_NoLoadedLinks" xml:space="preserve">
+    <value>No loaded Revit links were found.</value>
+  </data>
+  <data name="Common_LinkedModelsLoaded" xml:space="preserve">
+    <value>Loaded {0} linked model(s).</value>
+  </data>
+  <data name="OffsetWall_RunFailed" xml:space="preserve">
+    <value>Offset Wall failed.</value>
+  </data>
+  <data name="OffsetWall_Cleared" xml:space="preserve">
+    <value>Cleared Offset Wall data.</value>
+  </data>
+  <data name="OffsetWall_GetWallsFailed" xml:space="preserve">
+    <value>Could not get wall elements.</value>
+  </data>
+  <data name="OffsetWall_NoNewWalls" xml:space="preserve">
+    <value>No new walls were added.</value>
+  </data>
+  <data name="OffsetWall_WallsAdded" xml:space="preserve">
+    <value>Added {0} wall(s).</value>
+  </data>
+  <data name="MassByZone_InitialStatus" xml:space="preserve">
+    <value>Ready. Pick Mass zones and elements, then run division.</value>
+  </data>
+  <data name="Common_LoadingRevitLinks" xml:space="preserve">
+    <value>Loading Revit links...</value>
+  </data>
+  <data name="MassByZone_FoundLinks" xml:space="preserve">
+    <value>Found {0} Revit link(s).</value>
+  </data>
+  <data name="MassByZone_NoLinks" xml:space="preserve">
+    <value>No Revit links found. Please add linked files.</value>
+  </data>
+  <data name="MassByZone_LoadLinksFailed" xml:space="preserve">
+    <value>Failed to load links.</value>
+  </data>
+  <data name="MassByZone_PickingMass" xml:space="preserve">
+    <value>Pick Mass elements in Revit...</value>
+  </data>
+  <data name="MassByZone_ZonesPicked" xml:space="preserve">
+    <value>Picked {0} zone(s). Total: {1}</value>
+  </data>
+  <data name="MassByZone_PickingLinked" xml:space="preserve">
+    <value>Pick elements from linked file in Revit...</value>
+  </data>
+  <data name="MassByZone_SelectLink" xml:space="preserve">
+    <value>Please select a Revit link first.</value>
+  </data>
+  <data name="MassByZone_ElementsPicked" xml:space="preserve">
+    <value>Picked {0} element(s). Total: {1}</value>
+  </data>
+  <data name="MassByZone_Dividing" xml:space="preserve">
+    <value>Running division...</value>
+  </data>
+  <data name="Common_OperationCanceled" xml:space="preserve">
+    <value>Operation cancelled.</value>
+  </data>
+  <data name="MassByZone_SummaryZones" xml:space="preserve">
+    <value>Done! Zones: {0}/{1}, </value>
+  </data>
+  <data name="MassByZone_SummaryElements" xml:space="preserve">
+    <value>Elements: {0}/{1}, </value>
+  </data>
+  <data name="MassByZone_SummaryCreated" xml:space="preserve">
+    <value>Created: {0}.</value>
+  </data>
+  <data name="Common_OperationFailed" xml:space="preserve">
+    <value>Operation failed.</value>
+  </data>
+  <data name="MassByZone_ZonesCleared" xml:space="preserve">
+    <value>Zones cleared.</value>
+  </data>
+  <data name="Common_ElementsCleared" xml:space="preserve">
+    <value>Elements cleared.</value>
+  </data>
+  <data name="WallFinishing_InitialStatus" xml:space="preserve">
+    <value>Add rooms to begin.</value>
+  </data>
+  <data name="WallFinishing_LoadFailed" xml:space="preserve">
+    <value>Could not load startup data.</value>
+  </data>
+  <data name="WallFinishing_TypesLoaded" xml:space="preserve">
+    <value>Loaded {0} wall type(s).</value>
+  </data>
+  <data name="WallFinishing_RunFailed" xml:space="preserve">
+    <value>Wall Finishing By Room failed.</value>
+  </data>
+  <data name="WallFinishing_GetRoomsFailed" xml:space="preserve">
+    <value>Could not get rooms.</value>
+  </data>
+  <data name="WallFinishing_NoNewRooms" xml:space="preserve">
+    <value>No new rooms were added.</value>
+  </data>
+  <data name="WallFinishing_AddedRooms" xml:space="preserve">
+    <value>Added {0} room(s).</value>
+  </data>
+  <data name="WallFinishing_ClearedRooms" xml:space="preserve">
+    <value>Cleared rooms.</value>
+  </data>
+  <data name="WallFinishing_ParameterPaired" xml:space="preserve">
+    <value>That wall parameter has already been paired.</value>
+  </data>
+  <data name="Common_ParametersIncompatible" xml:space="preserve">
+    <value>Selected parameters are not compatible.</value>
+  </data>
+  <data name="WallFinishing_AddedPair" xml:space="preserve">
+    <value>Added parameter pair: {0} =&gt; {1}.</value>
+  </data>
+  <data name="ModellingFormwork_Picking" xml:space="preserve">
+    <value>Picking linked elements...</value>
+  </data>
+  <data name="ModellingFormwork_PickFailed" xml:space="preserve">
+    <value>Can not pick linked elements.</value>
+  </data>
+  <data name="ModellingFormwork_NoSupportedSelection" xml:space="preserve">
+    <value>No supported linked element was picked.</value>
+  </data>
+  <data name="ModellingFormwork_Selected" xml:space="preserve">
+    <value>Selected {0} linked element(s).</value>
+  </data>
+  <data name="ModellingFormwork_SourceLoadFailed" xml:space="preserve">
+    <value>Can not load source parameters.</value>
+  </data>
+  <data name="ModellingFormwork_Creating" xml:space="preserve">
+    <value>Creating formwork...</value>
+  </data>
+  <data name="ModellingFormwork_RunFailed" xml:space="preserve">
+    <value>Can not create formwork.</value>
+  </data>
+  <data name="ModellingFormwork_ShowingElement" xml:space="preserve">
+    <value>Showing {0}.</value>
+  </data>
+  <data name="FileFilter_Csv" xml:space="preserve">
+    <value>CSV file (*.csv)|*.csv</value>
+  </data>
+  <data name="Common_Cleared" xml:space="preserve">
+    <value>Cleared.</value>
+  </data>
+  <data name="ExportToExcel_InitialStatus" xml:space="preserve">
+    <value>Load schedules or pick elements to begin.</value>
+  </data>
+  <data name="ExportToExcel_Opened" xml:space="preserve">
+    <value>Export To Excel window opened.</value>
+  </data>
+  <data name="ExportToExcel_Closed" xml:space="preserve">
+    <value>Export To Excel window closed.</value>
+  </data>
+  <data name="Common_SettingsCouldNotSave" xml:space="preserve">
+    <value>Could not save settings.</value>
+  </data>
+  <data name="ExportToExcel_LoadingSchedules" xml:space="preserve">
+    <value>Loading schedules...</value>
+  </data>
+  <data name="ExportToExcel_LoadSchedulesFailed" xml:space="preserve">
+    <value>Could not load schedules.</value>
+  </data>
+  <data name="ExportToExcel_SchedulesLoaded" xml:space="preserve">
+    <value>Loaded {0} schedule(s).</value>
+  </data>
+  <data name="ExportToExcel_PreparingSchedules" xml:space="preserve">
+    <value>Preparing schedule data...</value>
+  </data>
+  <data name="ExportToExcel_PrepareSchedulesFailed" xml:space="preserve">
+    <value>Could not prepare schedule data.</value>
+  </data>
+  <data name="ExportToExcel_NoSchedulesExported" xml:space="preserve">
+    <value>No schedule was exported.</value>
+  </data>
+  <data name="ExportToExcel_SchedulesExported" xml:space="preserve">
+    <value>Exported {0} schedule(s).</value>
+  </data>
+  <data name="ExportToExcel_LogPath" xml:space="preserve">
+    <value>{0} Path: {1}</value>
+  </data>
+  <data name="Common_PickFailed" xml:space="preserve">
+    <value>Could not pick elements.</value>
+  </data>
+  <data name="Common_GetSelectionFailed" xml:space="preserve">
+    <value>Could not get selected elements.</value>
+  </data>
+  <data name="ExportToExcel_PreparingElements" xml:space="preserve">
+    <value>Preparing element data...</value>
+  </data>
+  <data name="ExportToExcel_PrepareElementsFailed" xml:space="preserve">
+    <value>Could not prepare element data.</value>
+  </data>
+  <data name="ExportToExcel_ElementsExported" xml:space="preserve">
+    <value>Exported {0} element(s).</value>
+  </data>
+  <data name="ExportToExcel_NoElementsExported" xml:space="preserve">
+    <value>No elements were exported.</value>
+  </data>
+  <data name="ExportToExcel_SheetExported" xml:space="preserve">
+    <value>Exported sheet: {0}. Path: {1}</value>
+  </data>
+  <data name="FileDialog_SaveAs" xml:space="preserve">
+    <value>Save file as</value>
+  </data>
+  <data name="ExportToExcel_NoNewElements" xml:space="preserve">
+    <value>No new elements added.</value>
+  </data>
+  <data name="ExportToExcel_ClearedSelection" xml:space="preserve">
+    <value>Cleared selected elements.</value>
+  </data>
+  <data name="ExportToExcel_OpenFileQuestion" xml:space="preserve">
+    <value>Would you like to open the exported Excel file?</value>
+  </data>
+  <data name="ExportToExcel_DialogTitle" xml:space="preserve">
+    <value>Export To Excel</value>
+  </data>
+  <data name="ExportToExcel_OpenFileFailed" xml:space="preserve">
+    <value>Can not open exported Excel file.</value>
+  </data>
+  <data name="ExportToExcel_OpenFileError" xml:space="preserve">
+    <value>Can not open exported Excel file.
+{0}</value>
+  </data>
+  <data name="Formwork_WindowOpened" xml:space="preserve">
+    <value>Formwork Manager window opened.</value>
+  </data>
+  <data name="Formwork_WindowClosed" xml:space="preserve">
+    <value>Formwork Manager window closed.</value>
+  </data>
+  <data name="Formwork_GettingSelection" xml:space="preserve">
+    <value>Retrieving selected elements.</value>
+  </data>
+  <data name="Formwork_ElementsSelected" xml:space="preserve">
+    <value>Selected {0} element(s). Click Analyze to calculate.</value>
+  </data>
+  <data name="Formwork_AnalysisLog" xml:space="preserve">
+    <value>{0} Elements: {1}. Total area: {2:F2} m2. Total volume: {3:F2} m3. Errors: {4}.</value>
+  </data>
+  <data name="Formwork_ParametersApplied" xml:space="preserve">
+    <value>Successfully applied parameters to {0} element(s).</value>
+  </data>
+  <data name="BeamViewSection_VerticalTypeNotFound" xml:space="preserve">
+    <value>Vertical section type not found: {0}</value>
+  </data>
+  <data name="BeamViewSection_HorizontalTypeNotFound" xml:space="preserve">
+    <value>Horizontal section type not found: {0}</value>
+  </data>
+  <data name="BeamViewSection_NotABeam" xml:space="preserve">
+    <value>Element is not a beam.</value>
+  </data>
+  <data name="BeamViewSection_NotStructuralFraming" xml:space="preserve">
+    <value>Element is not structural framing.</value>
+  </data>
+  <data name="BeamViewSection_NoCurve" xml:space="preserve">
+    <value>Beam does not have a location curve.</value>
+  </data>
+  <data name="BeamViewSection_NoDimensions" xml:space="preserve">
+    <value>Could not read beam b/h type parameters.</value>
+  </data>
+  <data name="BeamViewSection_NoBounds" xml:space="preserve">
+    <value>Beam has no bounding box.</value>
+  </data>
+  <data name="BeamViewSection_CreateViewFailed" xml:space="preserve">
+    <value>Can not create {0} view: {1}</value>
+  </data>
+  <data name="BeamViewSection_ConfigureViewFailed" xml:space="preserve">
+    <value>Can not configure {0} view: {1}</value>
+  </data>
+  <data name="BeamViewSection_NoSolid" xml:space="preserve">
+    <value>Can not read beam solid for dimensions.</value>
+  </data>
+  <data name="BeamViewSection_NoFaceReference" xml:space="preserve">
+    <value>Can not find beam face references for dimensions.</value>
+  </data>
+  <data name="BeamViewSection_DimensionFailed" xml:space="preserve">
+    <value>Can not create dimensions: {0}</value>
+  </data>
+  <data name="Undo_BeamSections" xml:space="preserve">
+    <value>Beam View Section</value>
+  </data>
+  <data name="Undo_BeamSectionCreate" xml:space="preserve">
+    <value>Create {0} beam section</value>
+  </data>
+  <data name="Undo_BeamSectionConfigure" xml:space="preserve">
+    <value>Configure {0} beam section</value>
+  </data>
+  <data name="Undo_BeamDimensions" xml:space="preserve">
+    <value>Create beam section dimensions</value>
+  </data>
+  <data name="CatchChanges_Collecting" xml:space="preserve">
+    <value>Collecting model elements...</value>
+  </data>
+  <data name="CatchChanges_Found" xml:space="preserve">
+    <value>Found {0} snapshot element(s).</value>
+  </data>
+  <data name="CatchChanges_CollectingCurrent" xml:space="preserve">
+    <value>Collecting current elements...</value>
+  </data>
+  <data name="CatchChanges_ComparisonCounts" xml:space="preserve">
+    <value>Current elements: {0}. Baseline elements: {1}.</value>
+  </data>
+  <data name="CatchChanges_NewDeletedCounts" xml:space="preserve">
+    <value>New: {0}. Deleted: {1}.</value>
+  </data>
+  <data name="CatchChanges_Analyzing" xml:space="preserve">
+    <value>Analyzing changed elements...</value>
+  </data>
+  <data name="CatchChanges_ChangeCounts" xml:space="preserve">
+    <value>Changed: {0}. Size: {1}. Location: {2}. Parameter: {3}.</value>
+  </data>
+  <data name="CatchChanges_ColoredViewCreated" xml:space="preserve">
+    <value>Created colored 3D view: {0}.</value>
+  </data>
+  <data name="Undo_CatchChangesView" xml:space="preserve">
+    <value>Create Catch Changes 3D View</value>
+  </data>
+  <data name="CatchChanges_NewElements" xml:space="preserve">
+    <value>New Elements: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_SizeChanged" xml:space="preserve">
+    <value>Size Changed Elements: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_LocationChanged" xml:space="preserve">
+    <value>Location Changed Elements: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_PropertyChanged" xml:space="preserve">
+    <value>Property Changed Elements: {0}.
+</value>
+  </data>
+  <data name="CatchChanges_DeletedElements" xml:space="preserve">
+    <value>Deleted Elements: {0}.</value>
+  </data>
+  <data name="CopyParameter_ProgressCounts" xml:space="preserve">
+    <value>Elements: {0} | Copied: {1}</value>
+  </data>
+  <data name="CreateTiles_PickPositioning" xml:space="preserve">
+    <value>Please pick positioning tiles.</value>
+  </data>
+  <data name="CreateTiles_InvalidType" xml:space="preserve">
+    <value>Please select a valid tile type.</value>
+  </data>
+  <data name="CreateTiles_PickRoomsAndFloors" xml:space="preserve">
+    <value>Please pick rooms or floors.</value>
+  </data>
+  <data name="CreateTiles_TypeOrElementMissing" xml:space="preserve">
+    <value>Element or tile type not found.</value>
+  </data>
+  <data name="CreateTiles_CouldNotPlace" xml:space="preserve">
+    <value>Could not place tile on this element.</value>
+  </data>
+  <data name="CreateTiles_Placed" xml:space="preserve">
+    <value>Placed.</value>
+  </data>
+  <data name="CreateTiles_PlacementCount" xml:space="preserve">
+    <value>Placed {0} positioning tile(s).</value>
+  </data>
+  <data name="CreateTiles_NoElements" xml:space="preserve">
+    <value>No elements.</value>
+  </data>
+  <data name="CreateTiles_NoAppliedTiles" xml:space="preserve">
+    <value>No applied positioning tiles.</value>
+  </data>
+  <data name="CreateTiles_PositioningMissing" xml:space="preserve">
+    <value>Positioning tile not found.</value>
+  </data>
+  <data name="CreateTiles_ShapeTypeMissing" xml:space="preserve">
+    <value>DirectShape type was not created.</value>
+  </data>
+  <data name="CreateTiles_AnalysisFailed" xml:space="preserve">
+    <value>Could not analyze this positioning tile.</value>
+  </data>
+  <data name="CreateTiles_EmptyGeometry" xml:space="preserve">
+    <value>No valid tile geometry was generated.</value>
+  </data>
+  <data name="CreateTiles_RecipeCount" xml:space="preserve">
+    <value>{0} = {1} + {2} created.</value>
+  </data>
+  <data name="CreateTiles_SampleFileMissing" xml:space="preserve">
+    <value>Tile_Sample.rfa was not found in the CreateTiles content folder.</value>
+  </data>
+  <data name="CreateTiles_SampleLoaded" xml:space="preserve">
+    <value>Sample tile family loaded.</value>
+  </data>
+  <data name="CreateTiles_SampleFamilyFailed" xml:space="preserve">
+    <value>Could not load sample tile family.</value>
+  </data>
+  <data name="Undo_CreateTilesPlacement" xml:space="preserve">
+    <value>Place Positioning Tiles</value>
+  </data>
+  <data name="Undo_CreateTilesRun" xml:space="preserve">
+    <value>Create Tiles</value>
+  </data>
+  <data name="Undo_CreateTileParameters" xml:space="preserve">
+    <value>Create Tile Parameters</value>
+  </data>
+  <data name="Undo_CreateTileTypes" xml:space="preserve">
+    <value>Create Tile DirectShape Types</value>
+  </data>
+  <data name="Undo_LoadSampleTile" xml:space="preserve">
+    <value>Load Sample Tile</value>
+  </data>
+  <data name="Excavation_PickTopo" xml:space="preserve">
+    <value>Pick topo elements.</value>
+  </data>
+  <data name="Excavation_PickZone" xml:space="preserve">
+    <value>Pick floor or mass zone elements.</value>
+  </data>
+  <data name="Excavation_NoMode" xml:space="preserve">
+    <value>Select excavation, backfill, or both before running.</value>
+  </data>
+  <data name="Excavation_NoSelection" xml:space="preserve">
+    <value>Select at least one topo and one zone before running.</value>
+  </data>
+  <data name="Excavation_CreatingVolumes" xml:space="preserve">
+    <value>Creating excavation and backfill volumes.</value>
+  </data>
+  <data name="Excavation_ProcessingTopos" xml:space="preserve">
+    <value>Processing topos...</value>
+  </data>
+  <data name="Common_CanceledByUser" xml:space="preserve">
+    <value>Canceled by user.</value>
+  </data>
+  <data name="Excavation_TopoMissing" xml:space="preserve">
+    <value>Topo element was not found.</value>
+  </data>
+  <data name="Excavation_NoTopoGeometry" xml:space="preserve">
+    <value>Can not get topo geometry.</value>
+  </data>
+  <data name="Excavation_TopoProgress" xml:space="preserve">
+    <value>Topo {0}/{1}</value>
+  </data>
+  <data name="Excavation_NoValidMesh" xml:space="preserve">
+    <value>No valid topo mesh was found.</value>
+  </data>
+  <data name="Excavation_ZoneMissing" xml:space="preserve">
+    <value>Zone element was not found.</value>
+  </data>
+  <data name="Excavation_ZoneProgress" xml:space="preserve">
+    <value>Zone {0}/{1}</value>
+  </data>
+  <data name="Excavation_NoZoneGeometry" xml:space="preserve">
+    <value>Can not get zone geometry.</value>
+  </data>
+  <data name="Excavation_ZoneTooThin" xml:space="preserve">
+    <value>Zone thickness is too thin.</value>
+  </data>
+  <data name="Excavation_NoBottomFace" xml:space="preserve">
+    <value>Can not get zone bottom face.</value>
+  </data>
+  <data name="Excavation_ZoneIncomplete" xml:space="preserve">
+    <value>This zone misses a part.</value>
+  </data>
+  <data name="Excavation_NoSolids" xml:space="preserve">
+    <value>No excavation/backfill solids were generated.</value>
+  </data>
+  <data name="Excavation_CreatingDirectShapes" xml:space="preserve">
+    <value>Creating DirectShape volumes...</value>
+  </data>
+  <data name="Excavation_VolumeProgress" xml:space="preserve">
+    <value>Volume {0}/{1}</value>
+  </data>
+  <data name="Excavation_IncompleteCut" xml:space="preserve">
+    <value>This excavation volume of zone misses a part.</value>
+  </data>
+  <data name="Excavation_IncompleteFill" xml:space="preserve">
+    <value>This backfill volume of zone misses a part.</value>
+  </data>
+  <data name="Excavation_CutOverrideFailed" xml:space="preserve">
+    <value>Can not override color or set volume of excavation.</value>
+  </data>
+  <data name="Excavation_FillOverrideFailed" xml:space="preserve">
+    <value>Can not override color or set volume of backfill.</value>
+  </data>
+  <data name="Excavation_NoCut" xml:space="preserve">
+    <value>This zone has no excavation volume.</value>
+  </data>
+  <data name="Excavation_NoFill" xml:space="preserve">
+    <value>This zone has no backfill volume.</value>
+  </data>
+  <data name="Excavation_CutCreated" xml:space="preserve">
+    <value>An excavation volume has been created.</value>
+  </data>
+  <data name="Excavation_FillCreated" xml:space="preserve">
+    <value>A backfill volume has been created.</value>
+  </data>
+  <data name="Undo_Excavation" xml:space="preserve">
+    <value>Excavation/Backfill</value>
+  </data>
+  <data name="Undo_ExcavationVolume" xml:space="preserve">
+    <value>Create Excavation/Backfill Volume</value>
+  </data>
+  <data name="Undo_ExcavationParameters" xml:space="preserve">
+    <value>Create Excavation Parameters</value>
+  </data>
+  <data name="GridGet_SelectionEmpty" xml:space="preserve">
+    <value>You have not selected any elements yet.</value>
+  </data>
+  <data name="GridGet_PickPrompt" xml:space="preserve">
+    <value>Pick elements for Grid Get.</value>
+  </data>
+  <data name="GridGet_NotEnoughDirections" xml:space="preserve">
+    <value>At least two straight grid directions are required.</value>
+  </data>
+  <data name="GridGet_Calculating" xml:space="preserve">
+    <value>Calculating grid locations.</value>
+  </data>
+  <data name="Common_NoValidElements" xml:space="preserve">
+    <value>No valid elements were found.</value>
+  </data>
+  <data name="GridGet_Analyzing" xml:space="preserve">
+    <value>Analyzing element {0}</value>
+  </data>
+  <data name="GridGet_ApplyFailed" xml:space="preserve">
+    <value>Could not write {0}.</value>
+  </data>
+  <data name="GridGet_Applying" xml:space="preserve">
+    <value>Applying element {0}</value>
+  </data>
+  <data name="GridGet_SaveFailed" xml:space="preserve">
+    <value>Could not save Grid Get changes.</value>
+  </data>
+  <data name="GridGet_Summary" xml:space="preserve">
+    <value>Processed {0} element(s). Updated {1}. Issues {2}.</value>
+  </data>
+  <data name="GridGet_Canceled" xml:space="preserve">
+    <value>Canceled. No changes were saved.</value>
+  </data>
+  <data name="Undo_GridGet" xml:space="preserve">
+    <value>Grid Get</value>
+  </data>
+  <data name="Undo_GridLocationParameter" xml:space="preserve">
+    <value>Create Grid Location parameter</value>
+  </data>
+  <data name="Undo_GridLocationValues" xml:space="preserve">
+    <value>Set Grid Location values</value>
+  </data>
+  <data name="GridGet_NoStraightGrids" xml:space="preserve">
+    <value>No straight grids were found in the active document.</value>
+  </data>
+  <data name="ExportToExcel_NoScheduleSelected" xml:space="preserve">
+    <value>No schedule selected.</value>
+  </data>
+  <data name="ExportToExcel_PickPrompt" xml:space="preserve">
+    <value>Pick elements you want to export.</value>
+  </data>
+  <data name="ExportToExcel_NoParameterSelected" xml:space="preserve">
+    <value>No parameter selected.</value>
+  </data>
+  <data name="ExportToExcel_CustomSchedule" xml:space="preserve">
+    <value>Custom Schedule</value>
+  </data>
+  <data name="Formwork_AnalysisError" xml:space="preserve">
+    <value>Error during analysis: {0}</value>
+  </data>
+  <data name="Formwork_SolidCalculationFailed" xml:space="preserve">
+    <value>Can not compute 2 solids.</value>
+  </data>
+  <data name="Formwork_NoValidApplyElements" xml:space="preserve">
+    <value>No valid elements to apply parameters to.</value>
+  </data>
+  <data name="Formwork_StartGroupFailed" xml:space="preserve">
+    <value>Can not start transaction group!</value>
+  </data>
+  <data name="Formwork_AddParametersError" xml:space="preserve">
+    <value>Error adding parameters: {0}</value>
+  </data>
+  <data name="Formwork_AddParametersFailed" xml:space="preserve">
+    <value>Can not add custom parameters to apply!</value>
+  </data>
+  <data name="Formwork_GetParametersFailed" xml:space="preserve">
+    <value>Can not get parameters to apply values!</value>
+  </data>
+  <data name="Undo_FormworkArea" xml:space="preserve">
+    <value>Formwork Area</value>
+  </data>
+  <data name="Undo_FormworkAddParameters" xml:space="preserve">
+    <value>Add Formwork Parameters</value>
+  </data>
+  <data name="Undo_FormworkApplyParameters" xml:space="preserve">
+    <value>Apply Formwork Parameters</value>
+  </data>
+  <data name="MassByZone_UnnamedLink" xml:space="preserve">
+    <value>Unnamed Link</value>
+  </data>
+  <data name="MassByZone_PickMassPrompt" xml:space="preserve">
+    <value>Pick Mass elements as Zones. Press Finish to complete.</value>
+  </data>
+  <data name="MassByZone_PickLinkedPrompt" xml:space="preserve">
+    <value>Pick elements from the linked file. Press Finish to complete.</value>
+  </data>
+  <data name="MassByZone_MissingSharedParameters" xml:space="preserve">
+    <value>Can not create parameters. Please add a Shared Parameter file to the Revit project first.</value>
+  </data>
+  <data name="MassByZone_Processing" xml:space="preserve">
+    <value>Processing division...</value>
+  </data>
+  <data name="MassByZone_NoValidZones" xml:space="preserve">
+    <value>No valid mass zones found.</value>
+  </data>
+  <data name="MassByZone_ZoneProgress" xml:space="preserve">
+    <value>Processing zone: {0}</value>
+  </data>
+  <data name="MassByZone_ElementProgress" xml:space="preserve">
+    <value>Elements: {0}/{1}</value>
+  </data>
+  <data name="MassByZone_FatalError" xml:space="preserve">
+    <value>Fatal error: {0}</value>
+  </data>
+  <data name="MassByZone_ElementCreated" xml:space="preserve">
+    <value>Created successfully.</value>
+  </data>
+  <data name="Undo_MassByZone" xml:space="preserve">
+    <value>Mass By Zone - Divide Elements</value>
+  </data>
+  <data name="Undo_CreateDividedElements" xml:space="preserve">
+    <value>Create Divided Elements</value>
+  </data>
+  <data name="Undo_MassParameters" xml:space="preserve">
+    <value>Ensure MassByZone Parameters</value>
+  </data>
+  <data name="ModellingFormwork_PickPrompt" xml:space="preserve">
+    <value>Pick formwork source elements in linked models.</value>
+  </data>
+  <data name="ModellingFormwork_NoInput" xml:space="preserve">
+    <value>Pick at least one linked element before running.</value>
+  </data>
+  <data name="ModellingFormwork_CreatingShapes" xml:space="preserve">
+    <value>Creating formwork DirectShapes.</value>
+  </data>
+  <data name="ModellingFormwork_LinkedMissing" xml:space="preserve">
+    <value>Linked element was not found.</value>
+  </data>
+  <data name="ModellingFormwork_ResolvingLinked" xml:space="preserve">
+    <value>Resolving linked elements</value>
+  </data>
+  <data name="ModellingFormwork_NonStructuralWall" xml:space="preserve">
+    <value>Non-structural wall was skipped.</value>
+  </data>
+  <data name="ModellingFormwork_UnsupportedElement" xml:space="preserve">
+    <value>Unsupported linked element was skipped.</value>
+  </data>
+  <data name="ModellingFormwork_Filtering" xml:space="preserve">
+    <value>Filtering linked elements</value>
+  </data>
+  <data name="ModellingFormwork_NoSourceSolid" xml:space="preserve">
+    <value>Can not get source element solid.</value>
+  </data>
+  <data name="ModellingFormwork_ReadingGeometry" xml:space="preserve">
+    <value>Reading geometry</value>
+  </data>
+  <data name="ModellingFormwork_NoFormworkSolid" xml:space="preserve">
+    <value>Can not get formwork solid for this element.</value>
+  </data>
+  <data name="ModellingFormwork_CreatingSolids" xml:space="preserve">
+    <value>Creating source formwork solids</value>
+  </data>
+  <data name="ModellingFormwork_SubtractFailed" xml:space="preserve">
+    <value>Can not subtract intersecting element {0}.</value>
+  </data>
+  <data name="ModellingFormwork_TransformFailed" xml:space="preserve">
+    <value>Can not transform linked solid into host coordinates.</value>
+  </data>
+  <data name="ModellingFormwork_Transforming" xml:space="preserve">
+    <value>Transforming formwork solids</value>
+  </data>
+  <data name="ModellingFormwork_AnalyzingIntersections" xml:space="preserve">
+    <value>Analyzing intersections</value>
+  </data>
+  <data name="ModellingFormwork_NoShapes" xml:space="preserve">
+    <value>No formwork DirectShape was created.</value>
+  </data>
+  <data name="ModellingFormwork_ElementFailed" xml:space="preserve">
+    <value>Can not create formwork for this element.</value>
+  </data>
+  <data name="ModellingFormwork_ElementCreated" xml:space="preserve">
+    <value>Formwork was created.</value>
+  </data>
+  <data name="ModellingFormwork_ApproximateArea" xml:space="preserve">
+    <value>Can not get exact formwork area; approximate area was used.</value>
+  </data>
+  <data name="ModellingFormwork_SetAreaFailed" xml:space="preserve">
+    <value>Can not set formwork area parameter.</value>
+  </data>
+  <data name="ModellingFormwork_CopyParameterFailed" xml:space="preserve">
+    <value>Can not copy parameter '{0}'.</value>
+  </data>
+  <data name="ModellingFormwork_CommitFailed" xml:space="preserve">
+    <value>Modelling Formwork was not committed.</value>
+  </data>
+  <data name="ModellingFormwork_Result" xml:space="preserve">
+    <value>Created {0}/{1} formwork DirectShape(s).</value>
+  </data>
+  <data name="ModellingFormwork_CreateParameterFailed" xml:space="preserve">
+    <value>Can not create parameter '{0}': {1}</value>
+  </data>
+  <data name="ModellingFormwork_LinkedModelLabel" xml:space="preserve">
+    <value>Linked Model</value>
+  </data>
+  <data name="ModellingFormwork_SplitColumnFailed" xml:space="preserve">
+    <value>Can not split column formwork; unsplit formwork was used.</value>
+  </data>
+  <data name="ModellingFormwork_SplitSidesFailed" xml:space="preserve">
+    <value>Can not split side and bottom formwork; unsplit formwork was used.</value>
+  </data>
+  <data name="ModellingFormwork_TrimWarning" xml:space="preserve">
+    <value>This formwork may be wrong after trimming with another created formwork.</value>
+  </data>
+  <data name="ModellingFormwork_EmptyElement" xml:space="preserve">
+    <value>This element has empty formwork.</value>
+  </data>
+  <data name="ModellingFormwork_Progress" xml:space="preserve">
+    <value>{0}: {1}/{2}. Reports: {3}</value>
+  </data>
+  <data name="Common_CanceledNoChanges" xml:space="preserve">
+    <value>Canceled. Nothing changed.</value>
+  </data>
+  <data name="Undo_ModellingFormworkCreate" xml:space="preserve">
+    <value>Create Modelling Formwork DirectShapes</value>
+  </data>
+  <data name="Undo_ModellingFormworkTrim" xml:space="preserve">
+    <value>Trim Modelling Formwork DirectShapes</value>
+  </data>
+  <data name="Undo_ModellingFormworkSet" xml:space="preserve">
+    <value>Set Modelling Formwork Parameters</value>
+  </data>
+  <data name="Undo_ModellingFormworkParameters" xml:space="preserve">
+    <value>Create Modelling Formwork Parameters</value>
+  </data>
+  <data name="ShadedOnPlane_PickPrompt" xml:space="preserve">
+    <value>Pick elements to calculate shaded area.</value>
+  </data>
+  <data name="ShadedOnPlane_PickLinkedPrompt" xml:space="preserve">
+    <value>Pick elements in linked models.</value>
+  </data>
+  <data name="ShadedOnPlane_Only3D" xml:space="preserve">
+    <value>This tool can be used on 3D views only.</value>
+  </data>
+  <data name="ShadedOnPlane_NoInputs" xml:space="preserve">
+    <value>Add at least one model or linked element before running.</value>
+  </data>
+  <data name="ShadedOnPlane_Calculating" xml:space="preserve">
+    <value>Calculating shaded area on the selected ground plane.</value>
+  </data>
+  <data name="ShadedOnPlane_AnalyzingModel" xml:space="preserve">
+    <value>Analyzing model elements</value>
+  </data>
+  <data name="ShadedOnPlane_AnalyzingLinks" xml:space="preserve">
+    <value>Analyzing linked elements</value>
+  </data>
+  <data name="ShadedOnPlane_NoResult" xml:space="preserve">
+    <value>No shading result was generated.</value>
+  </data>
+  <data name="ShadedOnPlane_CreatingShape" xml:space="preserve">
+    <value>Creating shaded DirectShape</value>
+  </data>
+  <data name="ShadedOnPlane_SetAreaFailed" xml:space="preserve">
+    <value>Can not set shaded area value to parameter.</value>
+  </data>
+  <data name="ShadedOnPlane_CommitFailed" xml:space="preserve">
+    <value>Shaded On Plane was not committed. Revit may have undone the created DirectShape.</value>
+  </data>
+  <data name="ShadedOnPlane_ShapeCreated" xml:space="preserve">
+    <value>A shaded area DirectShape has been created.</value>
+  </data>
+  <data name="ShadedOnPlane_Result" xml:space="preserve">
+    <value>Created shaded area on {0}.</value>
+  </data>
+  <data name="ShadedOnPlane_ElementMissing" xml:space="preserve">
+    <value>Element is missing or is not in a supported category.</value>
+  </data>
+  <data name="ShadedOnPlane_NoSolid" xml:space="preserve">
+    <value>This element has no usable solid geometry.</value>
+  </data>
+  <data name="ShadedOnPlane_TransformFailed" xml:space="preserve">
+    <value>Can not transform linked element solid into host coordinates.</value>
+  </data>
+  <data name="ShadedOnPlane_CalculationFailed" xml:space="preserve">
+    <value>Can not calculate the shaded area of this element.</value>
+  </data>
+  <data name="ShadedOnPlane_SolidJoinFailed" xml:space="preserve">
+    <value>The final shaded result missed this element because its solid could not be joined.</value>
+  </data>
+  <data name="ShadedOnPlane_Progress" xml:space="preserve">
+    <value>{0}: {1}/{2}. Issues: {3}</value>
+  </data>
+  <data name="Undo_ShadedOnPlaneCreate" xml:space="preserve">
+    <value>Generate Shaded On Plane</value>
+  </data>
+  <data name="Undo_ShadedOnPlaneParameter" xml:space="preserve">
+    <value>Create Shaded On Plane Parameter</value>
+  </data>
+  <data name="WallFinishing_PickPrompt" xml:space="preserve">
+    <value>Pick rooms.</value>
+  </data>
+  <data name="WallFinishing_NoInputRooms" xml:space="preserve">
+    <value>Add at least one room before running.</value>
+  </data>
+  <data name="WallFinishing_SelectTypes" xml:space="preserve">
+    <value>Select both architectural and structural wall types.</value>
+  </data>
+  <data name="WallFinishing_RunningTitle" xml:space="preserve">
+    <value>Wall Finishing By Room</value>
+  </data>
+  <data name="WallFinishing_Creating" xml:space="preserve">
+    <value>Creating wall finishing from room boundaries.</value>
+  </data>
+  <data name="WallFinishing_Canceled" xml:space="preserve">
+    <value>Cancelled. Nothing changed.</value>
+  </data>
+  <data name="WallFinishing_Processing" xml:space="preserve">
+    <value>Processing room {0}</value>
+  </data>
+  <data name="WallFinishing_RoomMissing" xml:space="preserve">
+    <value>Room was not found.</value>
+  </data>
+  <data name="WallFinishing_CreatedForRoom" xml:space="preserve">
+    <value>Created {0} wall(s) for room {1}</value>
+  </data>
+  <data name="WallFinishing_Summary" xml:space="preserve">
+    <value>Processed {0} room(s), created {1} wall(s). Reports: {2}.</value>
+  </data>
+  <data name="WallFinishing_ValidSegments" xml:space="preserve">
+    <value>{0} valid wall segment(s), {1} issue(s).</value>
+  </data>
+  <data name="WallFinishing_WallsCreated" xml:space="preserve">
+    <value>Created {0} wall(s).</value>
+  </data>
+  <data name="WallFinishing_ExpectedWalls" xml:space="preserve">
+    <value> Expected {0}.</value>
+  </data>
+  <data name="WallFinishing_NoBoundary" xml:space="preserve">
+    <value>Can not get room boundary.</value>
+  </data>
+  <data name="WallFinishing_NoHost" xml:space="preserve">
+    <value>Can not find host for this wall segment.</value>
+  </data>
+  <data name="WallFinishing_UnknownHostType" xml:space="preserve">
+    <value>Can not determine architectural or structural wall type from host.</value>
+  </data>
+  <data name="WallFinishing_SkippedSeparator" xml:space="preserve">
+    <value>Room separator boundary is skipped.</value>
+  </data>
+  <data name="WallFinishing_NoSegment" xml:space="preserve">
+    <value>No wall finishing segment can be created.</value>
+  </data>
+  <data name="WallFinishing_OffsetFailed" xml:space="preserve">
+    <value>Can not offset boundary curve.</value>
+  </data>
+  <data name="WallFinishing_CurveTooShort" xml:space="preserve">
+    <value>Created wall curve is too short.</value>
+  </data>
+  <data name="WallFinishing_CreateFailed" xml:space="preserve">
+    <value>Can not create wall: {0}</value>
+  </data>
+  <data name="WallFinishing_UpdateJoinFailed" xml:space="preserve">
+    <value>Can not update wall join setting: {0}</value>
+  </data>
+  <data name="WallFinishing_SetHeightFailed" xml:space="preserve">
+    <value>Can not set created wall height.</value>
+  </data>
+  <data name="WallFinishing_SetHeightError" xml:space="preserve">
+    <value>Can not set created wall height: {0}</value>
+  </data>
+  <data name="WallFinishing_SetLocationFailed" xml:space="preserve">
+    <value>Can not set wall location line: {0}</value>
+  </data>
+  <data name="WallFinishing_SetRoomBoundingFailed" xml:space="preserve">
+    <value>Can not set room bounding: {0}</value>
+  </data>
+  <data name="WallFinishing_CopyFailed" xml:space="preserve">
+    <value>Can not copy {0} to {1}.</value>
+  </data>
+  <data name="WallFinishing_CopyError" xml:space="preserve">
+    <value>Can not copy parameter value: {0}</value>
+  </data>
+  <data name="WallFinishing_JoinFailed" xml:space="preserve">
+    <value>Can not join created wall to host {0}: {1}</value>
+  </data>
+  <data name="WallFinishing_NoHostCategory" xml:space="preserve">
+    <value>Host does not have a category.</value>
+  </data>
+  <data name="WallFinishing_ArchitecturalColumn" xml:space="preserve">
+    <value>architectural column</value>
+  </data>
+  <data name="WallFinishing_StructuralColumn" xml:space="preserve">
+    <value>structural column</value>
+  </data>
+  <data name="WallFinishing_NoLinkedHost" xml:space="preserve">
+    <value>Can not find linked host.</value>
+  </data>
+  <data name="WallFinishing_NoHostHeight" xml:space="preserve">
+    <value>Can not get height of host ({0}).</value>
+  </data>
+  <data name="WallFinishing_Progress" xml:space="preserve">
+    <value>Rooms: {0}/{1}   Created walls: {2}</value>
+  </data>
+  <data name="Undo_WallFinishingCreate" xml:space="preserve">
+    <value>Create Wall Finishing</value>
+  </data>
+  <data name="Undo_WallFinishingJoin" xml:space="preserve">
+    <value>Join Wall Finishing To Host</value>
+  </data>
+  <data name="WallFinishing_RoomIssue" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="WallFinishing_RoomReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="OffsetWall_PickPrompt" xml:space="preserve">
+    <value>Pick walls.</value>
+  </data>
+  <data name="OffsetWall_NoInput" xml:space="preserve">
+    <value>Add at least one wall before running.</value>
+  </data>
+  <data name="OffsetWall_NoStructuralSource" xml:space="preserve">
+    <value>Select the current model or at least one linked model as a structural source.</value>
+  </data>
+  <data name="OffsetWall_Running" xml:space="preserve">
+    <value>Finding structural intersections and updating wall top offsets.</value>
+  </data>
+  <data name="OffsetWall_CanceledBeforeChanges" xml:space="preserve">
+    <value>Canceled before changing Revit elements.</value>
+  </data>
+  <data name="OffsetWall_WallMissing" xml:space="preserve">
+    <value>Wall was not found.</value>
+  </data>
+  <data name="OffsetWall_SkippedWall" xml:space="preserve">
+    <value>Skipped wall {0}.</value>
+  </data>
+  <data name="OffsetWall_TopOffsetAlreadyModified" xml:space="preserve">
+    <value>Top Offset is already modified. Disable the skip option to process this wall.</value>
+  </data>
+  <data name="OffsetWall_WallProcessed" xml:space="preserve">
+    <value>Processed wall {0}.</value>
+  </data>
+  <data name="OffsetWall_NoOffset" xml:space="preserve">
+    <value>No offset wall.</value>
+  </data>
+  <data name="OffsetWall_NoUpdates" xml:space="preserve">
+    <value>Finished. Processed {0} wall(s), updated 0.</value>
+  </data>
+  <data name="Undo_OffsetWalls" xml:space="preserve">
+    <value>Offset Walls</value>
+  </data>
+  <data name="OffsetWall_RolledBack" xml:space="preserve">
+    <value>Canceled. Transaction was rolled back; nothing changed.</value>
+  </data>
+  <data name="OffsetWall_TopOffsetReadOnly" xml:space="preserve">
+    <value>Top Offset parameter is not writable.</value>
+  </data>
+  <data name="OffsetWall_SetTopOffsetFailed" xml:space="preserve">
+    <value>Could not set Top Offset parameter.</value>
+  </data>
+  <data name="OffsetWall_BaseOffsetReadOnly" xml:space="preserve">
+    <value>Base Offset parameter is not writable.</value>
+  </data>
+  <data name="OffsetWall_SetBaseOffsetFailed" xml:space="preserve">
+    <value>Could not set Base Offset parameter.</value>
+  </data>
+  <data name="OffsetWall_WallApplied" xml:space="preserve">
+    <value>Applied wall {0}.</value>
+  </data>
+  <data name="OffsetWall_CanceledDeepCheck" xml:space="preserve">
+    <value>Canceled during deep checking after offset.</value>
+  </data>
+  <data name="OffsetWall_ReviewMessage" xml:space="preserve">
+    <value>Please review. {0}</value>
+  </data>
+  <data name="OffsetWall_WallDeepChecked" xml:space="preserve">
+    <value>Deep checked wall {0}.</value>
+  </data>
+  <data name="OffsetWall_CanceledAfterUpdate" xml:space="preserve">
+    <value>Canceled after updating {0} wall(s).</value>
+  </data>
+  <data name="OffsetWall_SummaryWithProfiles" xml:space="preserve">
+    <value>Finished. Processed {0} wall(s), updated {1}, edited profile {2}.</value>
+  </data>
+  <data name="OffsetWall_Summary" xml:space="preserve">
+    <value>Finished. Processed {0} wall(s), updated {1}.</value>
+  </data>
+  <data name="OffsetWall_ProfileChecked" xml:space="preserve">
+    <value>Checked profile for wall {0}.</value>
+  </data>
+  <data name="OffsetWall_ProfileEdited" xml:space="preserve">
+    <value>Profile edited.</value>
+  </data>
+  <data name="OffsetWall_StraightWallsOnly" xml:space="preserve">
+    <value>Edit wall profile is available for straight walls only.</value>
+  </data>
+  <data name="OffsetWall_NoUsableStructure" xml:space="preserve">
+    <value>No usable structural solid was found for wall profile editing.</value>
+  </data>
+  <data name="OffsetWall_NoWallSolid" xml:space="preserve">
+    <value>Can not get wall solid for profile editing.</value>
+  </data>
+  <data name="OffsetWall_NoProfileCurves" xml:space="preserve">
+    <value>Can not derive wall profile curves after cutting structural solids.</value>
+  </data>
+  <data name="OffsetWall_InvalidProfileWall" xml:space="preserve">
+    <value>Revit did not create a valid profile wall.</value>
+  </data>
+  <data name="OffsetWall_ProfileAdjusted" xml:space="preserve">
+    <value>Profile edited; top offset adjusted by frame.</value>
+  </data>
+  <data name="OffsetWall_EditError" xml:space="preserve">
+    <value>Can not edit wall profile: {0}</value>
+  </data>
+  <data name="OffsetWall_CannotValidateCreatedSolid" xml:space="preserve">
+    <value>Can not validate created wall solid for frame offset adjustment.</value>
+  </data>
+  <data name="OffsetWall_ReadOnlyAfterEdit" xml:space="preserve">
+    <value>Can not adjust Top Offset after profile edit because the parameter is not writable.</value>
+  </data>
+  <data name="OffsetWall_CannotAdjustAfterEdit" xml:space="preserve">
+    <value>Could not adjust Top Offset after profile edit.</value>
+  </data>
+  <data name="OffsetWall_AdjustAfterEditError" xml:space="preserve">
+    <value>Can not adjust Top Offset after profile edit: {0}</value>
+  </data>
+  <data name="OffsetWall_CutError" xml:space="preserve">
+    <value>Can not cut structural solid from wall: {0}</value>
+  </data>
+  <data name="OffsetWall_WouldRemoveSolid" xml:space="preserve">
+    <value>Profile edit would remove the wall solid.</value>
+  </data>
+  <data name="OffsetWall_FindInsertsFailed" xml:space="preserve">
+    <value>Can not find hosted wall inserts: {0}</value>
+  </data>
+  <data name="OffsetWall_SnapshotOpeningFailed" xml:space="preserve">
+    <value>Can not snapshot wall opening {0}.</value>
+  </data>
+  <data name="OffsetWall_SnapshotFamilyFailed" xml:space="preserve">
+    <value>Can not snapshot hosted family instance {0}.</value>
+  </data>
+  <data name="OffsetWall_HostedLevelFailed" xml:space="preserve">
+    <value>Can not get level for hosted family instance {0}.</value>
+  </data>
+  <data name="OffsetWall_UnsupportedInsert" xml:space="preserve">
+    <value>Unsupported hosted wall insert {0}.</value>
+  </data>
+  <data name="OffsetWall_RestoreInsertFailed" xml:space="preserve">
+    <value>Can not restore hosted insert {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_UnjoinFailed" xml:space="preserve">
+    <value>Can not unjoin wall from element {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_RejoinFailed" xml:space="preserve">
+    <value>Can not rejoin wall to element {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_DisallowJoinFailed" xml:space="preserve">
+    <value>Can not disallow wall join at end {0}: {1}</value>
+  </data>
+  <data name="OffsetWall_ProfileEditedDetail" xml:space="preserve">
+    <value>{0}; profile edited.</value>
+  </data>
+  <data name="OffsetWall_IntersectionCounts" xml:space="preserve">
+    <value>Intersected Elements/Linked Elements: {0}/{1}</value>
+  </data>
+  <data name="OffsetWall_BasicWallsOnly" xml:space="preserve">
+    <value>Only basic walls can be offset by this tool.</value>
+  </data>
+  <data name="OffsetWall_NoTopLevel" xml:space="preserve">
+    <value>Wall must have a Top Constraint level.</value>
+  </data>
+  <data name="OffsetWall_TopAttached" xml:space="preserve">
+    <value>Wall top is attached and cannot be safely offset.</value>
+  </data>
+  <data name="OffsetWall_SkippedStructural" xml:space="preserve">
+    <value>Structural walls are skipped.</value>
+  </data>
+  <data name="OffsetWall_ValidateFailed" xml:space="preserve">
+    <value>Could not validate wall: {0}</value>
+  </data>
+  <data name="OffsetWall_RevitFailureUnknown" xml:space="preserve">
+    <value>Unknown Revit failure.</value>
+  </data>
+  <data name="Undo_OffsetWallEditProfile" xml:space="preserve">
+    <value>Edit Wall Profile</value>
+  </data>
+  <data name="Undo_OffsetWallPrepareProfile" xml:space="preserve">
+    <value>Prepare Wall Profile Edit</value>
+  </data>
+  <data name="Undo_OffsetWallCreateProfile" xml:space="preserve">
+    <value>Create Profile Wall</value>
+  </data>
+  <data name="Undo_OffsetWallReplaceProfile" xml:space="preserve">
+    <value>Replace Wall With Profile Wall</value>
+  </data>
+  <data name="Undo_OffsetWallRestore" xml:space="preserve">
+    <value>Restore Wall Inserts and Joins</value>
+  </data>
+  <data name="Undo_OffsetWallAgain" xml:space="preserve">
+    <value>Offset Again</value>
+  </data>
+  <data name="OffsetWall_NoProfileCut" xml:space="preserve">
+    <value>Structural solids do not cut the wall after applying Top Offset.</value>
+  </data>
+  <data name="OffsetWall_Done" xml:space="preserve">
+    <value>Done.</value>
+  </data>
+  <data name="ReportLabel_Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ReportLabel_Fail" xml:space="preserve">
+    <value>Fail</value>
+  </data>
+  <data name="ReportLabel_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ReportLabel_Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ReportLabel_Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="ReportLabel_Skipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="ReportLabel_Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="ReportLabel_Tool" xml:space="preserve">
+    <value>Tool</value>
+  </data>
+  <data name="ReportLabel_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="ReportLabel_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Common_Ready" xml:space="preserve">
+    <value>Ready.</value>
+  </data>
+  <data name="Formwork_SelectSupported" xml:space="preserve">
+    <value>Please select supported structural elements in Revit.</value>
+  </data>
+  <data name="Formwork_AnalysisSummary" xml:space="preserve">
+    <value>Analyzed {0} element(s). Total formwork area: {1:F2} m², Total volume: {2:F2} m³</value>
+  </data>
+  <data name="Formwork_NoSupportedElements" xml:space="preserve">
+    <value>No supported elements found in the current selection.</value>
+  </data>
+  <data name="CatchChanges_FileMissing" xml:space="preserve">
+    <value>Snapshot file was not found.</value>
+  </data>
+  <data name="CatchChanges_FileInvalid" xml:space="preserve">
+    <value>Snapshot file is empty or invalid.</value>
+  </data>
+  <data name="CopyParameter_Picked" xml:space="preserve">
+    <value>Picked</value>
+  </data>
+  <data name="CopyParameter_Added" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="CopyParameter_SelectionSummary" xml:space="preserve">
+    <value>{0} {1} elements and loaded {2} parameter definitions.</value>
+  </data>
+  <data name="Excavation_LabelTopo" xml:space="preserve">
+    <value>topo</value>
+  </data>
+  <data name="Excavation_LabelZone" xml:space="preserve">
+    <value>zone</value>
+  </data>
+  <data name="PropertySelection_CurrentSelection" xml:space="preserve">
+    <value>Current selection</value>
+  </data>
+  <data name="PropertySelection_ActiveView" xml:space="preserve">
+    <value>Active view</value>
+  </data>
+  <data name="PropertySelection_ActiveViewDetail" xml:space="preserve">
+    <value>Active view: {0}</value>
+  </data>
+  <data name="StorageType_Integer" xml:space="preserve">
+    <value>Integer</value>
+  </data>
+  <data name="StorageType_Double" xml:space="preserve">
+    <value>Double</value>
+  </data>
+  <data name="StorageType_String" xml:space="preserve">
+    <value>String</value>
+  </data>
+  <data name="StorageType_ElementId" xml:space="preserve">
+    <value>ElementId</value>
+  </data>
+  <data name="StorageType_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="BeamViewSection_DirectionVertical" xml:space="preserve">
+    <value>vertical</value>
+  </data>
+  <data name="BeamViewSection_DirectionHorizontal" xml:space="preserve">
+    <value>horizontal</value>
+  </data>
+  <data name="Tool1_NoInput" xml:space="preserve">
+    <value>No data to process.</value>
+  </data>
+  <data name="Tool1_Summary" xml:space="preserve">
+    <value>Evaluated {0} items. Total priority score: {1}. {2}.</value>
+  </data>
+  <data name="Tool1_ApprovalCount" xml:space="preserve">
+    <value>Items requiring approval: {0}</value>
+  </data>
+  <data name="Tool1_NoApprovals" xml:space="preserve">
+    <value>No items require approval</value>
+  </data>
+  <data name="Tool1_PriorityHigh" xml:space="preserve">
+    <value>high</value>
+  </data>
+  <data name="Tool1_PriorityMedium" xml:space="preserve">
+    <value>medium</value>
+  </data>
+  <data name="Tool1_PriorityLow" xml:space="preserve">
+    <value>low</value>
+  </data>
+  <data name="Report_PrefixFailed" xml:space="preserve">
+    <value>[Failed] {0}</value>
+  </data>
+  <data name="Report_PrefixWarning" xml:space="preserve">
+    <value>[Warning] {0}</value>
+  </data>
+  <data name="Core_NullParameterElement" xml:space="preserve">
+    <value>Can not get parameter value of null element!</value>
+  </data>
+  <data name="Core_SharedParameterFileFailed" xml:space="preserve">
+    <value>Failed to create shared parameter file!</value>
+  </data>
+  <data name="Core_ParameterBindingFailed" xml:space="preserve">
+    <value>Failed to Insert/ReInsert parameter binding.</value>
+  </data>
+  <data name="ShadedOnPlane_ParallelProjection" xml:space="preserve">
+    <value>Projection direction is parallel to the target plane.</value>
+  </data>
+  <data name="Category_StructuralFraming" xml:space="preserve">
+    <value>Structural Framing</value>
+  </data>
+</root>

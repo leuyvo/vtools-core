@@ -1,0 +1,434 @@
+<Window x:Class="VToolsV4.BeamViewSection.Views.BeamViewSectionView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize BeamViewSection_Title}"
+        Topmost="True"
+        Height="760"
+        Width="1060"
+        MinHeight="680"
+        MinWidth="940"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource BackgroundBrush}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FieldLabelText" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                <Setter Property="Margin" Value="0,0,0,4"/>
+            </Style>
+
+            <Style x:Key="SectionTitleText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                <Setter Property="Margin" Value="0,0,0,8"/>
+            </Style>
+
+            <Style x:Key="CompactTextBox" TargetType="TextBox" BasedOn="{StaticResource PrimaryTextBox}">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Style="{StaticResource WindowHeaderText}"
+                               Text="{core:Localize BeamViewSection_Title}"
+                               Foreground="{StaticResource PrimaryBrush}"/>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="10,0,10,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <TextBlock Text="{core:Localize BeamViewSection_Beams}" Foreground="{StaticResource SecondaryTextBrush}" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding SelectedBeamCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Right"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="24,0,0,0">
+                    <TextBlock Text="{core:Localize BeamViewSection_Views}" Foreground="{StaticResource SecondaryTextBrush}" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding CreatedViewCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Right"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Margin="24,0,0,0">
+                    <TextBlock Text="{core:Localize Common_Reports}" Foreground="{StaticResource SecondaryTextBrush}" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding ReportCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="{core:Localize BeamViewSection_Profiles}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_Profile}"/>
+                                <ComboBox ItemsSource="{Binding Profiles}"
+                                          SelectedItem="{Binding SelectedProfile}"
+                                          DisplayMemberPath="ProfileName"
+                                          MinWidth="240"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_NewProfile}"/>
+                                <TextBox Text="{Binding NewProfileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource CompactTextBox}"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="3"
+                                    Content="{core:Localize Common_New}"
+                                    Command="{Binding NewProfileCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="86"
+                                    Margin="12,20,0,0"/>
+                            <Button Grid.Column="4"
+                                    Content="{core:Localize BeamViewSection_Delete}"
+                                    Command="{Binding DeleteProfileCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="86"
+                                    Margin="8,20,0,0"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitleText}" Text="{core:Localize BeamViewSection_VerticalSection}"/>
+                                    <CheckBox Content="{core:Localize BeamViewSection_CreateVerticalSection}"
+                                              IsChecked="{Binding SelectedProfile.CreateVerticalSection, Mode=TwoWay}"/>
+                                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_SectionType}" Margin="0,12,0,4"/>
+                                    <ComboBox ItemsSource="{Binding ViewFamilyTypes}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Name"
+                                              SelectedValue="{Binding SelectedProfile.VerticalViewSectionName, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.CreateVerticalSection}"/>
+                                    <CheckBox Content="{core:Localize BeamViewSection_ApplyTemplate}"
+                                              Margin="0,12,0,0"
+                                              IsChecked="{Binding SelectedProfile.ApplyVerticalTemplate, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.CreateVerticalSection}"/>
+                                    <ComboBox ItemsSource="{Binding ViewTemplates}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Name"
+                                              SelectedValue="{Binding SelectedProfile.VerticalViewTemplateName, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.ApplyVerticalTemplate}"
+                                              Margin="0,6,0,0"/>
+                                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_ViewName}" Margin="0,12,0,4"/>
+                                    <TextBox Text="{Binding SelectedProfile.VerticalViewNamePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource CompactTextBox}"
+                                             IsEnabled="{Binding SelectedProfile.CreateVerticalSection}"/>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox Grid.Column="0"
+                                                  ItemsSource="{Binding BeamParameterNames}"
+                                                  SelectedItem="{Binding SelectedParameterName}"/>
+                                        <Button Grid.Column="1"
+                                                Content="{core:Localize BeamViewSection_Insert}"
+                                                Command="{Binding InsertVerticalParameterCommand}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                MinWidth="82"
+                                                Margin="8,0,0,0"/>
+                                    </Grid>
+
+                                    <UniformGrid Columns="2" Margin="0,12,0,0">
+                                        <StackPanel Margin="0,0,6,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_TopMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.VerticalTopOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="6,0,0,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_BottomMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.VerticalBottomOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,6,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_LeftMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.VerticalLeftOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="6,0,0,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_RightMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.VerticalRightOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                    </UniformGrid>
+
+                                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_FarClipMm}"/>
+                                    <TextBox Text="{Binding SelectedProfile.VerticalFarClipOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource CompactTextBox}"/>
+                                    <CheckBox Content="{core:Localize BeamViewSection_CreateDimensions}"
+                                              Margin="0,12,0,0"
+                                              IsChecked="{Binding SelectedProfile.CreateVerticalDimension, Mode=TwoWay}"/>
+                                    <ComboBox ItemsSource="{Binding DimensionTypes}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Name"
+                                              SelectedValue="{Binding SelectedProfile.VerticalDimensionTypeName, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.CreateVerticalDimension}"
+                                              Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitleText}" Text="{core:Localize BeamViewSection_HorizontalSection}"/>
+                                    <CheckBox Content="{core:Localize BeamViewSection_CreateHorizontalSections}"
+                                              IsChecked="{Binding SelectedProfile.CreateHorizontalSection, Mode=TwoWay}"/>
+                                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_SectionType}" Margin="0,12,0,4"/>
+                                    <ComboBox ItemsSource="{Binding ViewFamilyTypes}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Name"
+                                              SelectedValue="{Binding SelectedProfile.HorizontalViewSectionName, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.CreateHorizontalSection}"/>
+                                    <CheckBox Content="{core:Localize BeamViewSection_ApplyTemplate}"
+                                              Margin="0,12,0,0"
+                                              IsChecked="{Binding SelectedProfile.ApplyHorizontalTemplate, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.CreateHorizontalSection}"/>
+                                    <ComboBox ItemsSource="{Binding ViewTemplates}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Name"
+                                              SelectedValue="{Binding SelectedProfile.HorizontalViewTemplateName, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.ApplyHorizontalTemplate}"
+                                              Margin="0,6,0,0"/>
+                                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_ViewName}" Margin="0,12,0,4"/>
+                                    <TextBox Text="{Binding SelectedProfile.HorizontalViewNamePattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource CompactTextBox}"
+                                             IsEnabled="{Binding SelectedProfile.CreateHorizontalSection}"/>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox Grid.Column="0"
+                                                  ItemsSource="{Binding BeamParameterNames}"
+                                                  SelectedItem="{Binding SelectedParameterName}"/>
+                                        <Button Grid.Column="1"
+                                                Content="{core:Localize BeamViewSection_Insert}"
+                                                Command="{Binding InsertHorizontalParameterCommand}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                MinWidth="82"
+                                                Margin="8,0,0,0"/>
+                                    </Grid>
+
+                                    <UniformGrid Columns="2" Margin="0,12,0,0">
+                                        <StackPanel Margin="0,0,6,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_TopMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.HorizontalTopOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="6,0,0,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_BottomMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.HorizontalBottomOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,6,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_LeftMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.HorizontalLeftOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="6,0,0,8">
+                                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_RightMm}"/>
+                                            <TextBox Text="{Binding SelectedProfile.HorizontalRightOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource CompactTextBox}"/>
+                                        </StackPanel>
+                                    </UniformGrid>
+
+                                    <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize BeamViewSection_FarClipMm}"/>
+                                    <TextBox Text="{Binding SelectedProfile.HorizontalFarClipOffsetMm, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource CompactTextBox}"/>
+                                    <CheckBox Content="{core:Localize BeamViewSection_CreateDimensions}"
+                                              Margin="0,12,0,0"
+                                              IsChecked="{Binding SelectedProfile.CreateHorizontalDimension, Mode=TwoWay}"/>
+                                    <ComboBox ItemsSource="{Binding DimensionTypes}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Name"
+                                              SelectedValue="{Binding SelectedProfile.HorizontalDimensionTypeName, Mode=TwoWay}"
+                                              IsEnabled="{Binding SelectedProfile.CreateHorizontalDimension}"
+                                              Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="{core:Localize BeamViewSection_Beams}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="{core:Localize BeamViewSection_PickBeams}"
+                                Command="{Binding PickBeamsCommand}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="120"
+                                Margin="0,0,8,0"/>
+                        <Button Content="{core:Localize Common_GetSelected}"
+                                Command="{Binding GetSelectedBeamsCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="120"
+                                Margin="0,0,8,0"/>
+                        <Button Content="{core:Localize Clear}"
+                                Command="{Binding ClearBeamsCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="90"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1"
+                              ItemsSource="{Binding SelectedBeams}"
+                              SelectedItem="{Binding SelectedBeam}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="90"/>
+                            <DataGridTextColumn Header="{core:Localize BeamViewSection_Family}" Binding="{Binding FamilyName}" Width="*"/>
+                            <DataGridTextColumn Header="{core:Localize Common_Type}" Binding="{Binding TypeName}" Width="*"/>
+                            <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="{core:Localize BeamViewSection_Length}" Binding="{Binding Length, StringFormat=N2}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="{core:Localize Common_Reports}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid Grid.Row="0"
+                              ItemsSource="{Binding Reports}"
+                              SelectedItem="{Binding SelectedReportItem}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{core:Localize BeamViewSection_BeamID}" Binding="{Binding BeamElementId}" Width="90"/>
+                            <DataGridTextColumn Header="{core:Localize Common_Code}" Binding="{Binding Code}" Width="80"/>
+                            <DataGridTextColumn Header="{core:Localize Common_Type}" Binding="{Binding ReportType}" Width="80"/>
+                            <DataGridTextColumn Header="{core:Localize Common_By}" Binding="{Binding ReportLevel}" Width="90"/>
+                            <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}" Width="140"/>
+                            <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding Message}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="1"
+                            Content="{core:Localize BeamViewSection_ShowElement}"
+                            Command="{Binding ShowSelectedReportCommand}"
+                            Style="{StaticResource SecondaryButton}"
+                            HorizontalAlignment="Right"
+                            MinWidth="128"
+                            Margin="0,8,0,0"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="{core:Localize BeamViewSection_Logs}">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+                        <Button Content="{core:Localize Formwork_ReportRefresh}"
+                                Command="{Binding Report.RefreshCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="96"
+                                Margin="0,0,8,0"/>
+                        <Button Content="{core:Localize BeamViewSection_OpenFile}"
+                                Command="{Binding Report.OpenLogFileCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="104"
+                                Margin="0,0,8,0"/>
+                        <Button Content="{core:Localize Formwork_ReportOpenFolder}"
+                                Command="{Binding Report.OpenLogFolderCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                MinWidth="120"/>
+                    </StackPanel>
+
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Report.Lines}"
+                             FontFamily="Consolas"
+                             FontSize="12"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2" Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ProgressBar Grid.Column="0"
+                         IsIndeterminate="{Binding IsBusy}"
+                         Height="4"
+                         VerticalAlignment="Center"
+                         Margin="0,0,16,0"/>
+            <Button Grid.Column="1"
+                    Content="{core:Localize BeamViewSection_SaveProfile}"
+                    Command="{Binding SaveProfileCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    MinWidth="120"
+                    Margin="0,0,8,0"/>
+            <Button Grid.Column="2"
+                    Content="{core:Localize Common_Run}"
+                    Command="{Binding RunCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    MinWidth="120"
+                    Margin="0,0,8,0"/>
+            <Button Grid.Column="3"
+                    Content="{core:Localize Close}"
+                    Command="{Binding CloseCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource SecondaryButton}"
+                    MinWidth="96"/>
+        </Grid>
+    </Grid>
+</Window>

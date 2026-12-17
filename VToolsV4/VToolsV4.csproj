@@ -1,0 +1,473 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <BaseConfiguration Condition="'$(Configuration)' == 'Debug2022' Or '$(Configuration)' == 'Debug2023' Or '$(Configuration)' == 'Debug2024' Or '$(Configuration)' == 'Debug2025' Or '$(Configuration)' == 'Debug2026' Or '$(Configuration)' == 'Debug2027'">Debug</BaseConfiguration>
+    <BaseConfiguration Condition="'$(Configuration)' == 'Release2022' Or '$(Configuration)' == 'Release2023' Or '$(Configuration)' == 'Release2024' Or '$(Configuration)' == 'Release2025' Or '$(Configuration)' == 'Release2026' Or '$(Configuration)' == 'Release2027'">Release</BaseConfiguration>
+    <BaseConfiguration Condition="'$(BaseConfiguration)' == ''">$(Configuration)</BaseConfiguration>
+    <RevitVersion Condition="'$(RevitVersion)' == '' And ('$(Configuration)' == 'Debug2022' Or '$(Configuration)' == 'Release2022')">2022</RevitVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == '' And ('$(Configuration)' == 'Debug2023' Or '$(Configuration)' == 'Release2023')">2023</RevitVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == '' And ('$(Configuration)' == 'Debug2024' Or '$(Configuration)' == 'Release2024')">2024</RevitVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == '' And ('$(Configuration)' == 'Debug2025' Or '$(Configuration)' == 'Release2025')">2025</RevitVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == '' And ('$(Configuration)' == 'Debug2026' Or '$(Configuration)' == 'Release2026')">2026</RevitVersion>
+    <RevitVersion Condition="'$(RevitVersion)' == '' And ('$(Configuration)' == 'Debug2027' Or '$(Configuration)' == 'Release2027')">2027</RevitVersion>
+    <!-- Default to Revit 2025 if RevitVersion is not specified -->
+    <RevitVersion Condition="'$(RevitVersion)' == ''">2025</RevitVersion>
+    <TargetFramework Condition="'$(RevitVersion)' == '2022' Or '$(RevitVersion)' == '2023' Or '$(RevitVersion)' == '2024'">net48</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' == '2027'">net10.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitVersion)' != '2022' And '$(RevitVersion)' != '2023' And '$(RevitVersion)' != '2024' And '$(RevitVersion)' != '2027'">net8.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <DefineConstants>$(DefineConstants);REVIT$(RevitVersion)</DefineConstants>
+    <DefineConstants Condition="'$(RevitVersion)' == '2022' Or '$(RevitVersion)' == '2023'">$(DefineConstants);REVIT_LEGACY_ELEMENTID</DefineConstants>
+    <DefineConstants Condition="'$(TargetFramework)' == 'net48'">$(DefineConstants);REVIT_NETFRAMEWORK</DefineConstants>
+    <Configurations>Debug;Release;Debug2022;Release2022;Debug2023;Release2023;Debug2024;Release2024;Debug2025;Release2025;Debug2026;Release2026;Debug2027;Release2027</Configurations>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>VToolsCore</AssemblyName>
+    <RootNamespace>VToolsV4</RootNamespace>
+    <Version>4.0.0</Version>
+    <AssemblyVersion>4.0.0.0</AssemblyVersion>
+    <FileVersion>4.0.0.0</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <!-- QUAN TRỌNG: Đây là Library, không phải WinExe -->
+    <OutputType>Library</OutputType>
+    <!-- Output DLL và dependencies vào thư mục VTools Core -->
+    <OutputPath>bin\$(RevitVersion)\$(BaseConfiguration)\VTools Core\</OutputPath>
+    <!-- Đảm bảo copy local dependencies -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BaseConfiguration)' == 'Debug'">
+    <DefineConstants Condition="'$(Configuration)' != 'Debug'">$(DefineConstants);DEBUG</DefineConstants>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(BaseConfiguration)' == 'Release'">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\LICENSE;..\NOTICE;..\THIRD-PARTY-NOTICES.txt"
+          Link="%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Revit API References - conditional based on RevitVersion -->
+  <!-- Prefer local Revit installation if available, otherwise use NuGet packages -->
+  <PropertyGroup>
+    <RevitApiPath2022>$(ProgramFiles)\Autodesk\Revit 2022\RevitAPI.dll</RevitApiPath2022>
+    <RevitApiUiPath2022>$(ProgramFiles)\Autodesk\Revit 2022\RevitAPIUI.dll</RevitApiUiPath2022>
+    <RevitApiPath2023>$(ProgramFiles)\Autodesk\Revit 2023\RevitAPI.dll</RevitApiPath2023>
+    <RevitApiUiPath2023>$(ProgramFiles)\Autodesk\Revit 2023\RevitAPIUI.dll</RevitApiUiPath2023>
+    <RevitApiPath2024>$(ProgramFiles)\Autodesk\Revit 2024\RevitAPI.dll</RevitApiPath2024>
+    <RevitApiUiPath2024>$(ProgramFiles)\Autodesk\Revit 2024\RevitAPIUI.dll</RevitApiUiPath2024>
+    <RevitApiPath2025>$(ProgramFiles)\Autodesk\Revit 2025\RevitAPI.dll</RevitApiPath2025>
+    <RevitApiUiPath2025>$(ProgramFiles)\Autodesk\Revit 2025\RevitAPIUI.dll</RevitApiUiPath2025>
+    <RevitApiPath2026>$(ProgramFiles)\Autodesk\Revit 2026\RevitAPI.dll</RevitApiPath2026>
+    <RevitApiUiPath2026>$(ProgramFiles)\Autodesk\Revit 2026\RevitAPIUI.dll</RevitApiUiPath2026>
+    <RevitApiPath2027>$(ProgramFiles)\Autodesk\Revit 2027\RevitAPI.dll</RevitApiPath2027>
+    <RevitApiUiPath2027>$(ProgramFiles)\Autodesk\Revit 2027\RevitAPIUI.dll</RevitApiUiPath2027>
+    <RevitApiPath2022 Condition="!Exists('$(RevitApiPath2022)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2022/RevitAPI.dll')">/mnt/c/Program Files/Autodesk/Revit 2022/RevitAPI.dll</RevitApiPath2022>
+    <RevitApiUiPath2022 Condition="!Exists('$(RevitApiUiPath2022)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2022/RevitAPIUI.dll')">/mnt/c/Program Files/Autodesk/Revit 2022/RevitAPIUI.dll</RevitApiUiPath2022>
+    <RevitApiPath2023 Condition="!Exists('$(RevitApiPath2023)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2023/RevitAPI.dll')">/mnt/c/Program Files/Autodesk/Revit 2023/RevitAPI.dll</RevitApiPath2023>
+    <RevitApiUiPath2023 Condition="!Exists('$(RevitApiUiPath2023)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2023/RevitAPIUI.dll')">/mnt/c/Program Files/Autodesk/Revit 2023/RevitAPIUI.dll</RevitApiUiPath2023>
+    <RevitApiPath2024 Condition="!Exists('$(RevitApiPath2024)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2024/RevitAPI.dll')">/mnt/c/Program Files/Autodesk/Revit 2024/RevitAPI.dll</RevitApiPath2024>
+    <RevitApiUiPath2024 Condition="!Exists('$(RevitApiUiPath2024)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2024/RevitAPIUI.dll')">/mnt/c/Program Files/Autodesk/Revit 2024/RevitAPIUI.dll</RevitApiUiPath2024>
+    <RevitApiPath2025 Condition="!Exists('$(RevitApiPath2025)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2025/RevitAPI.dll')">/mnt/c/Program Files/Autodesk/Revit 2025/RevitAPI.dll</RevitApiPath2025>
+    <RevitApiUiPath2025 Condition="!Exists('$(RevitApiUiPath2025)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2025/RevitAPIUI.dll')">/mnt/c/Program Files/Autodesk/Revit 2025/RevitAPIUI.dll</RevitApiUiPath2025>
+    <RevitApiPath2026 Condition="!Exists('$(RevitApiPath2026)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2026/RevitAPI.dll')">/mnt/c/Program Files/Autodesk/Revit 2026/RevitAPI.dll</RevitApiPath2026>
+    <RevitApiUiPath2026 Condition="!Exists('$(RevitApiUiPath2026)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2026/RevitAPIUI.dll')">/mnt/c/Program Files/Autodesk/Revit 2026/RevitAPIUI.dll</RevitApiUiPath2026>
+    <RevitApiPath2027 Condition="!Exists('$(RevitApiPath2027)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2027/RevitAPI.dll')">/mnt/c/Program Files/Autodesk/Revit 2027/RevitAPI.dll</RevitApiPath2027>
+    <RevitApiUiPath2027 Condition="!Exists('$(RevitApiUiPath2027)') And Exists('/mnt/c/Program Files/Autodesk/Revit 2027/RevitAPIUI.dll')">/mnt/c/Program Files/Autodesk/Revit 2027/RevitAPIUI.dll</RevitApiUiPath2027>
+  </PropertyGroup>
+  <!-- Use local Revit 2022 installation if available -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2022' And Exists('$(RevitApiPath2022)')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath2022)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiUiPath2022)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Use local Revit 2023 installation if available -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2023' And Exists('$(RevitApiPath2023)')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath2023)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiUiPath2023)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Use local Revit 2024 installation if available -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2024' And Exists('$(RevitApiPath2024)')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath2024)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiUiPath2024)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Use local Revit 2025 installation if available -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2025' And Exists('$(RevitApiPath2025)')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath2025)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiUiPath2025)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Use local Revit 2026 installation if available -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2026' And Exists('$(RevitApiPath2026)')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath2026)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiUiPath2026)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Use local Revit 2027 installation if available -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2027' And Exists('$(RevitApiPath2027)')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiPath2027)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiUiPath2027)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Fallback to NuGet packages if local installation not found -->
+  <ItemGroup Condition="'$(RevitVersion)' == '2022' And !Exists('$(RevitApiPath2022)')">
+    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2022.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RevitVersion)' == '2023' And !Exists('$(RevitApiPath2023)')">
+    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2023.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RevitVersion)' == '2024' And !Exists('$(RevitApiPath2024)')">
+    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2024.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RevitVersion)' == '2025' And !Exists('$(RevitApiPath2025)')">
+    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2025.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RevitVersion)' == '2026' And !Exists('$(RevitApiPath2026)')">
+    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2026.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RevitVersion)' == '2027' And !Exists('$(RevitApiPath2027)')">
+    <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2027.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="FormworkManager\Services\FormworkService.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(BaseConfiguration)' != 'Debug'">
+    <Page Remove="Tool1\Views\Tool1View.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Resources\Images\FormworkManager.png" />
+    <None Remove="Resources\Images\ExportToExcel.png" />
+    <None Remove="Resources\Images\CreateTiles.png" />
+    <None Remove="Resources\Images\CatchChanges.png" />
+    <None Remove="Resources\Images\Excavation.png" />
+    <None Remove="Resources\Images\OffsetWall.png" />
+    <None Remove="Resources\Images\PropertySelection.png" />
+    <None Remove="Resources\Images\WallFinishingByRoom.png" />
+    <None Remove="Resources\Images\BeamViewSection.png" />
+    <None Remove="Resources\Images\MassByZone.png" />
+    <None Remove="Resources\Images\ModellingFormwork.png" />
+    <None Remove="Resources\Images\CopyParameter.png" />
+    <None Remove="Resources\Images\ShadedOnPlane.png" />
+    <None Remove="Resources\Images\GridGet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WPF dependencies -->
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Project folder structure -->
+    <Folder Include="Commands\" />
+    <Folder Include="Core\Adapters\" />
+    <Folder Include="Core\ViewModels\" />
+    <Folder Include="Core\Views\" />
+    <Folder Include="Core\Examples\" />
+    <Folder Include="FormworkManager\ViewModels\" />
+    <Folder Include="FormworkManager\Views\" />
+    <Folder Include="ModellingFormwork\" />
+    <Folder Include="ModellingFormwork\Models\" />
+    <Folder Include="ModellingFormwork\Ports\" />
+    <Folder Include="ModellingFormwork\Infrastructure\" />
+    <Folder Include="ModellingFormwork\ViewModels\" />
+    <Folder Include="ModellingFormwork\Views\" />
+    <Folder Include="ModellingFormwork\Composition\" />
+    <Folder Include="ExportToExcel\" />
+    <Folder Include="CreateTiles\" />
+    <Folder Include="CatchChanges\" />
+    <Folder Include="Excavation\" />
+    <Folder Include="OffsetWall\" />
+    <Folder Include="OffsetWall\Models\" />
+    <Folder Include="OffsetWall\Ports\" />
+    <Folder Include="OffsetWall\Services\" />
+    <Folder Include="OffsetWall\Infrastructure\" />
+    <Folder Include="OffsetWall\ViewModels\" />
+    <Folder Include="OffsetWall\Views\" />
+    <Folder Include="PropertySelection\" />
+    <Folder Include="WallFinishingByRoom\" />
+    <Folder Include="WallFinishingByRoom\Models\" />
+    <Folder Include="WallFinishingByRoom\Ports\" />
+    <Folder Include="WallFinishingByRoom\Services\" />
+    <Folder Include="WallFinishingByRoom\Infrastructure\" />
+    <Folder Include="WallFinishingByRoom\ViewModels\" />
+    <Folder Include="WallFinishingByRoom\Views\" />
+    <Folder Include="WallFinishingByRoom\Composition\" />
+    <Folder Include="BeamViewSection\" />
+    <Folder Include="BeamViewSection\Models\" />
+    <Folder Include="BeamViewSection\Ports\" />
+    <Folder Include="BeamViewSection\Services\" />
+    <Folder Include="BeamViewSection\Infrastructure\" />
+    <Folder Include="BeamViewSection\ViewModels\" />
+    <Folder Include="BeamViewSection\Views\" />
+    <Folder Include="BeamViewSection\Composition\" />
+    <Folder Include="Tool1\" />
+    <Folder Include="Tool1\Models\" />
+    <Folder Include="Tool1\Services\" />
+    <Folder Include="Tool1\UseCases\" />
+    <Folder Include="Tool1\ViewModels\" />
+    <Folder Include="Tool1\Views\" />
+    <Folder Include="MassByZone\" />
+    <Folder Include="MassByZone\Models\" />
+    <Folder Include="MassByZone\Ports\" />
+    <Folder Include="MassByZone\Infrastructure\" />
+    <Folder Include="MassByZone\ViewModels\" />
+    <Folder Include="MassByZone\Views\" />
+    <Folder Include="MassByZone\Composition\" />
+    <Folder Include="CopyParameter\" />
+    <Folder Include="CopyParameter\Models\" />
+    <Folder Include="CopyParameter\Ports\" />
+    <Folder Include="CopyParameter\Infrastructure\" />
+    <Folder Include="CopyParameter\ViewModels\" />
+    <Folder Include="CopyParameter\Views\" />
+    <Folder Include="CopyParameter\Composition\" />
+    <Folder Include="ShadedOnPlane\" />
+    <Folder Include="ShadedOnPlane\Models\" />
+    <Folder Include="ShadedOnPlane\Ports\" />
+    <Folder Include="ShadedOnPlane\Services\" />
+    <Folder Include="ShadedOnPlane\Infrastructure\" />
+    <Folder Include="ShadedOnPlane\ViewModels\" />
+    <Folder Include="ShadedOnPlane\Views\" />
+    <Folder Include="ShadedOnPlane\Composition\" />
+    <Folder Include="GridGet\" />
+    <Folder Include="GridGet\Models\" />
+    <Folder Include="GridGet\Ports\" />
+    <Folder Include="GridGet\Services\" />
+    <Folder Include="GridGet\Infrastructure\" />
+    <Folder Include="GridGet\ViewModels\" />
+    <Folder Include="GridGet\Views\" />
+    <Folder Include="GridGet\Composition\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- XAML files as Page (not ApplicationDefinition) -->
+    <!-- Add this to treat App.xaml as a Resource, not ApplicationDefinition -->
+    <Page Update="Resources\Styles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Core\Views\ProgressView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="FormworkManager\Views\FormworkManagerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="ModellingFormwork\Views\ModellingFormworkView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="ExportToExcel\Views\ExportToExcelView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="CreateTiles\Views\CreateTilesView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="CatchChanges\Views\CatchChangesView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Excavation\Views\ExcavationView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="OffsetWall\Views\OffsetWallView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="PropertySelection\Views\PropertySelectionView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="WallFinishingByRoom\Views\WallFinishingByRoomView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="BeamViewSection\Views\BeamViewSectionView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Tool1\Views\Tool1View.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="MassByZone\Views\MassByZoneView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="CopyParameter\Views\CopyParameterView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="ShadedOnPlane\Views\ShadedOnPlaneView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="GridGet\Views\GridGetView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Code-behind files -->
+    <Compile Update="Core\Views\ProgressView.xaml.cs">
+      <DependentUpon>ProgressView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="FormworkManager\Views\FormworkManagerView.xaml.cs">
+      <DependentUpon>FormworkManagerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="ModellingFormwork\Views\ModellingFormworkView.xaml.cs">
+      <DependentUpon>ModellingFormworkView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="ExportToExcel\Views\ExportToExcelView.xaml.cs">
+      <DependentUpon>ExportToExcelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="CreateTiles\Views\CreateTilesView.xaml.cs">
+      <DependentUpon>CreateTilesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="CatchChanges\Views\CatchChangesView.xaml.cs">
+      <DependentUpon>CatchChangesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Excavation\Views\ExcavationView.xaml.cs">
+      <DependentUpon>ExcavationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="OffsetWall\Views\OffsetWallView.xaml.cs">
+      <DependentUpon>OffsetWallView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="PropertySelection\Views\PropertySelectionView.xaml.cs">
+      <DependentUpon>PropertySelectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="WallFinishingByRoom\Views\WallFinishingByRoomView.xaml.cs">
+      <DependentUpon>WallFinishingByRoomView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="BeamViewSection\Views\BeamViewSectionView.xaml.cs">
+      <DependentUpon>BeamViewSectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="Resources\Strings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Strings.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Tool1\Views\Tool1View.xaml.cs">
+      <DependentUpon>Tool1View.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="MassByZone\Views\MassByZoneView.xaml.cs">
+      <DependentUpon>MassByZoneView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="CopyParameter\Views\CopyParameterView.xaml.cs">
+      <DependentUpon>CopyParameterView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="ShadedOnPlane\Views\ShadedOnPlaneView.xaml.cs">
+      <DependentUpon>ShadedOnPlaneView.xaml</DependentUpon>
+    </Compile>
+    <Compile Update="GridGet\Views\GridGetView.xaml.cs">
+      <DependentUpon>GridGetView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Button icon images -->
+    <EmbeddedResource Include="Resources\Images\Tool1.png" />
+    <EmbeddedResource Include="Resources\Images\LanguageSwitcher.png" />
+    <EmbeddedResource Include="Resources\Images\ExportToExcel.png" />
+    <EmbeddedResource Include="Resources\Images\CreateTiles.png" />
+    <EmbeddedResource Include="Resources\Images\CatchChanges.png" />
+    <EmbeddedResource Include="Resources\Images\Excavation.png" />
+    <EmbeddedResource Include="Resources\Images\OffsetWall.png" />
+    <EmbeddedResource Include="Resources\Images\PropertySelection.png" />
+    <EmbeddedResource Include="Resources\Images\WallFinishingByRoom.png" />
+    <EmbeddedResource Include="Resources\Images\BeamViewSection.png" />
+    <EmbeddedResource Include="Resources\Images\MassByZone.png" />
+    <EmbeddedResource Include="Resources\Images\ModellingFormwork.png" />
+    <EmbeddedResource Include="Resources\Images\CopyParameter.png" />
+    <EmbeddedResource Include="Resources\Images\ShadedOnPlane.png" />
+    <EmbeddedResource Include="Resources\Images\GridGet.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="FormworkManager\Services\FormworkService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Images\FormworkManager.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Resource files for localization -->
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Strings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Strings.vi.resx">
+      <DependentUpon>Strings.resx</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="CopyAddinManifest" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\VToolsCore.addin"
+          DestinationFiles="$(TargetDir)..\VToolsCore_$(RevitVersion).addin"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

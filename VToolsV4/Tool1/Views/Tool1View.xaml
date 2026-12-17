@@ -1,0 +1,90 @@
+<Window x:Class="VToolsV4.Tool1.Views.Tool1View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize Tool1_Title}" 
+        Height="450" 
+        Width="600"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource BackgroundBrush}"
+        TextElement.Foreground="{DynamicResource PrimaryTextBrush}"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="16" Margin="0,0,0,8"
+                Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="4"
+                Effect="{DynamicResource SoftShadow}">
+            <StackPanel>
+                <TextBlock Style="{DynamicResource HeadlineTextBlock}" 
+                          Text="{core:Localize Tool1_Header}"
+                          Foreground="{DynamicResource PrimaryBrush}"/>
+                <TextBlock Text="{core:Localize Tool1_Description}" 
+                          Style="{DynamicResource BodyTextBlock}"
+                          Opacity="0.7"
+                          Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <Border Grid.Row="1" Padding="16" Margin="0,0,0,8"
+                Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="4"
+                Effect="{DynamicResource SoftShadow}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="{core:Localize Input}" 
+                              Style="{DynamicResource SubtitleTextBlock}"
+                              Margin="0,0,0,8"/>
+
+                    <TextBox Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                            Style="{DynamicResource OutlinedTextBox}"
+                            Margin="0,0,0,16"/>
+
+                    <Separator Margin="0,0,0,16"/>
+
+                    <TextBlock Text="{core:Localize Result}" 
+                              Style="{DynamicResource SubtitleTextBlock}"
+                              Margin="0,0,0,8"/>
+
+                    <Border BorderBrush="{DynamicResource PrimaryBrush}" 
+                           BorderThickness="1" 
+                           CornerRadius="4"
+                           Padding="12"
+                           MinHeight="100">
+                        <TextBlock Text="{Binding ResultText}" 
+                                  TextWrapping="Wrap"
+                                  Style="{DynamicResource BodyTextBlock}"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Buttons -->
+        <Border Grid.Row="2" Padding="16"
+                Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="4"
+                Effect="{DynamicResource SoftShadow}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{core:Localize Execute}" 
+                       Command="{Binding ExecuteCommand}"
+                       Style="{DynamicResource RaisedButton}"
+                       Width="100"
+                       Margin="0,0,8,0"/>
+                <Button Content="{core:Localize Close}" 
+                       Command="{Binding CloseCommand}"
+                       CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                       Style="{DynamicResource OutlinedButton}"
+                       Width="100"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

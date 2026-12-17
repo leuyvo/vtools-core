@@ -1,0 +1,388 @@
+<Window x:Class="VToolsV4.ExportToExcel.Views.ExportToExcelView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize ExportToExcel_Title}"
+        Height="760"
+        Width="1040"
+        MinHeight="640"
+        MinWidth="920"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="{core:Localize ExportToExcel_Title}"
+                               Style="{StaticResource WindowHeaderText}"
+                               Foreground="{StaticResource PrimaryBrush}"/>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               Margin="10,0,10,10"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{core:Localize ExportToExcel_Schedules}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="{Binding SelectedScheduleCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="16,0" VerticalAlignment="Center">
+                    <TextBlock Text="{core:Localize Common_Elements}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="{Binding SelectedElementCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Margin="16,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{core:Localize Common_Parameters}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="{Binding SelectedParameterCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
+            <TabControl>
+                <TabItem Header="{core:Localize ExportToExcel_FromSchedules}">
+                    <Grid Margin="0,8,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="{core:Localize ExportToExcel_LoadSchedules}"
+                                    Command="{Binding LoadSchedulesCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="140"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="{core:Localize ExportToExcel_SelectVisible}"
+                                    Command="{Binding SelectVisibleSchedulesCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="130"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="{core:Localize Clear}"
+                                    Command="{Binding ClearScheduleSelectionCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="90"/>
+                        </StackPanel>
+
+                        <Grid Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBox Grid.Row="0"
+                                     Text="{Binding ScheduleNameFilter, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource PrimaryTextBox}"
+                                     Margin="0,0,0,8"/>
+
+                            <ListBox Grid.Row="1"
+                                     ItemsSource="{Binding FilteredScheduleItems}"
+                                     BorderBrush="{StaticResource PrimaryLightBrush}"
+                                     BorderThickness="1">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Content="{Binding Name}"
+                                                  Margin="4"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBox Grid.Row="0"
+                                     Text="{Binding ScheduleSaveFilePath, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource PrimaryTextBox}"
+                                     IsReadOnly="True"
+                                     Margin="0,0,0,8"/>
+
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="{core:Localize Common_Browse}"
+                                        Command="{Binding BrowseScheduleFileCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="100"
+                                        Margin="0,0,8,0"/>
+                                <Button Content="{core:Localize Common_Export}"
+                                        Command="{Binding ExportSchedulesCommand}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        MinWidth="100"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="2"
+                                       Text="{core:Localize ExportToExcel_SelectedSchedulesAreExportedWithVisibleFieldsAndBodyRows}"
+                                       TextWrapping="Wrap"
+                                       Foreground="{StaticResource SecondaryTextBrush}"
+                                       VerticalAlignment="Top"
+                                       Margin="0,24,0,0"/>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="{core:Localize ExportToExcel_FromElements}">
+                    <Grid Margin="0,8,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*"/>
+                            <ColumnDefinition Width="1.1*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="{core:Localize Common_PickElements}"
+                                    Command="{Binding PickElementsCommand}"
+                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="130"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="{core:Localize Common_GetSelected}"
+                                    Command="{Binding GetSelectedElementsCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="130"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="{core:Localize Clear}"
+                                    Command="{Binding ClearElementsCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="90"/>
+                        </StackPanel>
+
+                        <DataGrid Grid.Row="1"
+                                  Grid.Column="0"
+                                  ItemsSource="{Binding SelectedElements}"
+                                  AutoGenerateColumns="False"
+                                  HeadersVisibility="Column"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  IsReadOnly="True"
+                                  Margin="0,0,12,0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="80"/>
+                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding CategoryName}" Width="140"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Grid Grid.Row="1" Grid.Column="1" Margin="0,0,12,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBox Grid.Row="0"
+                                     Text="{Binding ParameterNameFilter, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource PrimaryTextBox}"
+                                     Margin="0,0,0,8"/>
+
+                            <ListBox Grid.Row="1"
+                                     ItemsSource="{Binding FilteredParameters}"
+                                     BorderBrush="{StaticResource PrimaryLightBrush}"
+                                     BorderThickness="1">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Content="{Binding Name}"
+                                                  Margin="4"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <ListBox Grid.Row="0"
+                                     ItemsSource="{Binding SelectedParameters}"
+                                     SelectedItem="{Binding SelectedParameter, Mode=TwoWay}"
+                                     DisplayMemberPath="Name"
+                                     BorderBrush="{StaticResource PrimaryLightBrush}"
+                                     BorderThickness="1"/>
+
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,12">
+                                <Button Content="{core:Localize ExportToExcel_Up}"
+                                        Command="{Binding MoveParameterUpCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="70"
+                                        Margin="0,0,8,0"/>
+                                <Button Content="{core:Localize ExportToExcel_Down}"
+                                        Command="{Binding MoveParameterDownCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="80"/>
+                            </StackPanel>
+
+                            <TextBox Grid.Row="2"
+                                     Text="{Binding ElementSaveFilePath, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource PrimaryTextBox}"
+                                     IsReadOnly="True"
+                                     Margin="0,0,0,8"/>
+
+                            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="{core:Localize Common_Browse}"
+                                        Command="{Binding BrowseElementFileCommand}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        MinWidth="100"
+                                        Margin="0,0,8,0"/>
+                                <Button Content="{core:Localize Common_Export}"
+                                        Command="{Binding ExportElementsCommand}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        MinWidth="100"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="{core:Localize Common_Options}">
+                    <ScrollViewer Margin="0,8,0,0" VerticalScrollBarVisibility="Auto">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="260"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{core:Localize ExportToExcel_FromSchedule}" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                            <CheckBox Grid.Row="0" Grid.Column="1" Content="{core:Localize ExportToExcel_CombineSchedulesIntoOneFile}"
+                                      IsChecked="{Binding CombineIntoOneFile}"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,0,12"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="{core:Localize ExportToExcel_FromElements}" VerticalAlignment="Center" Margin="0,0,12,12"/>
+                            <CheckBox Grid.Row="1" Grid.Column="1" Content="{core:Localize ExportToExcel_IncludeElementID}"
+                                      IsChecked="{Binding IncludeElementId}"
+                                      VerticalAlignment="Center"
+                                      Margin="0,0,0,12"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{core:Localize ExportToExcel_TitleBackground}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding TitleBgColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="2" Grid.Column="2" Fill="{Binding TitleBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="{core:Localize ExportToExcel_TitleText}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding TitleTextColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="3" Grid.Column="2" Fill="{Binding TitleTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="{core:Localize ExportToExcel_HeaderBackground}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding HeaderBgColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="4" Grid.Column="2" Fill="{Binding HeaderBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="{core:Localize ExportToExcel_HeaderText}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding HeaderTextColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="5" Grid.Column="2" Fill="{Binding HeaderTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="{core:Localize ExportToExcel_ContentBackground}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding ContentBgColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="6" Grid.Column="2" Fill="{Binding ContentBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="7" Grid.Column="0" Text="{core:Localize ExportToExcel_ContentText}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding ContentTextColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="7" Grid.Column="2" Fill="{Binding ContentTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="8" Grid.Column="0" Text="{core:Localize ExportToExcel_Border}" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding BorderColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
+                            <Rectangle Grid.Row="8" Grid.Column="2" Fill="{Binding BorderColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
+
+                            <Button Grid.Row="9" Grid.Column="1"
+                                    Content="{core:Localize ExportToExcel_ResetOptions}"
+                                    Command="{Binding ResetOptionsCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="130"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,8,0,0"/>
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{core:Localize Formwork_TabReport}">
+                    <Grid Margin="0,8,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+                            <Button Content="{core:Localize Formwork_ReportRefresh}"
+                                    Command="{Binding Report.RefreshCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="100"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="{core:Localize Formwork_ReportOpenLog}"
+                                    Command="{Binding Report.OpenLogFileCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="100"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="{core:Localize Formwork_ReportOpenFolder}"
+                                    Command="{Binding Report.OpenLogFolderCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    MinWidth="120"/>
+                        </StackPanel>
+
+                        <ListBox Grid.Row="1"
+                                 ItemsSource="{Binding Report.Lines}"
+                                 FontFamily="Consolas"
+                                 FontSize="12"/>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{core:Localize Close}"
+                    Command="{Binding CloseCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                    Style="{StaticResource SecondaryButton}"
+                    MinWidth="100"/>
+        </StackPanel>
+    </Grid>
+</Window>
