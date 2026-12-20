@@ -1,0 +1,71 @@
+<Window x:Class="VToolsV4.RebarShopDrawing.Views.RebarImageView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:VToolsV4.Core"
+ Background="{DynamicResource BackgroundBrush}" Title="{core:Localize Ribbon_RebarImage}" Width="1100" Height="680" MinWidth="850" MinHeight="500" WindowStartupLocation="CenterScreen">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <DockPanel Margin="12" IsEnabled="{Binding Ready}">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Style="{StaticResource WindowHeaderText}" Text="{core:Localize Ribbon_RebarImage}"/>
+   <WrapPanel Margin="0,8">
+    <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_SelectRebar}" Click="SelectRebar" Padding="8,4" Margin="0,0,6,0"/>
+    <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_SelectHost}" Click="SelectHost" Padding="8,4" Margin="0,0,6,0"/>
+    <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_SelectCategory}" Click="SelectCategory" Padding="8,4" Margin="0,0,6,0"/>
+    <CheckBox Content="{core:Localize Rebar_Skip}" IsChecked="{Binding Settings.SkipAssigned}" VerticalAlignment="Center" Margin="8,0"/>
+    <CheckBox Content="{core:Localize Rebar_Overwrite}" IsChecked="{Binding Settings.Overwrite}" VerticalAlignment="Center"/>
+   </WrapPanel>
+   <ListBox x:Name="CategoryList" ItemsSource="{Binding Categories}" DisplayMemberPath="Name" SelectionMode="Multiple" Height="70"/>
+   <DockPanel Margin="0,8">
+    <Button Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Content="{core:Localize Rebar_Refresh}" Click="RefreshParameters" Padding="8,4" Margin="4,0,0,0"/>
+    <ComboBox Style="{StaticResource OutlinedComboBox}" DockPanel.Dock="Right" x:Name="ParameterPicker" Width="160" ItemsSource="{Binding ParameterNames}" SelectionChanged="AddParameter" Margin="4,0,0,0"/>
+    <TextBlock DockPanel.Dock="Left" Text="{core:Localize Rebar_Parameters}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <TextBox Style="{StaticResource PrimaryTextBox}" Text="{Binding Settings.Parameters, UpdateSourceTrigger=PropertyChanged}"/>
+   </DockPanel>
+   <DockPanel Margin="0,0,0,8">
+    <Button Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Content="{core:Localize Rebar_Browse}" Click="Browse" Padding="8,4" Margin="6,0,0,0"/>
+    <TextBlock DockPanel.Dock="Left" Text="{core:Localize Rebar_Folder}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <TextBox Style="{StaticResource PrimaryTextBox}" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"/>
+   </DockPanel>
+   <WrapPanel Margin="0,0,0,8">
+    <TextBlock Text="{core:Localize Rebar_Width}" VerticalAlignment="Center"/>
+    <TextBox Width="60" Text="{Binding Settings.Width, UpdateSourceTrigger=PropertyChanged}" Margin="4,0,12,0"/>
+    <TextBlock Text="{core:Localize Rebar_Height}" VerticalAlignment="Center"/>
+    <TextBox Width="60" Text="{Binding Settings.Height, UpdateSourceTrigger=PropertyChanged}" Margin="4,0,12,0"/>
+    <TextBlock Text="{core:Localize Rebar_FontSize}" VerticalAlignment="Center"/>
+    <TextBox Width="50" Text="{Binding Settings.FontSize, UpdateSourceTrigger=PropertyChanged}" Margin="4,0,12,0"/>
+    <TextBlock Text="{core:Localize Rebar_Thickness}" VerticalAlignment="Center"/>
+    <TextBox Width="50" Text="{Binding Settings.Thickness, UpdateSourceTrigger=PropertyChanged}" Margin="4,0,12,0"/>
+    <TextBlock Text="{core:Localize Rebar_Unit}" VerticalAlignment="Center"/>
+    <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Units}" SelectedItem="{Binding Settings.Unit}" Width="70" Margin="4,0"/>
+   </WrapPanel>
+   <DockPanel Margin="0,0,0,8">
+    <TextBlock DockPanel.Dock="Left" Text="{core:Localize Rebar_Search}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <TextBox Style="{StaticResource PrimaryTextBox}" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/>
+   </DockPanel>
+  </StackPanel>
+  <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,8,0,0">
+   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Formwork_ReportOpenLog}" Command="{Binding Report.OpenLogFileCommand}" Margin="4"/>
+   <Button Style="{StaticResource PrimaryButton}" Content="{core:Localize Rebar_CreateImages}" Click="CreateImages" Padding="14,6" Margin="4"/>
+   <Button Style="{StaticResource PrimaryButton}" Content="{core:Localize Rebar_Apply}" Click="Apply" Padding="14,6" Margin="4"/>
+   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_Reload}" Click="Reload" Padding="14,6" Margin="4"/>
+  </WrapPanel>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="230"/></Grid.ColumnDefinitions>
+   <DataGrid ItemsSource="{Binding FilteredRows}" SelectedItem="{Binding SelectedRow}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
+     <DataGridTextColumn Header="{core:Localize Rebar_Host}" Binding="{Binding Host}" Width="*"/>
+     <DataGridTextColumn Header="{core:Localize Rebar_Category}" Binding="{Binding Category}" Width="*"/>
+     <DataGridTextColumn Header="{core:Localize Rebar_ParameterValues}" Binding="{Binding Parameters}" Width="*"/>
+     <DataGridTextColumn Header="{core:Localize Rebar_Status}" Binding="{Binding Status}" Width="*"/>
+     <DataGridTextColumn Header="PNG" Binding="{Binding FileStatus}" Width="*"/>
+     <DataGridTextColumn Header="{core:Localize Rebar_Error}" Binding="{Binding Error}" Width="*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+   <Border Grid.Column="1" Margin="8,0,0,0" BorderBrush="#CCCCCC" BorderThickness="1" Background="White">
+    <Image Source="{Binding Preview}" Stretch="Uniform" MouseDown="PreviewClick"/>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>

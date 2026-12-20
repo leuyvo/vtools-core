@@ -1,0 +1,35 @@
+# Rebar Shop Drawing
+
+Hai công cụ trong panel **Rebar** của VTools Core hỗ trợ tạo chi tiết cốt thép trên view và tạo ảnh PNG cho bảng thống kê.
+
+## Rebar Shape
+
+1. Mở **Shape Options** để chọn Line Style, đơn vị, kiểu chữ và kiểu tag.
+2. Bật các tùy chọn ghi kích thước, tạo tag, Group hoặc thay thế hình cũ nếu cần.
+3. Nhấn **Đặt hình**, chọn thanh Rebar và điểm đặt trong view. Lặp lại hoặc nhấn Esc để kết thúc.
+4. Bật **1 Click** nếu muốn lệnh Rebar Shape sử dụng cấu hình đã lưu ngay. Khi type cần thiết không tồn tại, công cụ mở lại tùy chọn.
+
+Mỗi lần tạo thành công là một bước Undo. Nếu chọn thay thế hình cũ, công cụ nhận diện hình được tạo cho cùng Rebar trong view hiện tại, kể cả Detail Group V2 theo tên quy ước.
+
+## Rebar Image
+
+1. Chọn Rebar trực tiếp, chọn cấu kiện Host hoặc chọn các category Host trong danh sách rồi tải danh sách.
+2. Chọn đơn vị, kích thước ảnh tối đa, cỡ chữ, độ dày nét và các parameter cần đọc. Gõ tên parameter phân cách bằng dấu chấm phẩy hoặc chọn từ danh sách parameter đã tải.
+3. Chọn thư mục PNG riêng khi cần. Với dự án đã lưu cục bộ, mặc định là `Project Content/Rebar Images` cạnh file dự án.
+4. Nhấn **Tạo ảnh** để sinh file `<ElementId>.png`. Chọn dòng để xem preview, double-click ảnh để mở Paint.
+5. Nhấn **Gán ảnh** để import ảnh và gán vào parameter Image của Rebar.
+6. Dùng **Tải lại** và chọn thư mục ảnh khi cần cập nhật những Rebar đã có ảnh.
+
+Khi tắt ghi đè, công cụ sử dụng file PNG đã có cho Rebar chưa gán ảnh. Khi bật ghi đè hoặc tải lại, công cụ tạo ImageType mới trong transaction của Rebar đích để bảo toàn các tham chiếu ảnh cũ. Mỗi lô Apply/Reload thành công được gom thành một bước Undo. Kết quả PNG nằm trên hệ thống file.
+
+Danh sách hiển thị riêng trạng thái ảnh trong Revit và trạng thái file PNG. Các lỗi theo Rebar được ghi vào log của module. Nút mở log sử dụng hạ tầng Core.
+
+## Hình học và cấu hình
+
+- Hai công cụ dùng chung snapshot tim thép, đoạn, hook và quy tắc làm tròn. Thanh đại diện là thanh có mặt đầu tiên trong set. Kích thước thay đổi được thể hiện theo Min–Max.
+- Cấu hình JSON được lưu theo phiên bản Revit qua `FolderConstants`. Cấu hình XML V2 cần nhập lại qua giao diện.
+- Xử lý Rebar đồng phẳng theo phạm vi mô tả tại [kế hoạch migration](MIGRATION_PLAN.md). Các trường hợp thiếu kích thước đáng tin cậy hoặc hình học không hỗ trợ sẽ báo lỗi theo Rebar.
+
+## Kiểm tra triển khai
+
+Mã nguồn đã được build trên các cấu hình Debug2022, Debug2023, Debug2024, Debug2025, Debug2026 và Debug2027. Trạng thái chạy thực tế và các tình huống kiểm tra trong Revit được ghi ở cuối kế hoạch migration.

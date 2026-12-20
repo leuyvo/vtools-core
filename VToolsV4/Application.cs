@@ -119,6 +119,14 @@ namespace VToolsV4
                     "BeamViewSection.png"
                 );
 
+                RibbonPanel rebarPanel = CreateLocalizedRibbonPanel(application, tabName, "Rebar", "Ribbon_PanelRebar");
+                AddPushButton(rebarPanel, "RebarShape", "Ribbon_RebarShape",
+                    "VToolsV4.Commands.RebarShapeCommand", "Ribbon_RebarShapeTooltip", "RebarShape.png");
+                AddPushButton(rebarPanel, "RebarShapeOptions", "Ribbon_RebarShapeOptions",
+                    "VToolsV4.Commands.RebarShapeOptionsCommand", "Ribbon_RebarShapeOptionsTooltip", "RebarShape.png");
+                AddPushButton(rebarPanel, "RebarImage", "Ribbon_RebarImage",
+                    "VToolsV4.Commands.RebarImageCommand", "Ribbon_RebarImageTooltip", "RebarImage.png");
+
                 // Create Ribbon Panel for Formwork
                 RibbonPanel formworkPanel = CreateLocalizedRibbonPanel(application, tabName, "Formwork", "App_FormworkPanelName");
                 Log.Info(LogFeatures.App, "Ribbon panel created: Formwork.");

@@ -446,6 +446,8 @@
     <EmbeddedResource Include="Resources\Images\CopyParameter.png" />
     <EmbeddedResource Include="Resources\Images\ShadedOnPlane.png" />
     <EmbeddedResource Include="Resources\Images\GridGet.png" />
+    <EmbeddedResource Include="Resources\Images\RebarShape.png" />
+    <EmbeddedResource Include="Resources\Images\RebarImage.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="FormworkManager\Services\FormworkService.cs" />

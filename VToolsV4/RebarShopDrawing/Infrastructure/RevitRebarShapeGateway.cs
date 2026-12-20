@@ -1,0 +1,206 @@
+using VToolsV4.Core._Class;
+using Autodesk.Revit.DB;
+using Autodesk.Revit.DB.ExtensibleStorage;
+using Autodesk.Revit.DB.Structure;
+using Autodesk.Revit.UI;
+using Autodesk.Revit.UI.Selection;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using VToolsV4.Core;
+using VToolsV4.Core.Logging;
+using VToolsV4.RebarShopDrawing.Models;
+using VToolsV4.RebarShopDrawing.Ports;
+using VToolsV4.RebarShopDrawing.Services;
+using static VToolsV4.Core.LocalizationManager;
+
+namespace VToolsV4.RebarShopDrawing.Infrastructure;
+
+public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeGateway
+{
+    private static readonly Guid SchemaId = new("ca7f6c80-c398-48a1-8552-9d95ac30d036");
+    private Document? _document;
+
+    public Task<ShapeOptions> LoadAsync() => context.Executor.RunAsync(app =>
+    {
+        _document = app.ActiveUIDocument?.Document ?? throw new InvalidOperationException(Translate("Common_NoActiveDocument"));
+        return ReadOptions(_document);
+    });
+
+    public Task<ExecutorResult<bool>> PlaceAsync(ShapeSettings settings) => context.Executor.RunAsync(app =>
+    {
+        if (app.ActiveUIDocument?.Document.Equals(_document) != true)
+            return ExecutorResult<bool>.Failure(Translate("Rebar_DocumentChanged"));
+        Place(app.ActiveUIDocument!, settings);
+        return ExecutorResult<bool>.Success(true);
+    });
+
+    public static ShapeOptions ReadOptions(Document doc) => new(
+        doc.Settings.Categories.get_Item(BuiltInCategory.OST_Lines).SubCategories.Cast<Category>()
+            .Select(c => c.GetGraphicsStyle(GraphicsStyleType.Projection)).Where(c => c != null)
+            .Select(c => new NamedOption(c.Id.ToLong(), c.Name)).OrderBy(c => c.Name).ToList(),
+        new FilteredElementCollector(doc).OfClass(typeof(TextNoteType)).Cast<TextNoteType>()
+            .Select(c => new NamedOption(c.Id.ToLong(), c.Name)).OrderBy(c => c.Name).ToList(),
+        new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol)).OfCategory(BuiltInCategory.OST_RebarTags)
+            .Cast<FamilySymbol>().Select(c => new NamedOption(c.Id.ToLong(), c.FamilyName + ": " + c.Name))
+            .OrderBy(c => c.Name).ToList());
+
+    private static NamedOption? FindType(IReadOnlyList<NamedOption> options, long id, string name) =>
+        options.FirstOrDefault(x => x.Id == id && x.Name == name) ?? options.FirstOrDefault(x => x.Name == name);
+
+    public static bool Valid(ShapeSettings settings, ShapeOptions options) =>
+        FindType(options.Lines, settings.LineStyleId, settings.LineStyle) != null &&
+        (!settings.AutoDimension || FindType(options.Texts, settings.TextTypeId, settings.TextType) != null) &&
+        (!settings.AutoTag || FindType(options.Tags, settings.TagTypeId, settings.TagType) != null) &&
+        (!settings.AutoDimension || settings.Distance >= 0 && !double.IsInfinity(settings.Distance));
+
+    public static void Place(UIDocument ui, ShapeSettings settings)
+    {
+        Document doc = ui.Document;
+        View view = ui.ActiveView;
+        if (view.IsTemplate || view is not ViewPlan && view is not ViewSection && view is not ViewDrafting)
+            throw new InvalidOperationException(Translate("Rebar_InvalidView"));
+        ShapeOptions options = ReadOptions(doc);
+        if (!Valid(settings, options)) throw new InvalidOperationException(Translate("Rebar_InvalidOptions"));
+        var line = (GraphicsStyle)doc.GetElement(RevitElementId.Create(FindType(options.Lines, settings.LineStyleId, settings.LineStyle)!.Id));
+        var textType = settings.AutoDimension
+            ? (TextNoteType)doc.GetElement(RevitElementId.Create(FindType(options.Texts, settings.TextTypeId, settings.TextType)!.Id)) : null;
+        var tagType = settings.AutoTag
+            ? RevitElementId.Create(FindType(options.Tags, settings.TagTypeId, settings.TagType)!.Id) : ElementId.InvalidElementId;
+        var reader = new RebarGeometryReader();
+        while (true)
+        {
+            Rebar rebar;
+            XYZ point;
+            try
+            {
+                var reference = ui.Selection.PickObject(ObjectType.Element, new RebarFilter(), Translate("Rebar_Pick"));
+                rebar = (Rebar)doc.GetElement(reference);
+                point = PickPoint(ui, view);
+            }
+            catch (Autodesk.Revit.Exceptions.OperationCanceledException) { return; }
+            try
+            {
+                var drawing = reader.Read(rebar, settings.AutoDimension);
+                using var tx = new Transaction(doc, Translate("Ribbon_RebarShape"));
+                tx.Start();
+                var failures = RebarTransactionFailures.Configure(tx);
+                if (settings.Replace) DeleteOld(doc, view, rebar.Id);
+                var created = new List<ElementId>();
+                XYZ Map(DrawingPoint p) => point + view.RightDirection * p.X + view.UpDirection * p.Y;
+                var schema = GetSchema();
+                string source = rebar.UniqueId;
+                foreach (var c in drawing.Curves)
+                {
+                    Curve curve = c.Middle == null ? Line.CreateBound(Map(c.Start), Map(c.End)) :
+                        Arc.Create(Map(c.Start), Map(c.End), Map(c.Middle));
+                    DetailCurve detail = doc.Create.NewDetailCurve(view, curve);
+                    detail.LineStyle = line;
+                    Mark(detail, schema, source);
+                    created.Add(detail.Id);
+                }
+                if (textType != null)
+                {
+                    double offset = textType.get_Parameter(BuiltInParameter.TEXT_SIZE).AsDouble() * view.Scale * settings.Distance;
+                    foreach (var label in drawing.Dimensions)
+                    {
+                        var c = label.Curve;
+                        XYZ a = Map(c.Start), b = Map(c.End);
+                        XYZ mid = c.Middle == null ? (a + b) / 2 : Map(c.Middle);
+                        XYZ direction = (b - a).Normalize();
+                        if (direction.DotProduct(view.RightDirection) < 0) direction = -direction;
+                        XYZ normal = view.ViewDirection.CrossProduct(direction).Normalize();
+                        double rotation = Math.Atan2(direction.DotProduct(view.UpDirection), direction.DotProduct(view.RightDirection));
+                        var noteOptions = new TextNoteOptions(textType.Id)
+                        { HorizontalAlignment = HorizontalTextAlignment.Center, Rotation = rotation };
+                        var note = TextNote.Create(doc, view.Id, mid + normal * offset,
+                            RebarLengthFormatter.Format(label, drawing, settings.Unit), noteOptions);
+                        Mark(note, schema, source);
+                        created.Add(note.Id);
+                    }
+                }
+                if (settings.Group)
+                {
+                    Group group = doc.Create.NewGroup(created);
+                    group.GroupType.Name = "Rebar Shape " + rebar.Id.ToLong() + " " + Guid.NewGuid().ToString("N").Substring(0, 8);
+                    Mark(group, schema, source);
+                }
+                if (settings.AutoTag)
+                {
+                    var points = drawing.Curves.SelectMany(c => c.Samples ?? new[] { c.Start, c.End }).ToList();
+                    double right = points.Max(p => p.X);
+                    double up = points.Max(p => p.Y);
+                    var tag = IndependentTag.Create(doc, tagType, view.Id, new Reference(rebar), false,
+                        TagOrientation.Horizontal, Map(new DrawingPoint(right, up)) + view.UpDirection * (view.Scale * 0.01));
+                    Mark(tag, schema, source);
+                }
+                if (tx.Commit() != TransactionStatus.Committed)
+                    throw new InvalidOperationException(string.IsNullOrEmpty(failures.ErrorMessage) ?
+                        Translate("Rebar_CommitFailed") : failures.ErrorMessage);
+            }
+            catch (Exception ex)
+            {
+                LogManagerProvider.Current.Error("RebarShopDrawing", $"Rebar {rebar.Id.ToLong()}: shape placement failed.", ex);
+                TaskDialog.Show(Translate("Ribbon_RebarShape"), $"{rebar.Id.ToLong()}: {ex.Message}");
+            }
+        }
+    }
+
+    private static XYZ PickPoint(UIDocument ui, View view)
+    {
+        if (view.SketchPlane != null) return ui.Selection.PickPoint(Translate("Rebar_PickPoint"));
+        using var tx = new Transaction(ui.Document, Translate("Rebar_PickPoint"));
+        tx.Start();
+        try
+        {
+            view.SketchPlane = SketchPlane.Create(ui.Document, Plane.CreateByNormalAndOrigin(view.ViewDirection, view.Origin));
+            ui.Document.Regenerate();
+            return ui.Selection.PickPoint(Translate("Rebar_PickPoint"));
+        }
+        finally { tx.RollBack(); }
+    }
+
+    private static Schema GetSchema()
+    {
+        var schema = Schema.Lookup(SchemaId);
+        if (schema != null) return schema;
+        var builder = new SchemaBuilder(SchemaId);
+        builder.SetSchemaName("VToolsRebarShape");
+        builder.AddSimpleField("Source", typeof(string));
+        return builder.Finish();
+    }
+
+    private static void Mark(Element element, Schema schema, string source)
+    {
+        var entity = new Entity(schema);
+        entity.Set("Source", source);
+        element.SetEntity(entity);
+    }
+
+    private static void DeleteOld(Document doc, View view, ElementId rebarId)
+    {
+        string source = doc.GetElement(rebarId).UniqueId;
+        var schema = GetSchema();
+        var elements = new FilteredElementCollector(doc, view.Id).WhereElementIsNotElementType()
+            .ToElements().Where(e => e.OwnerViewId == view.Id).ToList();
+        bool Owned(Element e)
+        {
+            var entity = e.GetEntity(schema);
+            return entity.IsValid() && entity.Get<string>("Source") == source;
+        }
+        var groups = elements.OfType<Group>().Where(g => Owned(g) ||
+            g.GroupType.Name == "Rebar Shape and Detail of " + rebarId.ToLong()).Select(g => g.Id).ToList();
+        if (groups.Count > 0) doc.Delete(groups);
+        var remaining = elements.Where(e => e.IsValidObject && e.GroupId == ElementId.InvalidElementId &&
+            (e is DetailCurve || e is TextNote || e is IndependentTag) && Owned(e)).Select(e => e.Id).ToList();
+        if (remaining.Count > 0) doc.Delete(remaining);
+    }
+
+    internal sealed class RebarFilter : ISelectionFilter
+    {
+        public bool AllowElement(Element element) => element is Rebar;
+        public bool AllowReference(Reference reference, XYZ position) => false;
+    }
+}
+

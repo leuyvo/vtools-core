@@ -2952,4 +2952,175 @@ Stack Trace:
   <data name="Category_StructuralFraming" xml:space="preserve">
     <value>Structural Framing</value>
   </data>
+  <data name="Ribbon_PanelRebar" xml:space="preserve">
+    <value>Rebar</value>
+  </data>
+  <data name="Ribbon_RebarShape" xml:space="preserve">
+    <value>Rebar Shape</value>
+  </data>
+  <data name="Ribbon_RebarShapeTooltip" xml:space="preserve">
+    <value>Create a rebar detail in the active view.</value>
+  </data>
+  <data name="Ribbon_RebarShapeOptions" xml:space="preserve">
+    <value>Shape Options</value>
+  </data>
+  <data name="Ribbon_RebarShapeOptionsTooltip" xml:space="preserve">
+    <value>Configure shape placement and one-click mode.</value>
+  </data>
+  <data name="Ribbon_RebarImage" xml:space="preserve">
+    <value>Rebar Image</value>
+  </data>
+  <data name="Ribbon_RebarImageTooltip" xml:space="preserve">
+    <value>Create and assign PNG rebar images.</value>
+  </data>
+  <data name="Rebar_NoGeometry" xml:space="preserve">
+    <value>Rebar {0}: no supported centerline geometry.</value>
+  </data>
+  <data name="Rebar_NoPlane" xml:space="preserve">
+    <value>Rebar {0}: shape is not planar.</value>
+  </data>
+  <data name="Rebar_NoDimension" xml:space="preserve">
+    <value>Rebar {0}: cannot determine dimension of segment {1}.</value>
+  </data>
+  <data name="Rebar_DocumentChanged" xml:space="preserve">
+    <value>The active document has changed. Load data again.</value>
+  </data>
+  <data name="Rebar_InvalidView" xml:space="preserve">
+    <value>Select a plan, section or detail view.</value>
+  </data>
+  <data name="Rebar_InvalidOptions" xml:space="preserve">
+    <value>Check selected types and numeric settings.</value>
+  </data>
+  <data name="Rebar_Pick" xml:space="preserve">
+    <value>Select rebar (Esc to finish).</value>
+  </data>
+  <data name="Rebar_PickPoint" xml:space="preserve">
+    <value>Pick placement point.</value>
+  </data>
+  <data name="Rebar_CommitFailed" xml:space="preserve">
+    <value>The transaction did not commit.</value>
+  </data>
+  <data name="Rebar_PickHost" xml:space="preserve">
+    <value>Select structural hosts.</value>
+  </data>
+  <data name="Rebar_SelectFolder" xml:space="preserve">
+    <value>Select a folder for PNG images.</value>
+  </data>
+  <data name="Rebar_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Rebar_MissingElement" xml:space="preserve">
+    <value>Rebar no longer exists.</value>
+  </data>
+  <data name="Rebar_MissingFile" xml:space="preserve">
+    <value>PNG file is missing.</value>
+  </data>
+  <data name="Rebar_InvalidImageParameter" xml:space="preserve">
+    <value>Image parameter is missing or read-only.</value>
+  </data>
+  <data name="Rebar_Assigned" xml:space="preserve">
+    <value>Assigned</value>
+  </data>
+  <data name="Rebar_MissingSource" xml:space="preserve">
+    <value>Assigned, source missing</value>
+  </data>
+  <data name="Rebar_Ready" xml:space="preserve">
+    <value>PNG ready</value>
+  </data>
+  <data name="Rebar_Unassigned" xml:space="preserve">
+    <value>No image</value>
+  </data>
+  <data name="Rebar_ImageTooSmall" xml:space="preserve">
+    <value>Increase the image size or reduce font size to fit the dimensions.</value>
+  </data>
+  <data name="Rebar_LineStyle" xml:space="preserve">
+    <value>Line style</value>
+  </data>
+  <data name="Rebar_AutoDimension" xml:space="preserve">
+    <value>Auto dimension / text type</value>
+  </data>
+  <data name="Rebar_Distance" xml:space="preserve">
+    <value>Dimension offset (text height multiplier)</value>
+  </data>
+  <data name="Rebar_AutoTag" xml:space="preserve">
+    <value>Auto tag / tag type</value>
+  </data>
+  <data name="Rebar_Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Rebar_Group" xml:space="preserve">
+    <value>Group details and notes</value>
+  </data>
+  <data name="Rebar_Replace" xml:space="preserve">
+    <value>Replace previous shape in this view</value>
+  </data>
+  <data name="Rebar_OneClick" xml:space="preserve">
+    <value>One-click placement</value>
+  </data>
+  <data name="Rebar_Place" xml:space="preserve">
+    <value>Place shapes</value>
+  </data>
+  <data name="Rebar_SelectRebar" xml:space="preserve">
+    <value>Select rebar</value>
+  </data>
+  <data name="Rebar_SelectHost" xml:space="preserve">
+    <value>Select hosts</value>
+  </data>
+  <data name="Rebar_SelectCategory" xml:space="preserve">
+    <value>Load by host category</value>
+  </data>
+  <data name="Rebar_Skip" xml:space="preserve">
+    <value>Skip assigned images</value>
+  </data>
+  <data name="Rebar_Overwrite" xml:space="preserve">
+    <value>Overwrite</value>
+  </data>
+  <data name="Rebar_Parameters" xml:space="preserve">
+    <value>Parameters (separated by ;)</value>
+  </data>
+  <data name="Rebar_ParameterValues" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="Rebar_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Rebar_Folder" xml:space="preserve">
+    <value>PNG folder</value>
+  </data>
+  <data name="Rebar_Width" xml:space="preserve">
+    <value>Width (px)</value>
+  </data>
+  <data name="Rebar_Height" xml:space="preserve">
+    <value>Height (px)</value>
+  </data>
+  <data name="Rebar_FontSize" xml:space="preserve">
+    <value>Font (px)</value>
+  </data>
+  <data name="Rebar_Thickness" xml:space="preserve">
+    <value>Line (px)</value>
+  </data>
+  <data name="Rebar_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Rebar_CreateImages" xml:space="preserve">
+    <value>Create Images</value>
+  </data>
+  <data name="Rebar_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Rebar_Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Rebar_Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="Rebar_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Rebar_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Rebar_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Rebar_FileExists" xml:space="preserve"><value>PNG exists</value></data>
+  <data name="Rebar_FileApplied" xml:space="preserve"><value>PNG applied</value></data>
 </root>
