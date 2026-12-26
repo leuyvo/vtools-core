@@ -447,6 +447,7 @@
     <EmbeddedResource Include="Resources\Images\ShadedOnPlane.png" />
     <EmbeddedResource Include="Resources\Images\GridGet.png" />
     <EmbeddedResource Include="Resources\Images\RebarShape.png" />
+    <EmbeddedResource Include="Resources\Images\RebarShapeOptions.png" />
     <EmbeddedResource Include="Resources\Images\RebarImage.png" />
   </ItemGroup>
   <ItemGroup>

@@ -27,6 +27,10 @@ public partial class RebarShapeView : Window
         catch (Exception ex) { ShowError(ex); }
         finally { WindowState = WindowState.Normal; Activate(); }
     }
-    private void ShowError(Exception ex) => MessageBox.Show(this, ex.Message, Translate("Ribbon_RebarShape"));
+    private void ShowError(Exception ex)
+    {
+        _vm.Report.Error("Rebar Shape: operation failed.", ex);
+        MessageBox.Show(this, ex.Message, Translate("Ribbon_RebarShape"));
+    }
 }
 

@@ -7,19 +7,19 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Data;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using VToolsV4.Core.ViewModels;
 using VToolsV4.Core.Logging;
 using VToolsV4.Core.Views;
 using VToolsV4.RebarShopDrawing.Models;
 using VToolsV4.RebarShopDrawing.Ports;
-using VToolsV4.RebarShopDrawing.Services;
 
 namespace VToolsV4.RebarShopDrawing.ViewModels;
 public sealed class RebarImageViewModel : ViewModelBase
 {
     private readonly IRebarImageGateway _gateway;
-    private readonly RebarShopDrawingSettingsStore _store;
-    public ReportLogViewModel Report { get; } = new(LogManagerProvider.Current, "RebarShopDrawing");
+    private readonly IRebarShopDrawingSettingsStore _store;
+    public ReportLogViewModel Report { get; } = new(LogManagerProvider.Current, LogFeatures.RebarShopDrawing);
     public ImageSettings Settings { get; }
     public Array Units => Enum.GetValues(typeof(DrawingUnit));
     public ObservableCollection<ImageRow> Rows { get; } = [];
@@ -61,7 +61,7 @@ public sealed class RebarImageViewModel : ViewModelBase
             catch (FileFormatException) { return null; }
         }
     }
-    public RebarImageViewModel(IRebarImageGateway gateway, RebarShopDrawingSettingsStore store)
+    public RebarImageViewModel(IRebarImageGateway gateway, IRebarShopDrawingSettingsStore store)
     {
         _gateway = gateway;
         _store = store;
@@ -85,6 +85,12 @@ public sealed class RebarImageViewModel : ViewModelBase
         try
         {
             var selection = await _gateway.SelectAsync(mode, categories, Settings, Folder);
+            if (selection == null)
+            {
+                Report.Info("Rebar Image: operation cancelled by user.");
+                return;
+            }
+
             Folder = selection.Folder;
             ParameterNames = selection.ParameterNames;
             OnPropertyChanged(nameof(ParameterNames));
@@ -113,7 +119,11 @@ public sealed class RebarImageViewModel : ViewModelBase
 
     public async Task RunAsync(ImageOperation operation)
     {
-        if (Rows.Count == 0) return;
+        if (Rows.Count == 0)
+        {
+            Report.Info($"Rebar Image: skipped {operation} because the list is empty.");
+            return;
+        }
         Ready = false;
         IsRunning = true;
         var progress = new ProgressViewModel { IsIndeterminate = false, CanCancel = true };
@@ -122,7 +132,7 @@ public sealed class RebarImageViewModel : ViewModelBase
         {
             _store.Save(Settings);
             window.Show();
-            var result = await _gateway.RunAsync(operation, Rows.ToList(), Settings, Folder, progress);
+            var result = await _gateway.RunAsync(operation, Rows.ToList(), Settings, Folder, new ImageProgress(progress));
             if (!result.IsSuccess) throw new InvalidOperationException(result.ErrorMessage, result.Exception);
             ReplaceRows(result.Result);
         }
@@ -141,5 +151,20 @@ public sealed class RebarImageViewModel : ViewModelBase
         if (File.Exists(PreviewFile)) Process.Start(new ProcessStartInfo("mspaint.exe", "\"" + PreviewFile + "\"") { UseShellExecute = true });
     }
     public void Save() => _store.Save(Settings);
+
+    private sealed class ImageProgress(ProgressViewModel progress) : IRebarImageProgress
+    {
+        public bool IsCancelled => progress.IsCancelled;
+
+        public void UpdateProgress(int value, string status) => progress.UpdateProgress(value, status);
+
+        public void ProcessPendingCancellation()
+        {
+#if !REVIT_NETFRAMEWORK
+            // Let the progress window process its cancellation command between transactions.
+            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+#endif
+        }
+    }
 }
 

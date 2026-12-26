@@ -4,10 +4,10 @@ Hai công cụ trong panel **Rebar** của VTools Core hỗ trợ tạo chi ti�
 
 ## Rebar Shape
 
-1. Mở **Shape Options** để chọn Line Style, đơn vị, kiểu chữ và kiểu tag.
+1. Bấm mũi tên dưới **Rebar Shape** và chọn **Shape Options** để chọn Line Style, đơn vị, kiểu chữ và kiểu tag.
 2. Bật các tùy chọn ghi kích thước, tạo tag, Group hoặc thay thế hình cũ nếu cần.
 3. Nhấn **Đặt hình**, chọn thanh Rebar và điểm đặt trong view. Lặp lại hoặc nhấn Esc để kết thúc.
-4. Bật **1 Click** nếu muốn lệnh Rebar Shape sử dụng cấu hình đã lưu ngay. Khi type cần thiết không tồn tại, công cụ mở lại tùy chọn.
+4. Bấm phần chính của **Rebar Shape** để dùng lại công cụ. Khi bật **1 Click** và cấu hình hợp lệ, lệnh chuyển ngay sang bước chọn thép. Trong các trường hợp còn lại, lệnh mở cửa sổ thiết lập.
 
 Mỗi lần tạo thành công là một bước Undo. Nếu chọn thay thế hình cũ, công cụ nhận diện hình được tạo cho cùng Rebar trong view hiện tại, kể cả Detail Group V2 theo tên quy ước.
 
@@ -22,7 +22,13 @@ Mỗi lần tạo thành công là một bước Undo. Nếu chọn thay thế h
 
 Khi tắt ghi đè, công cụ sử dụng file PNG đã có cho Rebar chưa gán ảnh. Khi bật ghi đè hoặc tải lại, công cụ tạo ImageType mới trong transaction của Rebar đích để bảo toàn các tham chiếu ảnh cũ. Mỗi lô Apply/Reload thành công được gom thành một bước Undo. Kết quả PNG nằm trên hệ thống file.
 
-Danh sách hiển thị riêng trạng thái ảnh trong Revit và trạng thái file PNG. Các lỗi theo Rebar được ghi vào log của module. Nút mở log sử dụng hạ tầng Core.
+Danh sách hiển thị riêng trạng thái ảnh trong Revit và trạng thái file PNG.
+
+## Nhật ký
+
+Chọn **Open Log** trong cửa sổ Rebar Shape hoặc Rebar Image để xem nhật ký chung của hai lệnh. Nhật ký ghi kết quả đặt hình theo mã thanh thép, số thanh đã nạp và tổng kết các lô tạo, gán hoặc tải lại ảnh. Khi có lỗi, nhật ký ghi mã thanh thép nếu xác định được.
+
+Nhật ký được lưu theo ngày tại `%APPDATA%\Autodesk\Revit\Addins\<năm>\VTools Core\Content\Logs\RebarShopDrawing`.
 
 ## Hình học và cấu hình
 

@@ -1,10 +1,11 @@
 using System.IO;
 using System.Text.Json;
 using VToolsV4.Core.Constants;
+using VToolsV4.RebarShopDrawing.Ports;
 
 namespace VToolsV4.RebarShopDrawing.Services;
 
-public sealed class RebarShopDrawingSettingsStore(string version)
+public sealed class RebarShopDrawingSettingsStore(string version) : IRebarShopDrawingSettingsStore
 {
     private readonly string _folder = Path.Combine(FolderConstants.UserAddinVersionContentFolderPath(version), "RebarShopDrawing");
     public T Load<T>() where T : new()

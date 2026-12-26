@@ -2,9 +2,8 @@ using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using System;
-using VToolsV4.RebarShopDrawing.Infrastructure;
-using VToolsV4.RebarShopDrawing.Models;
-using VToolsV4.RebarShopDrawing.Services;
+using VToolsV4.Core.Logging;
+using VToolsV4.RebarShopDrawing.Composition;
 
 namespace VToolsV4.Commands;
 [Transaction(TransactionMode.Manual)]
@@ -15,17 +14,17 @@ public sealed class RebarShapeCommand : IExternalCommand
     {
         try
         {
-            var app = commandData.Application;
-            var settings = new RebarShopDrawingSettingsStore(app.Application.VersionNumber).Load<ShapeSettings>();
-            if (settings.OneClick && app.ActiveUIDocument != null &&
-                RevitRebarShapeGateway.Valid(settings, RevitRebarShapeGateway.ReadOptions(app.ActiveUIDocument.Document)))
-            {
-                RevitRebarShapeGateway.Place(app.ActiveUIDocument, settings);
+            if (RebarShopDrawingFactory.ShapePlacement(commandData.Application).TryPlace())
                 return Result.Succeeded;
-            }
+
             return new RebarShapeOptionsCommand().Execute(commandData, ref message, elements);
         }
-        catch (Exception ex) { message = ex.Message; return Result.Failed; }
+        catch (Exception ex)
+        {
+            LogManagerProvider.Current.Error(LogFeatures.RebarShopDrawing, "Rebar Shape: ribbon command failed.", ex);
+            message = ex.Message;
+            return Result.Failed;
+        }
     }
 }
 

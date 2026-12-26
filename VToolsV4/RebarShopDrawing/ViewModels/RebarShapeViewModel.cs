@@ -5,12 +5,11 @@ using VToolsV4.Core.ViewModels;
 using VToolsV4.Core.Logging;
 using VToolsV4.RebarShopDrawing.Models;
 using VToolsV4.RebarShopDrawing.Ports;
-using VToolsV4.RebarShopDrawing.Services;
 
 namespace VToolsV4.RebarShopDrawing.ViewModels;
-public sealed class RebarShapeViewModel(IRebarShapeGateway gateway, RebarShopDrawingSettingsStore store) : ViewModelBase
+public sealed class RebarShapeViewModel(IRebarShapeGateway gateway, IRebarShopDrawingSettingsStore store) : ViewModelBase
 {
-    public ReportLogViewModel Report { get; } = new(LogManagerProvider.Current, "RebarShopDrawing");
+    public ReportLogViewModel Report { get; } = new(LogManagerProvider.Current, LogFeatures.RebarShopDrawing);
     public ShapeSettings Settings { get; } = store.Load<ShapeSettings>();
     public Array Units => Enum.GetValues(typeof(DrawingUnit));
     public ShapeOptions Options { get; private set; } = new([], [], []);

@@ -22,10 +22,13 @@ public partial class RebarImageView : Window
     private async Task Execute(Func<Task> operation)
     {
         try { await operation(); }
-        catch (Autodesk.Revit.Exceptions.OperationCanceledException) { }
         catch (Exception ex) { Error(ex); }
     }
-    private void Error(Exception ex) => MessageBox.Show(this, ex.Message, Translate("Ribbon_RebarImage"));
+    private void Error(Exception ex)
+    {
+        _vm.Report.Error("Rebar Image: operation failed.", ex);
+        MessageBox.Show(this, ex.Message, Translate("Ribbon_RebarImage"));
+    }
     private async Task Select(RebarSelectionMode mode)
     {
         WindowState = WindowState.Minimized;

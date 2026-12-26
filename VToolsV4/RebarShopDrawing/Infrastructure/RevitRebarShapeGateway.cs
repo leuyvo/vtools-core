@@ -25,7 +25,10 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
     public Task<ShapeOptions> LoadAsync() => context.Executor.RunAsync(app =>
     {
         _document = app.ActiveUIDocument?.Document ?? throw new InvalidOperationException(Translate("Common_NoActiveDocument"));
-        return ReadOptions(_document);
+        ShapeOptions options = ReadOptions(_document);
+        LogManagerProvider.Current.Info(LogFeatures.RebarShopDrawing,
+            $"Rebar Shape: loaded {options.Lines.Count} line styles, {options.Texts.Count} text types, and {options.Tags.Count} tag types.");
+        return options;
     });
 
     public Task<ExecutorResult<bool>> PlaceAsync(ShapeSettings settings) => context.Executor.RunAsync(app =>
@@ -46,15 +49,6 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
             .Cast<FamilySymbol>().Select(c => new NamedOption(c.Id.ToLong(), c.FamilyName + ": " + c.Name))
             .OrderBy(c => c.Name).ToList());
 
-    private static NamedOption? FindType(IReadOnlyList<NamedOption> options, long id, string name) =>
-        options.FirstOrDefault(x => x.Id == id && x.Name == name) ?? options.FirstOrDefault(x => x.Name == name);
-
-    public static bool Valid(ShapeSettings settings, ShapeOptions options) =>
-        FindType(options.Lines, settings.LineStyleId, settings.LineStyle) != null &&
-        (!settings.AutoDimension || FindType(options.Texts, settings.TextTypeId, settings.TextType) != null) &&
-        (!settings.AutoTag || FindType(options.Tags, settings.TagTypeId, settings.TagType) != null) &&
-        (!settings.AutoDimension || settings.Distance >= 0 && !double.IsInfinity(settings.Distance));
-
     public static void Place(UIDocument ui, ShapeSettings settings)
     {
         Document doc = ui.Document;
@@ -62,13 +56,19 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
         if (view.IsTemplate || view is not ViewPlan && view is not ViewSection && view is not ViewDrafting)
             throw new InvalidOperationException(Translate("Rebar_InvalidView"));
         ShapeOptions options = ReadOptions(doc);
-        if (!Valid(settings, options)) throw new InvalidOperationException(Translate("Rebar_InvalidOptions"));
-        var line = (GraphicsStyle)doc.GetElement(RevitElementId.Create(FindType(options.Lines, settings.LineStyleId, settings.LineStyle)!.Id));
+        if (!RebarShapeValidator.IsValid(settings, options)) throw new InvalidOperationException(Translate("Rebar_InvalidOptions"));
+        var lineOption = RebarShapeValidator.FindType(options.Lines, settings.LineStyleId, settings.LineStyle)!;
+        var line = (GraphicsStyle)doc.GetElement(RevitElementId.Create(lineOption.Id));
         var textType = settings.AutoDimension
-            ? (TextNoteType)doc.GetElement(RevitElementId.Create(FindType(options.Texts, settings.TextTypeId, settings.TextType)!.Id)) : null;
+            ? (TextNoteType)doc.GetElement(RevitElementId.Create(RebarShapeValidator.FindType(options.Texts, settings.TextTypeId, settings.TextType)!.Id)) : null;
         var tagType = settings.AutoTag
-            ? RevitElementId.Create(FindType(options.Tags, settings.TagTypeId, settings.TagType)!.Id) : ElementId.InvalidElementId;
+            ? RevitElementId.Create(RebarShapeValidator.FindType(options.Tags, settings.TagTypeId, settings.TagType)!.Id) : ElementId.InvalidElementId;
         var reader = new RebarGeometryReader();
+        ILogManager log = LogManagerProvider.Current;
+        long viewId = view.Id.ToLong();
+        int placed = 0;
+        int failed = 0;
+        log.Info(LogFeatures.RebarShopDrawing, $"Rebar Shape: started placement in view {viewId}.");
         while (true)
         {
             Rebar rebar;
@@ -79,7 +79,12 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
                 rebar = (Rebar)doc.GetElement(reference);
                 point = PickPoint(ui, view);
             }
-            catch (Autodesk.Revit.Exceptions.OperationCanceledException) { return; }
+            catch (Autodesk.Revit.Exceptions.OperationCanceledException)
+            {
+                log.Info(LogFeatures.RebarShopDrawing,
+                    $"Rebar Shape: placement ended by user in view {viewId}. Placed: {placed}, failed: {failed}.");
+                return;
+            }
             try
             {
                 var drawing = reader.Read(rebar, settings.AutoDimension);
@@ -138,10 +143,14 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
                 if (tx.Commit() != TransactionStatus.Committed)
                     throw new InvalidOperationException(string.IsNullOrEmpty(failures.ErrorMessage) ?
                         Translate("Rebar_CommitFailed") : failures.ErrorMessage);
+                placed++;
+                log.Info(LogFeatures.RebarShopDrawing, $"Rebar Shape: placed rebar {rebar.Id.ToLong()} in view {viewId}.");
             }
             catch (Exception ex)
             {
-                LogManagerProvider.Current.Error("RebarShopDrawing", $"Rebar {rebar.Id.ToLong()}: shape placement failed.", ex);
+                failed++;
+                log.Error(LogFeatures.RebarShopDrawing,
+                    $"Rebar Shape: placement failed for rebar {rebar.Id.ToLong()} in view {viewId}.", ex);
                 TaskDialog.Show(Translate("Ribbon_RebarShape"), $"{rebar.Id.ToLong()}: {ex.Message}");
             }
         }
