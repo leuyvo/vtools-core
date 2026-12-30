@@ -25,49 +25,76 @@ public sealed class RebarImageViewModel : ViewModelBase
     public ObservableCollection<ImageRow> Rows { get; } = [];
     public System.ComponentModel.ICollectionView FilteredRows { get; }
     public IReadOnlyList<string> ParameterNames { get; private set; } = [];
+    public IReadOnlyList<string> ParameterColumns { get; private set; }
+    public int ParameterColumnCount => ParameterColumns.Count;
     public IReadOnlyList<HostCategory> Categories { get; private set; } = [];
     private string _folder = "";
-    public string Folder { get => _folder; set { if (SetProperty(ref _folder, value)) OnPropertyChanged(nameof(Preview)); } }
+    public string Folder { get => _folder; set { if (SetProperty(ref _folder, value)) RefreshPreview(); } }
     private string _search = "";
     public string Search { get => _search; set { if (SetProperty(ref _search, value)) FilteredRows.Refresh(); } }
+    private bool _errorsOnly;
+    public bool ErrorsOnly { get => _errorsOnly; set { if (SetProperty(ref _errorsOnly, value)) FilteredRows.Refresh(); } }
     private bool _ready;
     public bool Ready { get => _ready; private set => SetProperty(ref _ready, value); }
     private ImageRow? _selectedRow;
     public ImageRow? SelectedRow
     {
         get => _selectedRow;
-        set { if (SetProperty(ref _selectedRow, value)) OnPropertyChanged(nameof(Preview)); }
+        set { if (SetProperty(ref _selectedRow, value)) RefreshPreview(); }
     }
-    private string PreviewFile => SelectedRow == null ? "" : File.Exists(Path.Combine(Folder, SelectedRow.Id + ".png"))
-        ? Path.Combine(Folder, SelectedRow.Id + ".png") : SelectedRow.Source;
-    public BitmapImage? Preview
+    private string _previewFile = "";
+    public string PreviewName => Preview == null ? "" : Path.GetFileName(_previewFile);
+    public BitmapImage? Preview { get; private set; }
+    public bool EmphasizeApply { get; private set; }
+
+    private void RefreshPreview()
     {
-        get
+        string output = "";
+        if (SelectedRow != null && !string.IsNullOrWhiteSpace(Folder))
         {
-            if (!File.Exists(PreviewFile)) return null;
-            try
-            {
-                using var stream = File.OpenRead(PreviewFile);
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.StreamSource = stream;
-                bitmap.EndInit();
-                bitmap.Freeze();
-                return bitmap;
-            }
-            catch (IOException) { return null; }
-            catch (NotSupportedException) { return null; }
-            catch (FileFormatException) { return null; }
+            // The folder field can temporarily contain an incomplete path while it is edited.
+            try { output = Path.Combine(Folder, SelectedRow.Id + ".png"); }
+            catch (ArgumentException) { }
         }
+
+        bool hasOutput = File.Exists(output);
+        _previewFile = hasOutput ? output : SelectedRow?.Source ?? "";
+        Preview = ReadPreview(_previewFile);
+        bool stale = SelectedRow?.CreateFailed == true &&
+            string.Equals(output, SelectedRow.File, StringComparison.OrdinalIgnoreCase);
+        EmphasizeApply = hasOutput && Preview != null && !stale;
+        OnPropertyChanged(nameof(Preview));
+        OnPropertyChanged(nameof(PreviewName));
+        OnPropertyChanged(nameof(EmphasizeApply));
+    }
+
+    private static BitmapImage? ReadPreview(string path)
+    {
+        if (!File.Exists(path)) return null;
+        try
+        {
+            using var stream = File.OpenRead(path);
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.StreamSource = stream;
+            bitmap.EndInit();
+            bitmap.Freeze();
+            return bitmap;
+        }
+        catch (IOException) { return null; }
+        catch (UnauthorizedAccessException) { return null; }
+        catch (NotSupportedException) { return null; }
+        catch (FileFormatException) { return null; }
     }
     public RebarImageViewModel(IRebarImageGateway gateway, IRebarShopDrawingSettingsStore store)
     {
         _gateway = gateway;
         _store = store;
         Settings = store.Load<ImageSettings>();
+        ParameterColumns = Settings.GetParameterColumns();
         FilteredRows = CollectionViewSource.GetDefaultView(Rows);
-        FilteredRows.Filter = row => row is ImageRow item &&
+        FilteredRows.Filter = row => row is ImageRow item && (!ErrorsOnly || item.Error.Length > 0) &&
             (item.Id.ToString().Contains(Search) || item.Host.IndexOf(Search, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
                 item.Category.IndexOf(Search, StringComparison.CurrentCultureIgnoreCase) >= 0);
     }
@@ -92,34 +119,40 @@ public sealed class RebarImageViewModel : ViewModelBase
             }
 
             Folder = selection.Folder;
+            ErrorsOnly = false;
             ParameterNames = selection.ParameterNames;
             OnPropertyChanged(nameof(ParameterNames));
             ReplaceRows(selection.Rows);
         }
         finally { IsRunning = false; Ready = true; }
     }
-    public async Task AddParameterAsync(string? name)
+    public async Task ApplyParameterColumnsAsync(IReadOnlyList<string> columns)
     {
-        if (string.IsNullOrEmpty(name)) return;
-        var names = Settings.Parameters.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries).Select(n => n.Trim()).ToList();
-        if (!names.Contains(name)) names.Add(name);
-        Settings.Parameters = string.Join("; ", names);
-        OnPropertyChanged(nameof(Settings));
-        await RefreshAsync();
-    }
+        var names = columns.Where(name => !string.IsNullOrWhiteSpace(name)).Distinct(StringComparer.Ordinal).ToArray();
+        if (names.SequenceEqual(ParameterColumns, StringComparer.Ordinal)) return;
 
-    public async Task RefreshAsync()
-    {
-        if (Rows.Count == 0) return;
         Ready = false;
         IsRunning = true;
-        try { ReplaceRows(await _gateway.RefreshAsync(Rows.ToList(), Settings, Folder)); }
+        try
+        {
+            // Read the new snapshot before changing the configured columns so a failed read
+            // leaves the table, its values and the previous column order intact.
+            var refreshed = Rows.Count == 0 ? Array.Empty<ImageRow>()
+                : await _gateway.ReadParameterValuesAsync(Rows.ToList(), names);
+            Settings.ParameterColumns = names;
+            Settings.Parameters = string.Join("; ", names);
+            ParameterColumns = names;
+            ReplaceRows(refreshed);
+            OnPropertyChanged(nameof(ParameterColumns));
+            OnPropertyChanged(nameof(ParameterColumnCount));
+        }
         finally { IsRunning = false; Ready = true; }
     }
 
     public async Task RunAsync(ImageOperation operation)
     {
-        if (Rows.Count == 0)
+        var targets = ErrorsOnly ? FilteredRows.Cast<ImageRow>().ToList() : Rows.ToList();
+        if (targets.Count == 0)
         {
             Report.Info($"Rebar Image: skipped {operation} because the list is empty.");
             return;
@@ -132,9 +165,12 @@ public sealed class RebarImageViewModel : ViewModelBase
         {
             _store.Save(Settings);
             window.Show();
-            var result = await _gateway.RunAsync(operation, Rows.ToList(), Settings, Folder, new ImageProgress(progress));
+            var result = await _gateway.RunAsync(operation, targets, Settings, Folder, new ImageProgress(progress));
             if (!result.IsSuccess) throw new InvalidOperationException(result.ErrorMessage, result.Exception);
-            ReplaceRows(result.Result);
+            var updates = result.Result.ToDictionary(row => row.Id);
+            var merged = Rows.Select(row => updates.TryGetValue(row.Id, out var updated) ? updated : row).ToList();
+            if (ErrorsOnly && !merged.Any(row => row.Error.Length > 0)) ErrorsOnly = false;
+            ReplaceRows(merged);
         }
         finally { window.Close(); Report.Refresh(); IsRunning = false; Ready = true; }
     }
@@ -143,12 +179,12 @@ public sealed class RebarImageViewModel : ViewModelBase
         long? id = SelectedRow?.Id;
         Rows.Clear();
         foreach (ImageRow row in rows) Rows.Add(row);
-        SelectedRow = Rows.FirstOrDefault(r => r.Id == id) ?? Rows.FirstOrDefault();
-        OnPropertyChanged(nameof(Preview));
+        SelectedRow = FilteredRows.Cast<ImageRow>().FirstOrDefault(r => r.Id == id) ?? FilteredRows.Cast<ImageRow>().FirstOrDefault();
+        RefreshPreview();
     }
     public void OpenFile()
     {
-        if (File.Exists(PreviewFile)) Process.Start(new ProcessStartInfo("mspaint.exe", "\"" + PreviewFile + "\"") { UseShellExecute = true });
+        if (File.Exists(_previewFile)) Process.Start(new ProcessStartInfo("mspaint.exe", "\"" + _previewFile + "\"") { UseShellExecute = true });
     }
     public void Save() => _store.Save(Settings);
 

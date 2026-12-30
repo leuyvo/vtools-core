@@ -35,8 +35,30 @@ public static class RebarImageRenderer
             CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(new FontFamily("Arial"),
             FontStyles.Normal, FontWeights.Bold, FontStretches.Normal), settings.FontSize, Brushes.Black, 1);
         var texts = drawing.Dimensions.Select(d => Text(RebarLengthFormatter.Format(d, drawing, settings.Unit))).ToList();
-        var captions = drawing.Measures.Select(m =>
-            Text(m.Symbol + "=" + RebarLengthFormatter.FormatRange(m.MinFeet, m.MaxFeet, drawing, settings.Unit))).ToList();
+        var captions = new List<FormattedText>();
+        if (drawing.IsSpatial) captions.Add(Text("3D"));
+        foreach (var measure in drawing.Measures)
+        {
+            string Value(double value) => measure.Kind == MeasureKind.Degrees
+                ? value.ToString("0.##", CultureInfo.CurrentCulture) + "°"
+                : RebarLengthFormatter.FormatRange(value, value, drawing, settings.Unit);
+            string prefix = measure.Symbol + (measure.Kind switch
+            {
+                MeasureKind.ApproximateLength => "≈",
+                MeasureKind.RepeatedLength => "",
+                _ => "="
+            });
+            string low = Value(measure.Min), high = Value(measure.Max);
+            string range = low == high ? low : low + "–" + high;
+            if (measure.Kind == MeasureKind.RepeatedLength && low != high) range = "(" + range + ")";
+            var caption = Text(prefix + range);
+            if (caption.Width > settings.Width - 8 && low != high)
+            {
+                captions.Add(Text(prefix + low + "–"));
+                captions.Add(Text(high));
+            }
+            else captions.Add(caption);
+        }
         double plotHeight = settings.Height - captions.Sum(t => t.Height + 2);
         double marginX = Math.Max(settings.Thickness + 4, texts.Count == 0 ? 0 : texts.Max(t => t.Width) / 2 + settings.FontSize + settings.Thickness + 5);
         double marginY = captions.Count == 0 ? Math.Max(settings.Thickness + 4, settings.FontSize * 2 + 5) : settings.Thickness + 5;
@@ -95,7 +117,17 @@ public static class RebarImageRenderer
                 foreach (int step in new[] { 1, -1, 2, -2, 3, -3 })
                     candidates.Add(Label(middle + normal * (step * (settings.FontSize + settings.Thickness))));
                 Rect bounds = new(0, 0, settings.Width, settings.Height);
-                var fitting = candidates.Where(r => bounds.Contains(r) && !occupied.Any(o => o.IntersectsWith(r))).ToList();
+                bool Fits(Rect r) => bounds.Contains(r) && !occupied.Any(o => o.IntersectsWith(r));
+                var fitting = candidates.Where(Fits).ToList();
+                if (fitting.Count == 0 && c.Middle == null)
+                {
+                    foreach (double fraction in new[] { 0.25, 0.75 })
+                        foreach (int step in new[] { 1, -1, 2, -2 })
+                        {
+                            var label = Label(a + fraction * (b - a) + normal * (step * (settings.FontSize + settings.Thickness)));
+                            if (Fits(label)) fitting.Add(label);
+                        }
+                }
                 Rect chosen = fitting.FirstOrDefault(r => !lineBounds.Any(line => line.IntersectsWith(r)));
                 if (chosen.Width == 0) chosen = fitting.FirstOrDefault();
                 if (chosen.Width == 0)

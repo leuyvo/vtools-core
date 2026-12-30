@@ -13,16 +13,18 @@ Mỗi lần tạo thành công là một bước Undo. Nếu chọn thay thế h
 
 ## Rebar Image
 
+Mở [hướng dẫn Rebar Image](Help/index.html) hoặc bấm **Hướng dẫn** trong cửa sổ công cụ để xem thao tác và cách đọc kích thước trên ảnh.
+
 1. Chọn Rebar trực tiếp, chọn cấu kiện Host hoặc chọn các category Host trong danh sách rồi tải danh sách.
-2. Chọn đơn vị, kích thước ảnh tối đa, cỡ chữ, độ dày nét và các parameter cần đọc. Gõ tên parameter phân cách bằng dấu chấm phẩy hoặc chọn từ danh sách parameter đã tải.
-3. Chọn thư mục PNG riêng khi cần. Với dự án đã lưu cục bộ, mặc định là `Project Content/Rebar Images` cạnh file dự án.
-4. Nhấn **Tạo ảnh** để sinh file `<ElementId>.png`. Chọn dòng để xem preview, double-click ảnh để mở Paint.
+2. Mở **Cài đặt ảnh** để chọn đơn vị, kích thước ảnh tối đa, cỡ chữ và độ dày nét. Trên bảng thép, mở **Cột tham số** để tìm và chọn nhiều tham số, rồi bấm **Áp dụng**. Mỗi tham số thành một cột ở cuối bảng. Ô có dấu **—** khi thanh chưa có giá trị cho tham số đó.
+3. Với dự án cục bộ, ảnh mặc định nằm trong `Project Content/Rebar Images/<tên RVT không có đuôi>` cạnh dự án. Dùng **Duyệt** để chọn thư mục cũ nếu cần dùng lại PNG.
+4. Nhấn **Tạo PNG** để sinh file `<ElementId>.png`. Chọn dòng để xem ảnh, dùng các nút thu phóng hoặc **Mở PNG** để xem trong Paint. Bấm **Ẩn xem trước PNG** để dùng toàn bộ chiều rộng cho bảng.
 5. Nhấn **Gán ảnh** để import ảnh và gán vào parameter Image của Rebar.
 6. Dùng **Tải lại** và chọn thư mục ảnh khi cần cập nhật những Rebar đã có ảnh.
 
 Khi tắt ghi đè, công cụ sử dụng file PNG đã có cho Rebar chưa gán ảnh. Khi bật ghi đè hoặc tải lại, công cụ tạo ImageType mới trong transaction của Rebar đích để bảo toàn các tham chiếu ảnh cũ. Mỗi lô Apply/Reload thành công được gom thành một bước Undo. Kết quả PNG nằm trên hệ thống file.
 
-Danh sách hiển thị riêng trạng thái ảnh trong Revit và trạng thái file PNG.
+Khi tạo ảnh lỗi, chọn dòng hoặc trỏ chuột vào dòng để đọc chi tiết. Làm mới cùng đường dẫn giữ lỗi tạo ảnh. Chọn **Chỉ xử lý dòng lỗi đang hiện** để lọc và chạy lại các dòng lỗi khớp ô tìm kiếm. Khi tắt lựa chọn này, thao tác áp dụng cho cả danh sách. Nếu lần tạo trước thất bại khi đã có tệp cũ, bật **Ghi đè** và tạo lại trước khi gán.
 
 ## Nhật ký
 
@@ -35,7 +37,7 @@ Nhật ký được lưu theo ngày tại `%APPDATA%\Autodesk\Revit\Addins\<năm
 - Hai công cụ dùng chung snapshot tim thép, đoạn, hook và quy tắc làm tròn. Thanh đại diện là thanh có mặt đầu tiên trong set. Kích thước thay đổi được thể hiện theo Min–Max.
 - Cấu hình JSON được lưu theo phiên bản Revit qua `FolderConstants`. Cấu hình XML V2 cần nhập lại qua giao diện.
 - Xử lý Rebar đồng phẳng theo phạm vi mô tả tại [kế hoạch migration](MIGRATION_PLAN.md). Các trường hợp thiếu kích thước đáng tin cậy hoặc hình học không hỗ trợ sẽ báo lỗi theo Rebar.
-- Rebar Image còn hỗ trợ thép xoắn trụ, móc xoay đồng phẳng và một số thanh FreeForm có hình học phức tạp. Xem [quy ước D, H, P, L và 11 ca kiểm chứng](REBAR_IMAGE_CASES.md).
+- Rebar Image còn hỗ trợ thép xoắn trụ, móc xoay đồng phẳng và một số thanh FreeForm có hình học phức tạp. Xem [quy ước kích thước và các ca NK_XL1, VV994](REBAR_IMAGE_CASES.md).
 
 ## Kiểm tra triển khai
 

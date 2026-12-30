@@ -3012,6 +3012,11 @@ Stack Trace:
   <data name="Rebar_MissingElement" xml:space="preserve">
     <value>Rebar no longer exists.</value>
   </data>
+  <data name="Rebar_ErrorsOnly" xml:space="preserve"><value>Process visible errors only</value></data>
+  <data name="Rebar_GeometryStage" xml:space="preserve"><value>Geometry</value></data>
+  <data name="Rebar_RenderStage" xml:space="preserve"><value>PNG rendering</value></data>
+  <data name="Rebar_CreateFailed" xml:space="preserve"><value>Create failed</value></data>
+  <data name="Rebar_StalePng" xml:space="preserve"><value>An older PNG exists after Create failed. Enable Overwrite and retry Create. {0}</value></data>
   <data name="Rebar_MissingFile" xml:space="preserve">
     <value>PNG file is missing.</value>
   </data>
@@ -3123,4 +3128,102 @@ Stack Trace:
   <data name="Rebar_Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="Rebar_FileExists" xml:space="preserve"><value>PNG exists</value></data>
   <data name="Rebar_FileApplied" xml:space="preserve"><value>PNG applied</value></data>
+  <data name="Rebar_ImageHelp" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Rebar_ImageHelpMissing" xml:space="preserve">
+    <value>The Rebar Image guide is missing from the add-in folder. Expected file {0}</value>
+  </data>
+  <data name="Rebar_ImageHeading" xml:space="preserve">
+    <value>Rebar images</value>
+  </data>
+  <data name="Rebar_ImageLoadList" xml:space="preserve">
+    <value>Load list</value>
+  </data>
+  <data name="Rebar_ImageSettings" xml:space="preserve">
+    <value>Image settings</value>
+  </data>
+  <data name="Rebar_ImageAddParameter" xml:space="preserve">
+    <value>Add parameter</value>
+  </data>
+  <data name="Rebar_ImageCreate" xml:space="preserve">
+    <value>Create PNG</value>
+  </data>
+  <data name="Rebar_ImageBatchScope" xml:space="preserve">
+    <value>Actions use the loaded list or the visible errors only when that option is checked.</value>
+  </data>
+  <data name="Rebar_ImageList" xml:space="preserve">
+    <value>Rebar list</value>
+  </data>
+  <data name="Rebar_ImageVisibleRows" xml:space="preserve">
+    <value>Visible rows</value>
+  </data>
+  <data name="Rebar_ImageRowDetails" xml:space="preserve">
+    <value>Selected row details</value>
+  </data>
+  <data name="Rebar_ImageInRevit" xml:space="preserve">
+    <value>Image in Revit</value>
+  </data>
+  <data name="Rebar_ImageZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="Rebar_ImageZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Rebar_ImageFit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Rebar_ImagePreview" xml:space="preserve">
+    <value>PNG preview</value>
+  </data>
+  <data name="Rebar_ImageLegendTitle" xml:space="preserve">
+    <value>Reading dimensions</value>
+  </data>
+  <data name="Rebar_ImageLegendRadius" xml:space="preserve">
+    <value>Radius</value>
+  </data>
+  <data name="Rebar_ImageLegendSweep" xml:space="preserve">
+    <value>Arc sweep</value>
+  </data>
+  <data name="Rebar_ImageLegendChord" xml:space="preserve">
+    <value>Chord length</value>
+  </data>
+  <data name="Rebar_ImageLegendRise" xml:space="preserve">
+    <value>Rise</value>
+  </data>
+  <data name="Rebar_ImageLegendLength" xml:space="preserve">
+    <value>Full bar length</value>
+  </data>
+  <data name="Rebar_ImageLegendLocalRadii" xml:space="preserve">
+    <value>Local radius range</value>
+  </data>
+  <data name="Rebar_ImageLegendRange" xml:space="preserve">
+    <value>A range shows the minimum and maximum for that dimension across the bar set.</value>
+  </data>
+  <data name="Rebar_ImageLegendLink" xml:space="preserve">
+    <value>See notation and examples</value>
+  </data>
+  <data name="Rebar_ImageNoPreview" xml:space="preserve">
+    <value>No preview available. Check the PNG status or create the file first.</value>
+  </data>
+  <data name="Rebar_ImageChooseRow" xml:space="preserve">
+    <value>Select a row to preview its image.</value>
+  </data>
+  <data name="Rebar_ImageOpenPng" xml:space="preserve">
+    <value>Open PNG</value>
+  </data>
+  <data name="Rebar_ImageFont" xml:space="preserve"><value>Font</value></data>
+  <data name="Rebar_ImageLine" xml:space="preserve"><value>Line</value></data>
+  <data name="Rebar_ColumnsTitle" xml:space="preserve"><value>Parameter columns</value></data>
+  <data name="Rebar_ColumnsDescription" xml:space="preserve"><value>Each selected parameter adds one column at the end of the rebar list.</value></data>
+  <data name="Rebar_ColumnsAvailable" xml:space="preserve"><value>Available parameters</value></data>
+  <data name="Rebar_ColumnsSearch" xml:space="preserve"><value>Search by parameter name</value></data>
+  <data name="Rebar_ColumnsOrder" xml:space="preserve"><value>Column order at the end of the table</value></data>
+  <data name="Rebar_ColumnsAppendHint" xml:space="preserve"><value>New selections follow the parameters already selected.</value></data>
+  <data name="Rebar_ColumnsLoadRebar" xml:space="preserve"><value>Load a rebar list to see available parameters.</value></data>
+  <data name="Rebar_ColumnsNoMatches" xml:space="preserve"><value>No matching parameters.</value></data>
+  <data name="Rebar_ColumnsNoneSelected" xml:space="preserve"><value>No parameters selected.</value></data>
+  <data name="Rebar_ColumnsCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Rebar_HidePngPreview" xml:space="preserve"><value>Hide PNG preview</value></data>
+  <data name="Rebar_ShowPngPreview" xml:space="preserve"><value>Show PNG preview</value></data>
 </root>

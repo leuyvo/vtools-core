@@ -1,103 +1,487 @@
 <Window x:Class="VToolsV4.RebarShopDrawing.Views.RebarImageView"
- xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:VToolsV4.Core"
- Background="{DynamicResource BackgroundBrush}" Title="{core:Localize Ribbon_RebarImage}" Width="1100" Height="680" MinWidth="850" MinHeight="500" WindowStartupLocation="CenterScreen"
- FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
- <Window.Resources>
-  <ResourceDictionary>
-   <ResourceDictionary.MergedDictionaries>
-    <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
-   </ResourceDictionary.MergedDictionaries>
-   <SolidColorBrush x:Key="FieldBorderBrush" Color="#B8BEC6"/>
-   <Style x:Key="RebarTextField" TargetType="TextBox" BasedOn="{StaticResource PrimaryTextBox}">
-    <Setter Property="MinHeight" Value="32"/>
-    <Setter Property="Padding" Value="9,0"/>
-    <Setter Property="BorderBrush" Value="{StaticResource FieldBorderBrush}"/>
-    <Style.Triggers>
-     <Trigger Property="IsKeyboardFocusWithin" Value="True">
-      <Setter Property="BorderBrush" Value="{StaticResource PrimaryDarkBrush}"/>
-     </Trigger>
-    </Style.Triggers>
-   </Style>
-   <Style x:Key="RebarNumberField" TargetType="TextBox" BasedOn="{StaticResource RebarTextField}">
-    <Setter Property="Width" Value="60"/>
-    <Setter Property="TextAlignment" Value="Right"/>
-    <Setter Property="Margin" Value="4,0,12,0"/>
-   </Style>
-   <Style x:Key="RebarChoiceField" TargetType="ComboBox" BasedOn="{StaticResource OutlinedComboBox}">
-    <Setter Property="Padding" Value="9,0"/>
-    <Setter Property="BorderBrush" Value="{StaticResource FieldBorderBrush}"/>
-    <Setter Property="ItemContainerStyle">
-     <Setter.Value>
-      <Style TargetType="ComboBoxItem">
-       <Setter Property="Padding" Value="9,5"/>
-      </Style>
-     </Setter.Value>
-    </Setter>
-   </Style>
-  </ResourceDictionary>
- </Window.Resources>
- <DockPanel Margin="12" IsEnabled="{Binding Ready}">
-  <StackPanel DockPanel.Dock="Top">
-   <TextBlock Style="{StaticResource WindowHeaderText}" Text="{core:Localize Ribbon_RebarImage}"/>
-   <WrapPanel Margin="0,8">
-    <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_SelectRebar}" Click="SelectRebar" Padding="8,4" Margin="0,0,6,0"/>
-    <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_SelectHost}" Click="SelectHost" Padding="8,4" Margin="0,0,6,0"/>
-    <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_SelectCategory}" Click="SelectCategory" Padding="8,4" Margin="0,0,6,0"/>
-    <CheckBox Content="{core:Localize Rebar_Skip}" IsChecked="{Binding Settings.SkipAssigned}" VerticalAlignment="Center" Margin="8,0"/>
-    <CheckBox Content="{core:Localize Rebar_Overwrite}" IsChecked="{Binding Settings.Overwrite}" VerticalAlignment="Center"/>
-   </WrapPanel>
-   <ListBox x:Name="CategoryList" ItemsSource="{Binding Categories}" DisplayMemberPath="Name" SelectionMode="Multiple" Height="70"/>
-   <DockPanel Margin="0,8">
-    <Button Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Content="{core:Localize Rebar_Refresh}" Click="RefreshParameters" Padding="8,4" Margin="4,0,0,0"/>
-    <ComboBox Style="{StaticResource RebarChoiceField}" DockPanel.Dock="Right" x:Name="ParameterPicker" Width="160" ItemsSource="{Binding ParameterNames}" SelectionChanged="AddParameter" Margin="4,0,0,0"/>
-    <TextBlock DockPanel.Dock="Left" Text="{core:Localize Rebar_Parameters}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-    <TextBox Style="{StaticResource RebarTextField}" Text="{Binding Settings.Parameters, UpdateSourceTrigger=PropertyChanged}"/>
-   </DockPanel>
-   <DockPanel Margin="0,0,0,8">
-    <Button Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Content="{core:Localize Rebar_Browse}" Click="Browse" Padding="8,4" Margin="6,0,0,0"/>
-    <TextBlock DockPanel.Dock="Left" Text="{core:Localize Rebar_Folder}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-    <TextBox Style="{StaticResource RebarTextField}" Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"/>
-   </DockPanel>
-   <WrapPanel Margin="0,0,0,8">
-    <TextBlock Text="{core:Localize Rebar_Width}" VerticalAlignment="Center"/>
-    <TextBox Style="{StaticResource RebarNumberField}" Text="{Binding Settings.Width, UpdateSourceTrigger=PropertyChanged}"/>
-    <TextBlock Text="{core:Localize Rebar_Height}" VerticalAlignment="Center"/>
-    <TextBox Style="{StaticResource RebarNumberField}" Text="{Binding Settings.Height, UpdateSourceTrigger=PropertyChanged}"/>
-    <TextBlock Text="{core:Localize Rebar_FontSize}" VerticalAlignment="Center"/>
-    <TextBox Style="{StaticResource RebarNumberField}" Text="{Binding Settings.FontSize, UpdateSourceTrigger=PropertyChanged}"/>
-    <TextBlock Text="{core:Localize Rebar_Thickness}" VerticalAlignment="Center"/>
-    <TextBox Style="{StaticResource RebarNumberField}" Text="{Binding Settings.Thickness, UpdateSourceTrigger=PropertyChanged}"/>
-    <TextBlock Text="{core:Localize Rebar_Unit}" VerticalAlignment="Center"/>
-    <ComboBox Style="{StaticResource RebarChoiceField}" ItemsSource="{Binding Units}" SelectedItem="{Binding Settings.Unit}" Width="76" Margin="4,0"/>
-   </WrapPanel>
-   <DockPanel Margin="0,0,0,8">
-    <TextBlock DockPanel.Dock="Left" Text="{core:Localize Rebar_Search}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-    <TextBox Style="{StaticResource RebarTextField}" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/>
-   </DockPanel>
-  </StackPanel>
-  <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0,8,0,0">
-   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Formwork_ReportOpenLog}" Command="{Binding Report.OpenLogFileCommand}" Margin="4"/>
-   <Button Style="{StaticResource PrimaryButton}" Content="{core:Localize Rebar_CreateImages}" Click="CreateImages" Padding="14,6" Margin="4"/>
-   <Button Style="{StaticResource PrimaryButton}" Content="{core:Localize Rebar_Apply}" Click="Apply" Padding="14,6" Margin="4"/>
-   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_Reload}" Click="Reload" Padding="14,6" Margin="4"/>
-  </WrapPanel>
-  <Grid>
-   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="230"/></Grid.ColumnDefinitions>
-   <DataGrid ItemsSource="{Binding FilteredRows}" SelectedItem="{Binding SelectedRow}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
-    <DataGrid.Columns>
-     <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
-     <DataGridTextColumn Header="{core:Localize Rebar_Host}" Binding="{Binding Host}" Width="*"/>
-     <DataGridTextColumn Header="{core:Localize Rebar_Category}" Binding="{Binding Category}" Width="*"/>
-     <DataGridTextColumn Header="{core:Localize Rebar_ParameterValues}" Binding="{Binding Parameters}" Width="*"/>
-     <DataGridTextColumn Header="{core:Localize Rebar_Status}" Binding="{Binding Status}" Width="*"/>
-     <DataGridTextColumn Header="PNG" Binding="{Binding FileStatus}" Width="*"/>
-     <DataGridTextColumn Header="{core:Localize Rebar_Error}" Binding="{Binding Error}" Width="*"/>
-    </DataGrid.Columns>
-   </DataGrid>
-   <Border Grid.Column="1" Margin="8,0,0,0" BorderBrush="#CCCCCC" BorderThickness="1" Background="White">
-    <Image Source="{Binding Preview}" Stretch="Uniform" MouseDown="PreviewClick"/>
-   </Border>
-  </Grid>
- </DockPanel>
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize Ribbon_RebarImage}" Icon="/VToolsCore;component/VTools_32x32.ico"
+        Background="{DynamicResource BackgroundBrush}" Foreground="{DynamicResource PrimaryTextBrush}"
+        Width="1320" Height="730" MinWidth="850" MinHeight="630" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="FieldBorderBrush" Color="#B8BEC6"/>
+            <Style x:Key="RebarFocus" TargetType="Control">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle Stroke="{DynamicResource PrimaryTextBrush}" StrokeThickness="2" StrokeDashArray="2 1"
+                                       RadiusX="3" RadiusY="3"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="RebarButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource RebarFocus}"/>
+                <Setter Property="Margin" Value="0"/>
+            </Style>
+            <Style x:Key="RebarCreateButton" TargetType="Button" BasedOn="{StaticResource RebarButton}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding EmphasizeApply}" Value="False">
+                        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="RebarApplyButton" TargetType="Button" BasedOn="{StaticResource RebarButton}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding EmphasizeApply}" Value="True">
+                        <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="RebarTextField" TargetType="TextBox" BasedOn="{StaticResource PrimaryTextBox}">
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="Padding" Value="8,3"/>
+                <Setter Property="BorderBrush" Value="{StaticResource FieldBorderBrush}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                        <Setter Property="BorderBrush" Value="{StaticResource PrimaryTextBrush}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="RebarNumberField" TargetType="TextBox" BasedOn="{StaticResource RebarTextField}">
+                <Setter Property="Width" Value="60"/>
+                <Setter Property="TextAlignment" Value="Right"/>
+            </Style>
+            <Style x:Key="RebarChoiceField" TargetType="ComboBox" BasedOn="{StaticResource OutlinedComboBox}">
+                <Setter Property="BorderBrush" Value="{StaticResource FieldBorderBrush}"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource RebarFocus}"/>
+            </Style>
+            <Style x:Key="RebarPanel" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource DividerBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="4"/>
+            </Style>
+            <Style x:Key="RebarPanelTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="RebarCellText" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="6,0"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            </Style>
+            <DataTemplate x:Key="RebarParameterHeader">
+                <TextBlock Text="{Binding}" ToolTip="{Binding}" TextTrimming="CharacterEllipsis"/>
+            </DataTemplate>
+            <Style x:Key="RebarLegendTerm" TargetType="Run">
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <DockPanel IsEnabled="{Binding Ready}" Background="{StaticResource BackgroundBrush}">
+        <DockPanel DockPanel.Dock="Top" Margin="14,10,14,8" LastChildFill="True">
+            <Button DockPanel.Dock="Right" Style="{StaticResource RebarButton}" VerticalAlignment="Center"
+                    Content="{core:Localize Rebar_ImageHelp}" Click="OpenHelp" Margin="8,0,0,0"/>
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Style="{StaticResource WindowHeaderText}" Margin="0,4,12,4"
+                           Text="{core:Localize Rebar_ImageHeading}"/>
+                <Button Style="{StaticResource RebarButton}" Content="{core:Localize Rebar_SelectRebar}"
+                        Click="SelectRebar" Margin="0,0,6,4"/>
+                <Button Style="{StaticResource RebarButton}" Content="{core:Localize Rebar_SelectHost}"
+                        Click="SelectHost" Margin="0,0,6,4"/>
+                <Grid Margin="0,0,0,4">
+                    <ToggleButton x:Name="CategoryToggle" MinHeight="36" Padding="10,4"
+                                  Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource PrimaryBrush}"
+                                  Foreground="{StaticResource PrimaryTextBrush}" FontWeight="SemiBold"
+                                  FocusVisualStyle="{StaticResource RebarFocus}" Content="{core:Localize Rebar_SelectCategory}">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="CategoryBorder" Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4"
+                                        Padding="{TemplateBinding Padding}">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <ContentPresenter RecognizesAccessKey="True"/>
+                                        <TextBlock Text="▾" Margin="6,0,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="CategoryBorder" Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="CategoryBorder" Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter TargetName="CategoryBorder" Property="Opacity" Value="0.6"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                    <Popup x:Name="CategoryPopup" PlacementTarget="{Binding ElementName=CategoryToggle}" Placement="Bottom"
+                           IsOpen="{Binding IsChecked, ElementName=CategoryToggle, Mode=TwoWay}" StaysOpen="False"
+                           Opened="CategoryPopupOpened">
+                        <Border Background="{StaticResource BackgroundBrush}" BorderBrush="{StaticResource FieldBorderBrush}"
+                                BorderThickness="1" Padding="10" MinWidth="260" PreviewKeyDown="CategoryPopupKeyDown">
+                            <StackPanel>
+                                <ListBox x:Name="CategoryList" ItemsSource="{Binding Categories}" DisplayMemberPath="Name"
+                                         SelectionMode="Multiple" MinHeight="60" MaxHeight="190"
+                                         AutomationProperties.Name="{core:Localize Rebar_Category}"/>
+                                <Button Style="{StaticResource RebarButton}" Click="SelectCategory" Margin="0,8,0,0"
+                                        Content="{core:Localize Rebar_ImageLoadList}"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </WrapPanel>
+        </DockPanel>
+
+        <Border DockPanel.Dock="Top" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1">
+            <Expander x:Name="ImageSettingsPanel" Padding="14,6" AutomationProperties.Name="{core:Localize Rebar_ImageSettings}">
+                <Expander.Header>
+                    <WrapPanel>
+                        <TextBlock Text="{core:Localize Rebar_ImageSettings}" FontWeight="SemiBold" Margin="0,0,14,0"/>
+                        <TextBlock>
+                            <Run Text="{Binding Settings.Width, Mode=OneWay}"/><Run Text=" × "/><Run Text="{Binding Settings.Height, Mode=OneWay}"/>
+                            <Run Text=" px  ·  "/><Run Text="{Binding Settings.Unit, Mode=OneWay}"/><Run Text="  ·  "/>
+                            <Run Text="{core:Localize Rebar_ImageFont}"/><Run Text=" "/><Run Text="{Binding Settings.FontSize, Mode=OneWay}"/><Run Text=" px"/>
+                            <Run Text="  ·  "/><Run Text="{core:Localize Rebar_ImageLine}"/><Run Text=" "/><Run Text="{Binding Settings.Thickness, Mode=OneWay}"/><Run Text=" px"/>
+                        </TextBlock>
+                    </WrapPanel>
+                </Expander.Header>
+                <StackPanel Margin="14,0,14,8">
+                    <DockPanel Margin="0,0,0,6">
+                        <Label DockPanel.Dock="Left" Target="{Binding ElementName=FolderField}" Content="{core:Localize Rebar_Folder}"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource RebarButton}" Margin="6,0,0,0"
+                                Content="{core:Localize Rebar_Browse}" Click="Browse"/>
+                        <TextBox x:Name="FolderField" Style="{StaticResource RebarTextField}"
+                                 Text="{Binding Folder, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                    <WrapPanel Margin="0,0,0,6">
+                        <Label Target="{Binding ElementName=WidthField}" Content="{core:Localize Rebar_Width}"/>
+                        <TextBox x:Name="WidthField" Style="{StaticResource RebarNumberField}" Text="{Binding Settings.Width, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Label Target="{Binding ElementName=HeightField}" Content="{core:Localize Rebar_Height}"/>
+                        <TextBox x:Name="HeightField" Style="{StaticResource RebarNumberField}" Text="{Binding Settings.Height, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Label Target="{Binding ElementName=FontField}" Content="{core:Localize Rebar_FontSize}"/>
+                        <TextBox x:Name="FontField" Style="{StaticResource RebarNumberField}" Text="{Binding Settings.FontSize, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Label Target="{Binding ElementName=LineField}" Content="{core:Localize Rebar_Thickness}"/>
+                        <TextBox x:Name="LineField" Style="{StaticResource RebarNumberField}" Text="{Binding Settings.Thickness, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Label Target="{Binding ElementName=UnitField}" Content="{core:Localize Rebar_Unit}"/>
+                        <ComboBox x:Name="UnitField" Style="{StaticResource RebarChoiceField}" ItemsSource="{Binding Units}"
+                                  SelectedItem="{Binding Settings.Unit}" MinWidth="72"/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <CheckBox Content="{core:Localize Rebar_Skip}" IsChecked="{Binding Settings.SkipAssigned}" Margin="0,0,14,0"/>
+                        <CheckBox Content="{core:Localize Rebar_Overwrite}" IsChecked="{Binding Settings.Overwrite}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Expander>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource BackgroundBrush}"
+                BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="14,10">
+            <DockPanel>
+                <Button DockPanel.Dock="Left" Style="{StaticResource RebarButton}" Content="{core:Localize Formwork_ReportOpenLog}"
+                        Command="{Binding Report.OpenLogFileCommand}" Margin="0,0,10,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="CreateButton" Style="{StaticResource RebarCreateButton}" Content="{core:Localize Rebar_ImageCreate}" Click="CreateImages"/>
+                    <Button Style="{StaticResource RebarButton}" Content="{core:Localize Rebar_Reload}" Click="Reload" Margin="6,0"/>
+                    <Button x:Name="ApplyButton" Style="{StaticResource RebarApplyButton}" Content="{core:Localize Rebar_Apply}" Click="Apply"/>
+                </StackPanel>
+                <TextBlock Text="{core:Localize Rebar_ImageBatchScope}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Background="{StaticResource DisabledBackgroundBrush}" Margin="0">
+            <Grid Margin="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="64*" MinWidth="415"/>
+                    <ColumnDefinition x:Name="PreviewDivider" Width="12"/>
+                    <ColumnDefinition x:Name="PreviewColumn" Width="36*" MinWidth="320"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource RebarPanel}">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top" Margin="12,9,12,9">
+                            <DockPanel Margin="0,0,0,7">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button x:Name="ColumnsButton" Style="{StaticResource RebarButton}" Click="ChooseColumns"
+                                            Height="32" Padding="8,3" AutomationProperties.Name="{core:Localize Rebar_ColumnsTitle}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{core:Localize Rebar_ColumnsTitle}" VerticalAlignment="Center"/>
+                                            <Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="3"
+                                                    Margin="6,0,0,0" Padding="5,1">
+                                                <TextBlock Text="{Binding ParameterColumnCount}"/>
+                                            </Border>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button x:Name="PreviewToggle" Click="TogglePreview" Height="32" Margin="6,0,0,0" Padding="8,3">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource RebarButton}">
+                                                <Setter Property="Content" Value="{core:Localize Rebar_HidePngPreview}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Visibility, ElementName=PreviewPane}" Value="Collapsed">
+                                                        <Setter Property="Content" Value="{core:Localize Rebar_ShowPngPreview}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource RebarPanelTitle}" Text="{core:Localize Rebar_ImageList}"
+                                           TextWrapping="Wrap" Margin="0,0,8,0"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <CheckBox DockPanel.Dock="Right" Content="{core:Localize Rebar_ErrorsOnly}"
+                                          IsChecked="{Binding ErrorsOnly}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                <Label DockPanel.Dock="Left" Target="{Binding ElementName=SearchField}" Content="{core:Localize Rebar_Search}"/>
+                                <TextBox x:Name="SearchField" Style="{StaticResource RebarTextField}"
+                                         Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DockPanel>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Margin="12,7">
+                            <TextBlock FontSize="12" Foreground="{StaticResource SecondaryTextBrush}">
+                                <Run Text="{core:Localize Rebar_ImageVisibleRows}"/><Run Text=" "/><Run Text="{Binding Items.Count, ElementName=RebarGrid, Mode=OneWay}"/>
+                                <Run Text=" / "/><Run Text="{Binding Rows.Count, Mode=OneWay}"/>
+                            </TextBlock>
+                            <ScrollViewer MaxHeight="42" VerticalScrollBarVisibility="Auto" Padding="0,4,0,0">
+                                <TextBlock Text="{Binding SelectedRow.Error}" TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                            <Setter Property="FontWeight" Value="SemiBold"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedRow.Error, FallbackValue=''}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </ScrollViewer>
+                            <Expander Header="{core:Localize Rebar_ImageRowDetails}" Padding="0,2">
+                                <ScrollViewer MaxHeight="52" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel Margin="6,2">
+                                        <TextBlock Text="{Binding SelectedRow.Category}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding SelectedRow.Status}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Expander>
+                        </StackPanel>
+                        <DataGrid x:Name="RebarGrid" AutomationProperties.Name="{core:Localize Rebar_ImageList}"
+                                  ItemsSource="{Binding FilteredRows}" SelectedItem="{Binding SelectedRow}" AutoGenerateColumns="False"
+                                  IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" SelectionUnit="FullRow"
+                                  BorderThickness="0" Background="{StaticResource BackgroundBrush}" RowHeaderWidth="0"
+                                  RowHeight="34" ColumnHeaderHeight="32" GridLinesVisibility="Horizontal"
+                                  HorizontalGridLinesBrush="{StaticResource DividerBrush}" EnableRowVirtualization="True"
+                                  EnableColumnVirtualization="True" FrozenColumnCount="1" CanUserReorderColumns="False"
+                                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                  VirtualizingPanel.VirtualizationMode="Recycling">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="6,0"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Setter Property="ToolTip" Value="{Binding Error}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Error}" Value=""><Setter Property="ToolTip" Value="{x:Null}"/></DataTrigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+                            <DataGrid.CellStyle>
+                                <Style TargetType="DataGridCell">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                            <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryLightBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryTextBrush}"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.CellStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="86" ElementStyle="{StaticResource RebarCellText}"/>
+                                <DataGridTextColumn Header="{core:Localize Rebar_Host}" Binding="{Binding Host}" Width="1.1*" MinWidth="64" ElementStyle="{StaticResource RebarCellText}"/>
+                                <DataGridTemplateColumn Header="PNG" Width="1*" MinWidth="86" SortMemberPath="FileStatus">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="3" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                    Margin="5,0" Padding="4,1">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{StaticResource DisabledBackgroundBrush}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding PngExists}" Value="False">
+                                                                <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding CreateFailed}" Value="True">
+                                                                <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock Text="{Binding FileStatus}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FileStatus}"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="{core:Localize Rebar_ImageInRevit}" Width="1*" MinWidth="100" SortMemberPath="Assigned">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource RebarCellText}">
+                                                        <Setter Property="Text" Value="{core:Localize Rebar_Unassigned}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Assigned}" Value="True">
+                                                                <Setter Property="Text" Value="{core:Localize Rebar_Assigned}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+
+                <Border x:Name="PreviewPane" Grid.Column="2" Style="{StaticResource RebarPanel}" SizeChanged="PreviewPaneResized">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,0,1" Padding="10,8">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Preview}" Value="{x:Null}">
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    <Button x:Name="ZoomOutButton" Style="{StaticResource RebarButton}" MinWidth="30" Height="32" Padding="6,3"
+                                            Content="−" Click="ZoomOut" ToolTip="{core:Localize Rebar_ImageZoomOut}"
+                                            AutomationProperties.Name="{core:Localize Rebar_ImageZoomOut}"/>
+                                    <Button x:Name="FitButton" Style="{StaticResource RebarButton}" MinWidth="48" Height="32" Padding="6,3" Margin="4,0"
+                                            Content="{core:Localize Rebar_ImageFit}" Click="FitPreview"/>
+                                    <Button x:Name="ZoomInButton" Style="{StaticResource RebarButton}" MinWidth="30" Height="32" Padding="6,3"
+                                            Content="+" Click="ZoomIn" ToolTip="{core:Localize Rebar_ImageZoomIn}"
+                                            AutomationProperties.Name="{core:Localize Rebar_ImageZoomIn}"/>
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource RebarPanelTitle}" Text="{core:Localize Rebar_ImagePreview}"/>
+                                    <TextBlock Text="{Binding PreviewName}" Foreground="{StaticResource SecondaryTextBrush}"
+                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding PreviewName}"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border DockPanel.Dock="Bottom" Background="{StaticResource SurfaceBrush}"
+                                BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,1,0,0" Padding="10,8">
+                            <ScrollViewer x:Name="LegendScroll" VerticalScrollBarVisibility="Auto"
+                                          AutomationProperties.Name="{core:Localize Rebar_ImageLegendTitle}">
+                            <StackPanel>
+                                <TextBlock Text="{core:Localize Rebar_ImageLegendTitle}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,4,0">
+                                        <TextBlock TextWrapping="Wrap"><Run Style="{StaticResource RebarLegendTerm}" Text="R "/><Run Text="{core:Localize Rebar_ImageLegendRadius}"/></TextBlock>
+                                        <TextBlock TextWrapping="Wrap"><Run Style="{StaticResource RebarLegendTerm}" Text="C "/><Run Text="{core:Localize Rebar_ImageLegendChord}"/></TextBlock>
+                                        <TextBlock TextWrapping="Wrap"><Run Style="{StaticResource RebarLegendTerm}" Text="L "/><Run Text="{core:Localize Rebar_ImageLegendLength}"/></TextBlock>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock TextWrapping="Wrap"><Run Style="{StaticResource RebarLegendTerm}" Text="θ "/><Run Text="{core:Localize Rebar_ImageLegendSweep}"/></TextBlock>
+                                        <TextBlock TextWrapping="Wrap"><Run Style="{StaticResource RebarLegendTerm}" Text="f "/><Run Text="{core:Localize Rebar_ImageLegendRise}"/></TextBlock>
+                                        <TextBlock TextWrapping="Wrap"><Run Style="{StaticResource RebarLegendTerm}" Text="Rloc "/><Run Text="{core:Localize Rebar_ImageLegendLocalRadii}"/></TextBlock>
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{core:Localize Rebar_ImageLegendRange}" TextWrapping="Wrap" Margin="0,5,0,3"/>
+                                <WrapPanel>
+                                    <TextBlock Margin="0,0,10,0">
+                                        <Hyperlink Click="OpenHelp" Foreground="{StaticResource PrimaryTextBrush}">
+                                            <Run Text="{core:Localize Rebar_ImageLegendLink}"/>
+                                        </Hyperlink>
+                                    </TextBlock>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Preview}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                        <Hyperlink Click="OpenPreviewFile" Foreground="{StaticResource PrimaryTextBrush}">
+                                            <Run Text="{core:Localize Rebar_ImageOpenPng}"/>
+                                        </Hyperlink>
+                                    </TextBlock>
+                                </WrapPanel>
+                            </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                        <Grid x:Name="PreviewViewport" Margin="10,8">
+                            <ScrollViewer x:Name="PreviewScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                                          AutomationProperties.Name="{core:Localize Rebar_ImagePreview}">
+                                <ScrollViewer.Style>
+                                    <Style TargetType="ScrollViewer">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Preview}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ScrollViewer.Style>
+                                <Viewbox Width="{Binding ActualWidth, ElementName=PreviewViewport}" Height="{Binding ActualHeight, ElementName=PreviewViewport}"
+                                         Stretch="Uniform">
+                                    <Viewbox.LayoutTransform>
+                                        <ScaleTransform x:Name="PreviewScale" ScaleX="1" ScaleY="1"/>
+                                    </Viewbox.LayoutTransform>
+                                    <Image Source="{Binding Preview, NotifyOnTargetUpdated=True}" TargetUpdated="PreviewUpdated"
+                                           MouseDown="PreviewClick" AutomationProperties.Name="{Binding PreviewName}"/>
+                                </Viewbox>
+                            </ScrollViewer>
+                            <TextBlock TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Preview}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Text" Value="{core:Localize Rebar_ImageNoPreview}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding SelectedRow}" Value="{x:Null}">
+                                                <Setter Property="Text" Value="{core:Localize Rebar_ImageChooseRow}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
 </Window>

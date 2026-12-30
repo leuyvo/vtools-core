@@ -36,18 +36,23 @@ public sealed class RebarGeometryReader
         if (forImage && !freeForm && definition is RebarShapeDefinitionByArc { Type: RebarShapeDefinitionByArcType.Spiral })
             return RebarImageProjection.Spiral(rebar, full);
         var drawable = full.SelectMany(SplitFullArc).ToList();
+        // Long free-form chains often encode one curved body as dozens of short edges.
+        bool singleSegmentFreeForm = forImage && freeForm && main.Count > 1 &&
+            definition is RebarShapeDefinitionBySegments { NumberOfSegments: 1 };
+        if (forImage && main.All(c => c is Arc))
+            return RebarImageProjection.Curved(rebar, drawable, main.SelectMany(SplitFullArc).ToList(), positions);
+        if (singleSegmentFreeForm && main.Count >= 6)
+            return RebarImageProjection.Curved(rebar, drawable, main, positions);
         XYZ origin = drawable[0].GetEndPoint(0);
         Curve first = main[0];
         XYZ x = first.ComputeDerivatives(0, first.IsBound).BasisX.Normalize();
         XYZ normal = freeForm ? CurveNormal(drawable, origin, x) : rebar.GetShapeDrivenAccessor().Normal.Normalize();
-        bool singleSegmentFreeForm = forImage && freeForm && main.Count > 1 &&
-            definition is RebarShapeDefinitionBySegments { NumberOfSegments: 1 };
         bool straightBody = forImage && !freeForm && main.Count == 1 && first is Line;
         bool OutsidePlane(XYZ point) => Math.Abs((point - origin).DotProduct(normal)) > PlaneToleranceFeet;
         if ((singleSegmentFreeForm || straightBody) && drawable.SelectMany(c => c.Tessellate()).Any(OutsidePlane))
         {
             if (singleSegmentFreeForm)
-                return RebarImageProjection.FreeForm(rebar, full, main, positions);
+                return RebarImageProjection.Curved(rebar, drawable, main, positions);
             // Equal hook rotations can tilt the entire bar away from the shape's reference plane.
             normal = CurveNormal(drawable, origin, x);
         }
@@ -111,7 +116,7 @@ public sealed class RebarGeometryReader
                 if (all.Any(c => c.Count != main.Count || c.Where((curve, i) => curve.GetType() != main[i].GetType()).Any()))
                 {
                     if (singleSegmentFreeForm)
-                        return RebarImageProjection.FreeForm(rebar, full, main, positions);
+                        return RebarImageProjection.Curved(rebar, drawable, main, positions);
                     throw new InvalidOperationException(Translate("Rebar_NoDimension", id, 0));
                 }
                 for (int i = 0; i < main.Count; i++)

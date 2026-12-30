@@ -43,30 +43,43 @@ internal static class RebarImageProjection
         });
     }
 
-    public static RebarDrawing FreeForm(Rebar rebar, IList<Curve> curves, IList<Curve> main, int[] positions)
+    public static RebarDrawing Curved(Rebar rebar, IList<Curve> curves, IList<Curve> main, int[] positions)
     {
-        var line = main.OfType<Line>().OrderByDescending(c => c.Length).FirstOrDefault();
-        if (line == null || curves.Any(c => c is not Line && c is not Arc))
+        if (curves.Any(c => c is not Line && c is not Arc))
             throw new InvalidOperationException(Translate("Rebar_NoGeometry", rebar.Id.ToLong()));
 
-        XYZ x = line.Direction;
-        XYZ origin = line.GetEndPoint(0);
-        // Use the body of the bar to orient the view, then tilt it to expose out-of-plane hooks.
-        XYZ y = main.SelectMany(c => c.Tessellate()).Select(p => p - origin)
-            .Select(v => v - x * v.DotProduct(x)).OrderByDescending(v => v.GetLength()).First().Normalize();
+        var points = main.SelectMany(c => c.Tessellate()).ToList();
+        XYZ origin = points[0];
+        XYZ chord = points[points.Count - 1] - origin;
+        XYZ farthest = points.OrderByDescending(p => p.DistanceTo(origin)).First();
+        // Looking along the legs of a U can hide rotated hooks. Tilt about a long leg instead.
+        var leg = main.OfType<Line>().OrderByDescending(line => line.Length).FirstOrDefault();
+        if (leg != null && leg.Length > chord.GetLength())
+        {
+            origin = leg.GetEndPoint(0);
+            chord = leg.Direction;
+        }
+        else if (chord.GetLength() < 0.1 * farthest.DistanceTo(origin))
+        {
+            origin = farthest;
+            chord = points.OrderByDescending(p => p.DistanceTo(origin)).First() - origin;
+        }
+        XYZ x = chord.Normalize();
+        if (x.IsZeroLength()) throw new InvalidOperationException(Translate("Rebar_NoGeometry", rebar.Id.ToLong()));
+        XYZ y = points.Select(p => p - origin).Select(v => v - x * v.DotProduct(x))
+            .OrderByDescending(v => v.GetLength()).First().Normalize();
         if (y.IsZeroLength())
-            y = x.CrossProduct(Math.Abs(x.Z) < 0.9 ? XYZ.BasisZ : XYZ.BasisY).Normalize();
+        {
+            y = curves.SelectMany(c => c.Tessellate()).Select(p => p - origin)
+                .Select(v => v - x * v.DotProduct(x)).OrderByDescending(v => v.GetLength()).First().Normalize();
+            if (y.IsZeroLength())
+                y = x.CrossProduct(Math.Abs(x.Z) < 0.9 ? XYZ.BasisZ : XYZ.BasisY).Normalize();
+        }
         XYZ z = x.CrossProduct(y);
-        if (curves.SelectMany(c => c.Tessellate()).Any(p =>
-            Math.Abs((p - origin).DotProduct(z)) > RebarGeometryReader.PlaneToleranceFeet))
-            y = (y + z).Normalize();
-
-        // L is the developed centerline length, including bends, before projection.
-        var lengths = positions.Select(i => rebar.GetCenterlineCurves(false, false, false,
-            MultiplanarOption.IncludeAllMultiplanarCurves, i).Sum(c => c.Length)).ToArray();
-        if (lengths.Any(length => length <= 0))
-            throw new InvalidOperationException(Translate("Rebar_NoDimension", rebar.Id.ToLong(), 0));
-        return Project(rebar, curves, x, y, new[] { new ImageMeasure("L", lengths.Min(), lengths.Max()) });
+        bool spatial = curves.SelectMany(c => c.Tessellate()).Any(p =>
+            Math.Abs((p - origin).DotProduct(z)) > RebarGeometryReader.PlaneToleranceFeet);
+        if (spatial) y = (y + z).Normalize();
+        return Project(rebar, curves, x, y, RebarCurveMeasures.Read(rebar, positions)) with { IsSpatial = spatial };
     }
 
     private static RebarDrawing Project(Rebar rebar, IList<Curve> curves, XYZ x, XYZ y,

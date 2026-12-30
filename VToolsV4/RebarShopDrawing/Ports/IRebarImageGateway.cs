@@ -9,7 +9,7 @@ public interface IRebarImageGateway
     Task<IReadOnlyList<HostCategory>> CategoriesAsync();
     // Returns null when the user cancels interactive selection.
     Task<ImageSelection?> SelectAsync(RebarSelectionMode mode, IReadOnlyList<long> categories, ImageSettings settings, string folder);
-    Task<IReadOnlyList<ImageRow>> RefreshAsync(IReadOnlyList<ImageRow> rows, ImageSettings settings, string folder);
+    Task<IReadOnlyList<ImageRow>> ReadParameterValuesAsync(IReadOnlyList<ImageRow> rows, IReadOnlyList<string> columns);
     Task<ExecutorResult<IReadOnlyList<ImageRow>>> RunAsync(ImageOperation operation, IReadOnlyList<ImageRow> rows,
         ImageSettings settings, string folder, IRebarImageProgress progress);
 }
