@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTools Core • Duyệt thiết kế</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",sans-serif;color:#212121;background:#e5ebee;display:grid;grid-template-columns:235px 1fr;font-variant-numeric:tabular-nums}
+nav{background:#193345;color:white;height:100vh;overflow:auto;position:sticky;top:0;padding:18px 10px}
+nav b{display:block;font-size:21px;padding:0 12px 15px}
+a{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#edf4f7;text-decoration:none;border-radius:4px;font-size:13px}
+a:hover{background:#325267}
+a[aria-current]{color:#182e3d;background:#ffc107;font-weight:600}
+img{width:21px;height:21px;object-fit:contain}
+main{min-width:0;padding:3vw;max-width:1350px;width:100%;margin:auto}
+header,footer,.bar,.caption{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.caption{justify-content:space-between;color:#465c69;margin-bottom:16px}
+article{background:white;border:1px solid #a5b2ba;border-radius:7px;overflow:hidden;box-shadow:0 16px 36px #1933451a}
+header,footer,.bar{padding:13px 18px;border-bottom:1px solid #dce1e3}
+header{background:#fafafa;font-size:18px;font-weight:600}
+header span,footer span{margin-left:auto}
+.bar span,footer b{padding:7px 13px;border:1px solid #a2adb3;border-radius:4px;font-weight:500}
+footer{border-top:1px solid #dce1e3}
+footer strong{padding:9px 20px;background:#ffc107;border-radius:4px}
+section{display:grid;grid-template-columns: minmax(228px,28%) minmax(0,1fr);background:#f5f5f5;gap:12px;padding:14px;min-height:360px}
+aside,div{background:white;padding:18px;overflow:auto;border:1px solid #dde1e3}
+h2{font-size:16px;margin:0 0 16px}
+p{margin:12px 0;color:#475763}
+.field{display:block;padding:7px 9px;color:#212121;border:1px solid #9ca9b1;border-radius:3px;margin-top:4px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e5e8ea}
+th{background:#edf1f3;font-weight:600;color:#344754}
+td.num{text-align:right}
+tbody tr:first-child{background:#ffecb3;box-shadow:inset 3px 0 #e09b00}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:20px}
+textarea{width:100%;height:190px;padding:14px;font:14px/1.6 "Segoe UI";margin-top:12px}
+:focus-visible{outline:3px solid #1379ab;outline-offset:2px}
+figure{margin:0 0 16px;padding:30px;background:radial-gradient(#cbd5db 1px,transparent 1px) 0 0/16px 16px;text-align:center}
+figure i{display:block;width:64%;height:65px;margin:8px auto;border:4px solid #244b62;border-top:none;border-radius:0 0 12px 12px}
+.small{max-width:465px;margin:auto}
+.small div{border:0;padding:24px}
+.quick section{display:block}
+.quick figure{padding:65px 10px}
+@media(max-width:1050px){section{display:block}aside{margin-bottom:10px}main{padding:16px}}
+@media(max-width:750px){body{display:block}nav{height:145px;position:static}nav b{padding-bottom:5px}}
+</style>
+<nav aria-label="Danh sách màn hình"><b>VTools Core</b></nav>
+<main>
+<div class="caption" style="background:none;border:0;padding:0"><b id="current"></b> Bản xem trước · Dữ liệu minh họa</div>
+<article></article>
+<p id="note"></p>
+<details><summary>Prompt Google Stitch cho màn hình này</summary><textarea readonly aria-label="Prompt Stitch" onclick="this.select()"></textarea></details>
+</main>
+<script>
+const screens = [
+  ["CopyParameter","Copy Parameter","Sao chép tham số","Chọn phần tử;Lấy lựa chọn;Thêm cặp;Xóa cặp","Phạm vi=12 dầm;Tầng=Tầng 02;✓Áp dụng cặp đã chọn","Ánh xạ tham số","Nguồn,Đích,Kiểu,Số phần tử;Mark,LUV.Code,Text,12;Comments,LUV.Note,Text,12;Type Mark,LUV.Type,Text,12","Kiểm tra chiều sao chép và khả năng ghi của từng đích trước khi chạy.","Sao chép"],
+  ["PropertySelection","Property Selection","Chọn theo thuộc tính","Làm mới;Xóa bộ lọc","Phạm vi=View hiện tại;Danh mục=Walls;Tham số=Type Name;Kết hợp=AND / OR","Giá trị trong view","Chọn,Loại tường,Số lượng;☑,W-100,18;☑,W-200,12;☐,W-250,6","Hiển thị số phần tử khớp ngay khi đổi nhóm giá trị. Giữ bộ lọc khi định vị trong Revit.","Hiện 30 phần tử"],
+  ["GridGet","Grid Get","Định vị theo trục","Chọn phần tử;Lấy lựa chọn;Làm mới trục","Ngưỡng (mm)=300;Hướng thứ nhất=A · B · C;Hướng thứ hai=1 · 2 · 3;✓Trục A, B, C;✓Trục 1, 2, 3","LUV.Grid_Location","ID,Cấu kiện,Vị trí,Khoảng cách (mm);41021,Cột C01,A–1,0;41022,Cột C02,B–1,120;41023,Cột C03,Ngoài ngưỡng,420","Đặt ngưỡng cạnh hai nhóm trục. Cho phép định vị dòng vượt ngưỡng để kiểm tra.","Ghi vị trí"],
+  ["OffsetWall","Offset Wall","Điều chỉnh đỉnh tường","Chọn tường;Lấy lựa chọn;Làm mới liên kết","Nguồn=KC_A.rvt;Tham chiếu=Dầm và sàn;Bù thêm (mm)=−20;✓Dùng mô hình liên kết","Tường tầng 02","ID,Tường,Tham chiếu,Offset (mm);61201,W-100,Dầm D01,−520;61204,W-200,Sàn S02,−170;61208,W-100,Thiếu giao cắt,—","Tách giá trị bù thêm khỏi offset đỉnh. Hiện nguồn và chế độ áp dụng trước khi cập nhật.","Cập nhật tường"],
+  ["WallFinishingByRoom","Wall Finishing By Room","Tạo tường hoàn thiện","Chọn phòng;Lấy lựa chọn;Thêm cặp tham số","Loại tường=Trát 15 mm;Chiều cao=Theo phòng;Sao chép=Number → Comments;✓Nối với tường gốc;○Room Bounding","Biên phòng","Số,Phòng,Tầng,Trạng thái;201,Sảnh,02,Kín;202,Phòng họp,02,Kín;203,Kho,02,Hở biên","Đặt kiểu nối và chiều cao cạnh danh sách phòng. Hiện lý do với phòng hở biên.","Tạo tường"],
+  ["BeamViewSection","Section for Beam","Mặt cắt dầm","Chọn dầm;Lấy lựa chọn;Lưu cấu hình;Chèn tham số","Cấu hình=Dầm tầng điển hình;Loại view=Section;View template=KC – Dầm;Biên trên / dưới (mm)=300 / 200;✓Cắt dọc;✓Cắt ngang;✓Ghi kích thước","Tên view dự kiến","Dầm,Mặt cắt dọc,Mặt cắt ngang;D01,MC-D01,MCN-D01;D02,MC-D02,MCN-D02;D03,MC-D03,MCN-D03","Cho phép cấu hình riêng hai hướng và xem tên phát sinh từ mẫu để nhận ra tên trùng.","Tạo mặt cắt"],
+  ["RebarShape","Rebar Shape","Đặt hình dạng thép","Tùy chọn hình dạng","View=MC-D01;Kiểu nét=Thép chính;Đơn vị=mm","Chọn điểm đặt trong view","Thanh,Đường kính,Bước;T01,Ø16,Chọn điểm đặt","Minh họa thao tác trong view khi có cấu hình đặt nhanh. Khi cần cấu hình, mở Tùy chọn hình dạng.","Chọn điểm đặt"],
+  ["RebarShapeOptions","Rebar Shape Options","Tùy chọn hình dạng thép","Tải lại kiểu","Kiểu nét=Thép chính;Khoảng cách (mm)=150;Đơn vị=mm;✓Tự ghi kích thước;✓Tự gắn thẻ;✓Nhóm;○Thay thế;✓Đặt nhanh","Mẫu ghi chú","Thành phần,Kiểu;Kích thước,Linear 2.5;Thẻ,Rebar Tag 01","Đặt lựa chọn kiểu cạnh từng tùy chọn tự động. Hiển thị rõ trạng thái thay thế khi đặt.","Đặt hình dạng"],
+  ["FormworkManager","Calculate Formwork","Tính diện tích cốp pha","Lấy lựa chọn;Phân tích lựa chọn;Xem lỗi","Danh mục=Floors;Vật liệu=Bê tông;Tham số đích=LUV.FormworkArea","Kết quả phân tích","ID,Gốc (m²),Tiếp xúc (m²),Còn lại (m²);31001,42.50,2.50,40.00;31002,35.20,1.20,34.00;31003,21.00,3.00,18.00","Tách phân tích và ghi tham số. Đổi bộ lọc sẽ yêu cầu phân tích lại trước khi lưu.","Lưu vào tham số"],
+  ["ModellingFormwork","Modelling Formwork","Dựng cốp pha","Chọn từ liên kết;Xóa lựa chọn;Xuất báo cáo","Liên kết=KC_A.rvt;Chiều dày (mm)=18;Bù tách cột (mm)=50;Sao chép=Mark → Comments;✓Tách thành và đáy;○Bỏ đáy dầm","Nguồn dựng hình","ID liên kết,Cấu kiện,Kiểu tách;8021,Dầm D01,Thành và đáy;8022,Dầm D02,Thành và đáy;8023,Cột C01,Thân và đầu","Gắn ID với file nguồn để phân biệt cấu kiện liên kết và tấm tạo ra trong mô hình chính.","Dựng cốp pha"],
+  ["CreateTiles","Create Tiles","Lát gạch","Nạp mẫu;Chọn phòng hoặc sàn;Đặt viên gốc;Chọn viên định vị","Family=Tile_Rect;Loại=600 × 600 mm;Mạch (mm)=3;Chiều dày (mm)=10","Viên định vị","Dùng,Phòng,ID viên gốc,Mặt;☑,201,54001,Sàn;☑,202,54003,Sàn;☐,203,—,Sàn","Tách thao tác đặt viên gốc và lát hàng loạt. Đánh dấu phòng thiếu viên định vị.","Lát gạch"],
+  ["Excavation","Excavation","Đào đắp đất","Chọn địa hình;Chọn vùng;Định vị","Địa hình=Topo 01;Đầu ra=Khối đào và đắp;✓Tạo khối đào;✓Tạo khối đắp","Báo cáo theo vùng","Vùng,Đào (m³),Đắp (m³),Kết quả;M01,120.40,0.00,Đã tạo;M02,32.60,4.20,Đã tạo;M03,0.00,8.10,Đã tạo","Giữ thể tích đào và đắp ở hai cột độc lập. Cho phép truy về vùng và địa hình nguồn.","Tính và tạo khối"],
+  ["CatchChanges","Catch Changes","So sánh mô hình","Lưu mốc;Chọn tệp mốc;Định vị;Xuất báo cáo","Mốc so sánh=KC_A_01;Hiện tại=KC_A_02;✓Tạo view 3D tô màu","Thay đổi theo phần tử","ID,Thay đổi,Trước,Sau;4081,Sửa,Dầm 200 × 400,Dầm 200 × 500;4082,Thêm,—,Cột C12;4083,Xóa,Tường W02,—","Đối chiếu theo UniqueId. Với phần tử đã xóa, chuyển thao tác định vị sang vị trí cũ.","So sánh"],
+  ["ExportToExcel","Export to Excel","Xuất Excel","Tải bảng thống kê;Chọn phần tử;Lên;Xuống;Duyệt tệp","Nguồn=Từ phần tử;Tệp đích=Khoi-luong.xlsx;Danh mục=Structural Columns","Thứ tự cột","Cột,Tham số,Ví dụ;A,Mark,C01;B,Level,Tầng 02;C,Volume,1.24 m³","Tách hai tab Từ bảng thống kê và Từ phần tử. Chỉ cho sắp cột với nguồn phần tử.","Xuất Excel"],
+  ["MassByZone","Mass By Zone","Chia khối theo vùng","Chọn Mass;Chọn phần tử;Làm mới liên kết","✓KC_A.rvt;✓KC_B.rvt;Danh mục=Structural Framing;Sao chép=Mark;○Áp dụng cho tất cả","Vùng và phần tử nguồn","Mass,Liên kết,ID,Dầm;A,KC_A.rvt,601,D01;B,KC_B.rvt,601,D02;B,KC_A.rvt,603,D03","Hiện đồng thời danh sách Mass và nguồn liên kết. Phân biệt ID trùng giữa các file.","Chia khối"],
+  ["ShadedOnPlane","Shaded On Plane","Chiếu bóng lên mặt phẳng","Chọn trong mô hình;Chọn từ liên kết;Lấy lựa chọn","Mặt phẳng=Tầng 01;View 3D=Nghiên cứu nắng;Vị trí mặt trời=09:00","Nguồn chiếu bóng","Tài liệu,ID,Phần tử,Diện tích (m²);Hiện tại,7801,Mái,42.20;KC_A.rvt,8021,Dầm,3.10;KC_A.rvt,8022,Dầm,2.90","Hiển thị ngữ cảnh mặt trời của view 3D và mặt phẳng nhận bóng. Báo khi view không phù hợp.","Chiếu bóng"],
+  ["LanguageSwitcher","Language","Ngôn ngữ"," "," ","Đã chuyển sang tiếng Việt"," ","Các cửa sổ hỗ trợ đa ngôn ngữ sẽ dùng tiếng Việt trong phiên này. Nhấn lại Language để chuyển sang tiếng Anh.","Đóng"],
+  ["Tool1","Tool 1 · Debug","Chấm điểm công việc"," ","Dữ liệu mẫu=Item A / Item B","Kết quả chạy thử","Mục,Ưu tiên,Rủi ro,Công sức;Item A,high,high,2;Item B,low,low,1","Hiển thị mỗi mục trên một dòng nhập, tiến độ và kết quả chấm điểm. Chỉ có trong Debug.","Chạy mẫu"]
+]
+const nav = document.querySelector('nav')
+const icon = id => '<img alt="" src="../../VToolsV4/Resources/Images/'+id+'.png">'
+for (const [id,name] of screens) {
+  nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+icon(id)+name+'</a>')
+}
+function grid(data) {
+  const [head,...rows] = data.split(';')
+  const labels = head.split(',').map(label=>'<th>'+label+'</th>').join('')
+  const body = rows.map(row=>{
+    const cells = row.split(',').map(value=>{
+      const numeric = /^[-−0-9.]+$/.test(value)
+      return '<td class="'+(numeric?'num':'')+'">'+value+'</td>'
+    })
+    return '<tr>'+cells.join('')+'</tr>'
+  })
+  return '<table><thead><tr>'+labels+'</tr></thead><tbody>'+body.join('')+'</tbody></table>'
+}
+function render() {
+  const screen = screens.find(row=>row[0]===location.hash.slice(1)) || screens[0]
+  const [id,name,title,tools,settings,heading,data,note,action] = screen
+  for (const link of nav.querySelectorAll('a')) {
+    link.toggleAttribute('aria-current',link.hash==='#'+id)
+  }
+  const dialog = id==='LanguageSwitcher'
+  const quick = id==='RebarShape'
+  const article = document.querySelector('article')
+  article.className = dialog?'small':quick?'quick':''
+  document.querySelector('#current').textContent = name
+  document.querySelector('#note').textContent = dialog?'':note
+  const fields = settings.split(';').map(item=>{
+    const [label,value] = item.split('=')
+    return '<p>'+label+(value?'<span class="field">'+value+'</span>':'')+'</p>'
+  }).join('')
+  const tabBar = id==='ExportToExcel'?'<div class="bar">Từ bảng thống kê <strong style="border-bottom:3px solid #ffc107">Từ phần tử</strong></div>':''
+  const toolbar = tools.split(';').filter(label=>label!=='Tải bảng thống kê').map(label=>'<span>'+label+'</span>').join('')
+  const drawing = id.startsWith('RebarShape')?'<figure>Ø16 &nbsp; T01<i></i>1 200 mm</figure>':''
+  const input = id==='Tool1'?'<textarea readonly aria-label="Mẫu">Item A | priority=high | risk=high | effort=2\nItem B | priority=low | risk=low | effort=1</textarea>':''
+  const options = quick?'':'<aside><h2>Thiết lập</h2>'+fields+input+'</aside>'
+  const content = dialog?'<div><h2>'+heading+'</h2>'+note+'</div>':
+    tabBar+'<div class="bar">'+toolbar+'</div><section>'+options+'<div><h2>'+heading+'</h2>'+drawing+grid(data)+'</div></section>'
+  const footer = quick?'<footer>Esc để hủy<span></span>'+action+'</footer>':
+    '<footer><span></span>'+(dialog?'':'<b>Đóng</b>')+'<strong>'+action+'</strong></footer>'
+  article.innerHTML = '<header>'+icon(id)+title+'<span>×</span></header>'+content+footer
+  const layout = dialog?'Compact 460 px confirmation dialog.':quick?'Revit drawing view with U-shaped rebar placement cursor and Esc status hint.':'Desktop 1120 × 650. Toolbar, left settings pane 28%, wide data grid on right. Highlight first row #FFECB3. Footer with Đóng and one amber primary action.'
+  document.querySelector('details textarea').value = [
+    'Design one high-fidelity VTools Core Revit WPF screen in Vietnamese. '+layout,
+    'Segoe UI 14 px, white panels, #F5F5F5 canvas, #212121 text, #FFC107 primary with dark text. Preserve Vietnamese accents, units and model names. No site navigation.',
+    title,tools,settings,heading,data,note,'Action: '+action
+  ].join('\n')
+}
+window.addEventListener('hashchange',render)
+render()
+</script>
+</html>
