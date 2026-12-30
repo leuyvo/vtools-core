@@ -25,22 +25,28 @@ public static class RebarImageRenderer
         // Compress long intervals independently on each axis so closed shapes stay connected.
         var shortLengths = drawing.Curves.Where(c => c.Middle == null).Select(c => Math.Sqrt(Math.Pow(c.End.X - c.Start.X, 2) +
             Math.Pow(c.End.Y - c.Start.Y, 2))).Where(x => x > 1e-6).OrderBy(x => x).ToArray();
-        double cap = shortLengths.Length == 0 ? double.MaxValue : shortLengths[shortLengths.Length / 2] * 3;
+        double cap = drawing.Measures.Count > 0 || shortLengths.Length == 0
+            ? double.MaxValue : shortLengths[shortLengths.Length / 2] * 3;
         Func<double, double> compressX = Compress(all.Select(p => p.X), cap);
         Func<double, double> compressY = Compress(all.Select(p => p.Y), cap);
         double minX = all.Min(p => compressX(p.X)), maxX = all.Max(p => compressX(p.X));
         double minY = all.Min(p => compressY(p.Y)), maxY = all.Max(p => compressY(p.Y));
-        var texts = drawing.Dimensions.Select(d => new FormattedText(RebarLengthFormatter.Format(d, drawing, settings.Unit),
+        FormattedText Text(string value) => new(value,
             CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(new FontFamily("Arial"),
-            FontStyles.Normal, FontWeights.Bold, FontStretches.Normal), settings.FontSize, Brushes.Black, 1)).ToList();
+            FontStyles.Normal, FontWeights.Bold, FontStretches.Normal), settings.FontSize, Brushes.Black, 1);
+        var texts = drawing.Dimensions.Select(d => Text(RebarLengthFormatter.Format(d, drawing, settings.Unit))).ToList();
+        var captions = drawing.Measures.Select(m =>
+            Text(m.Symbol + "=" + RebarLengthFormatter.FormatRange(m.MinFeet, m.MaxFeet, drawing, settings.Unit))).ToList();
+        double plotHeight = settings.Height - captions.Sum(t => t.Height + 2);
         double marginX = Math.Max(settings.Thickness + 4, texts.Count == 0 ? 0 : texts.Max(t => t.Width) / 2 + settings.FontSize + settings.Thickness + 5);
-        double marginY = Math.Max(settings.Thickness + 4, settings.FontSize * 2 + 5);
+        double marginY = captions.Count == 0 ? Math.Max(settings.Thickness + 4, settings.FontSize * 2 + 5) : settings.Thickness + 5;
         double availableX = settings.Width - 2 * marginX;
-        double availableY = settings.Height - 2 * marginY;
-        if (availableX <= 0 || availableY <= 0) throw new InvalidOperationException(Translate("Rebar_ImageTooSmall"));
+        double availableY = plotHeight - 2 * marginY;
+        if (availableX <= 0 || availableY <= 0 || captions.Any(t => t.Width > settings.Width - 8))
+            throw new InvalidOperationException(Translate("Rebar_ImageTooSmall"));
         double scale = Math.Min(availableX / Math.Max(1e-8, maxX - minX), availableY / Math.Max(1e-8, maxY - minY));
         Point Map(DrawingPoint p) => new(settings.Width / 2.0 + (compressX(p.X) - (minX + maxX) / 2) * scale,
-            settings.Height / 2.0 - (compressY(p.Y) - (minY + maxY) / 2) * scale);
+            plotHeight / 2.0 - (compressY(p.Y) - (minY + maxY) / 2) * scale);
         var visual = new DrawingVisual();
         using (DrawingContext dc = visual.RenderOpen())
         {
@@ -56,6 +62,12 @@ public static class RebarImageRenderer
                     figure.Segments.Add(new PolyLineSegment(points, true));
                     dc.DrawGeometry(null, pen, new PathGeometry(new[] { figure }));
                 }
+            }
+            double captionY = plotHeight / 2 + (maxY - minY) * scale / 2 + marginY - 2;
+            foreach (var caption in captions)
+            {
+                dc.DrawText(caption, new Point((settings.Width - caption.Width) / 2, captionY));
+                captionY += caption.Height + 2;
             }
             var occupied = new List<Rect>();
             var lineBounds = drawing.Curves.SelectMany(c =>

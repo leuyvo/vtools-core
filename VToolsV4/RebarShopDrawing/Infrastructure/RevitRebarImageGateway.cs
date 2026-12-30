@@ -136,7 +136,7 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
                     {
                         if (!reuseFile)
                         {
-                            var drawing = new RebarGeometryReader().Read(rebar);
+                            var drawing = new RebarGeometryReader().ReadImage(rebar);
                             RebarImageRenderer.Save(drawing, settings, current.File);
                         }
                     }

@@ -35,6 +35,7 @@ Nhật ký được lưu theo ngày tại `%APPDATA%\Autodesk\Revit\Addins\<năm
 - Hai công cụ dùng chung snapshot tim thép, đoạn, hook và quy tắc làm tròn. Thanh đại diện là thanh có mặt đầu tiên trong set. Kích thước thay đổi được thể hiện theo Min–Max.
 - Cấu hình JSON được lưu theo phiên bản Revit qua `FolderConstants`. Cấu hình XML V2 cần nhập lại qua giao diện.
 - Xử lý Rebar đồng phẳng theo phạm vi mô tả tại [kế hoạch migration](MIGRATION_PLAN.md). Các trường hợp thiếu kích thước đáng tin cậy hoặc hình học không hỗ trợ sẽ báo lỗi theo Rebar.
+- Rebar Image còn hỗ trợ thép xoắn trụ, móc xoay đồng phẳng và một số thanh FreeForm có hình học phức tạp. Xem [quy ước D, H, P, L và 11 ca kiểm chứng](REBAR_IMAGE_CASES.md).
 
 ## Kiểm tra triển khai
 

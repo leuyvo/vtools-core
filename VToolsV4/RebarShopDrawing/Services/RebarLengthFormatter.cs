@@ -6,10 +6,13 @@ namespace VToolsV4.RebarShopDrawing.Services;
 
 public static class RebarLengthFormatter
 {
-    public static string Format(DrawingDimension dimension, RebarDrawing drawing, DrawingUnit unit)
+    public static string Format(DrawingDimension dimension, RebarDrawing drawing, DrawingUnit unit) =>
+        FormatRange(dimension.MinFeet, dimension.MaxFeet, drawing, unit);
+
+    public static string FormatRange(double minFeet, double maxFeet, RebarDrawing drawing, DrawingUnit unit)
     {
-        string min = FormatValue(dimension.MinFeet, drawing, unit);
-        string max = FormatValue(dimension.MaxFeet, drawing, unit);
+        string min = FormatValue(minFeet, drawing, unit);
+        string max = FormatValue(maxFeet, drawing, unit);
         return min == max ? min : min + "–" + max;
     }
 

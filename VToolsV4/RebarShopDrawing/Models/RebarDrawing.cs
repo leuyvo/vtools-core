@@ -7,8 +7,12 @@ public enum LengthRounding { None, Nearest, Up, Down }
 public record DrawingPoint(double X, double Y);
 public record DrawingCurve(DrawingPoint Start, DrawingPoint End, DrawingPoint? Middle, IReadOnlyList<DrawingPoint>? Samples = null);
 public record DrawingDimension(DrawingCurve Curve, double MinFeet, double MaxFeet);
+public record ImageMeasure(string Symbol, double MinFeet, double MaxFeet);
 public record RebarDrawing(long RebarId, IReadOnlyList<DrawingCurve> Curves,
-    IReadOnlyList<DrawingDimension> Dimensions, double IncrementMm, LengthRounding Rounding);
+    IReadOnlyList<DrawingDimension> Dimensions, double IncrementMm, LengthRounding Rounding)
+{
+    public IReadOnlyList<ImageMeasure> Measures { get; init; } = System.Array.Empty<ImageMeasure>();
+}
 public record NamedOption(long Id, string Name);
 public record ShapeOptions(IReadOnlyList<NamedOption> Lines, IReadOnlyList<NamedOption> Texts, IReadOnlyList<NamedOption> Tags);
 public sealed class ShapeSettings

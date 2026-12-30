@@ -1,0 +1,94 @@
+using Autodesk.Revit.DB;
+using Autodesk.Revit.DB.Structure;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using VToolsV4.RebarShopDrawing.Models;
+using static VToolsV4.Core.LocalizationManager;
+
+namespace VToolsV4.RebarShopDrawing.Infrastructure;
+
+internal static class RebarImageProjection
+{
+    public static RebarDrawing Spiral(Rebar rebar, IList<Curve> curves)
+    {
+        var accessor = rebar.GetShapeDrivenAccessor();
+        XYZ axis = accessor.Normal.Normalize();
+        // Revit can return a chain of Hermite splines. In the transverse plane
+        // a cylindrical spiral traces one circle, including the finishing turns.
+        XYZ origin = curves[0].GetEndPoint(0);
+        var points = curves.SelectMany(c => c.Tessellate()).Select(p => p - origin)
+            .Select(v => v - axis * v.DotProduct(axis)).ToList();
+        XYZ chord = points.OrderByDescending(p => p.GetLength()).First();
+        XYZ side = axis.CrossProduct(chord).Normalize();
+        XYZ third = points.OrderByDescending(p => Math.Abs(p.DotProduct(side))).First();
+        if (Math.Abs(third.DotProduct(side)) < rebar.Document.Application.ShortCurveTolerance)
+            throw new InvalidOperationException(Translate("Rebar_NoGeometry", rebar.Id.ToLong()));
+        using var circle = Arc.Create(XYZ.Zero, chord, third);
+        const double radialToleranceFeet = 0.5 / 304.8;
+        if (points.Any(p => Math.Abs(p.DistanceTo(circle.Center) - circle.Radius) > radialToleranceFeet))
+            throw new InvalidOperationException(Translate("Rebar_NoGeometry", rebar.Id.ToLong()));
+        double diameter = 2 * circle.Radius;
+        double pitch = accessor.Pitch;
+        double height = accessor.Height;
+        // Tilt the view just enough to separate the front and back of each turn.
+        double tilt = Math.Min(0.35, pitch / diameter);
+        XYZ x = side;
+        XYZ y = (axis + tilt * chord.Normalize()).Normalize();
+        return Project(rebar, curves, x, y, new[]
+        {
+            new ImageMeasure("D", diameter, diameter),
+            new ImageMeasure("H", height, height),
+            new ImageMeasure("P", pitch, pitch)
+        });
+    }
+
+    public static RebarDrawing FreeForm(Rebar rebar, IList<Curve> curves, IList<Curve> main, int[] positions)
+    {
+        var line = main.OfType<Line>().OrderByDescending(c => c.Length).FirstOrDefault();
+        if (line == null || curves.Any(c => c is not Line && c is not Arc))
+            throw new InvalidOperationException(Translate("Rebar_NoGeometry", rebar.Id.ToLong()));
+
+        XYZ x = line.Direction;
+        XYZ origin = line.GetEndPoint(0);
+        // Use the body of the bar to orient the view, then tilt it to expose out-of-plane hooks.
+        XYZ y = main.SelectMany(c => c.Tessellate()).Select(p => p - origin)
+            .Select(v => v - x * v.DotProduct(x)).OrderByDescending(v => v.GetLength()).First().Normalize();
+        if (y.IsZeroLength())
+            y = x.CrossProduct(Math.Abs(x.Z) < 0.9 ? XYZ.BasisZ : XYZ.BasisY).Normalize();
+        XYZ z = x.CrossProduct(y);
+        if (curves.SelectMany(c => c.Tessellate()).Any(p =>
+            Math.Abs((p - origin).DotProduct(z)) > RebarGeometryReader.PlaneToleranceFeet))
+            y = (y + z).Normalize();
+
+        // L is the developed centerline length, including bends, before projection.
+        var lengths = positions.Select(i => rebar.GetCenterlineCurves(false, false, false,
+            MultiplanarOption.IncludeAllMultiplanarCurves, i).Sum(c => c.Length)).ToArray();
+        if (lengths.Any(length => length <= 0))
+            throw new InvalidOperationException(Translate("Rebar_NoDimension", rebar.Id.ToLong(), 0));
+        return Project(rebar, curves, x, y, new[] { new ImageMeasure("L", lengths.Min(), lengths.Max()) });
+    }
+
+    private static RebarDrawing Project(Rebar rebar, IList<Curve> curves, XYZ x, XYZ y,
+        IReadOnlyList<ImageMeasure> measures)
+    {
+        XYZ origin = curves[0].GetEndPoint(0);
+        DrawingPoint Map(XYZ point)
+        {
+            XYZ delta = point - origin;
+            return new DrawingPoint(delta.DotProduct(x), delta.DotProduct(y));
+        }
+
+        var projected = new List<DrawingCurve>();
+        foreach (var curve in curves)
+        {
+            projected.Add(new DrawingCurve(Map(curve.GetEndPoint(0)), Map(curve.GetEndPoint(1)),
+                curve is Line ? null : Map(curve.Evaluate(0.5, true)),
+                curve is Line ? null : curve.Tessellate().Select(Map).ToList()));
+        }
+        return new RebarDrawing(rebar.Id.ToLong(), projected, Array.Empty<DrawingDimension>(), 0, LengthRounding.None)
+        {
+            Measures = measures
+        };
+    }
+}

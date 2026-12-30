@@ -10,7 +10,13 @@ namespace VToolsV4.RebarShopDrawing.Infrastructure;
 
 public sealed class RebarGeometryReader
 {
-    public RebarDrawing Read(Rebar rebar, bool dimensions = true)
+    internal const double PlaneToleranceFeet = 1e-5;
+
+    public RebarDrawing ReadImage(Rebar rebar) => ReadGeometry(rebar, dimensions: true, forImage: true);
+
+    public RebarDrawing Read(Rebar rebar, bool dimensions = true) => ReadGeometry(rebar, dimensions, forImage: false);
+
+    private static RebarDrawing ReadGeometry(Rebar rebar, bool dimensions, bool forImage)
     {
         long id = rebar.Id.ToLong();
         int[] positions = Enumerable.Range(0, rebar.NumberOfBarPositions).Where(rebar.DoesBarExistAtPosition).ToArray();
@@ -18,17 +24,39 @@ public sealed class RebarGeometryReader
         IList<Curve> full = Curves(rebar, positions[0], false);
         IList<Curve> main = Curves(rebar, positions[0], true);
         if (full.Count == 0 || main.Count == 0) throw new InvalidOperationException(Translate("Rebar_NoGeometry", id));
+        bool freeForm = rebar.IsRebarFreeForm();
+        var accessor = dimensions && freeForm ? rebar.GetFreeFormAccessor() : null;
+        RebarShapeDefinition? definition = null;
+        if (dimensions)
+        {
+            ElementId shapeId = accessor == null ? rebar.GetShapeId() : accessor.GetShapeIdAtIndex(positions[0]);
+            if (accessor == null || positions.All(p => accessor.GetShapeIdAtIndex(p) == shapeId))
+                definition = (rebar.Document.GetElement(shapeId) as RebarShape)?.GetRebarShapeDefinition();
+        }
+        if (forImage && !freeForm && definition is RebarShapeDefinitionByArc { Type: RebarShapeDefinitionByArcType.Spiral })
+            return RebarImageProjection.Spiral(rebar, full);
         var drawable = full.SelectMany(SplitFullArc).ToList();
         XYZ origin = drawable[0].GetEndPoint(0);
         Curve first = main[0];
         XYZ x = first.ComputeDerivatives(0, first.IsBound).BasisX.Normalize();
-        XYZ normal = GetNormal(rebar, drawable, origin, x);
+        XYZ normal = freeForm ? CurveNormal(drawable, origin, x) : rebar.GetShapeDrivenAccessor().Normal.Normalize();
+        bool singleSegmentFreeForm = forImage && freeForm && main.Count > 1 &&
+            definition is RebarShapeDefinitionBySegments { NumberOfSegments: 1 };
+        bool straightBody = forImage && !freeForm && main.Count == 1 && first is Line;
+        bool OutsidePlane(XYZ point) => Math.Abs((point - origin).DotProduct(normal)) > PlaneToleranceFeet;
+        if ((singleSegmentFreeForm || straightBody) && drawable.SelectMany(c => c.Tessellate()).Any(OutsidePlane))
+        {
+            if (singleSegmentFreeForm)
+                return RebarImageProjection.FreeForm(rebar, full, main, positions);
+            // Equal hook rotations can tilt the entire bar away from the shape's reference plane.
+            normal = CurveNormal(drawable, origin, x);
+        }
         XYZ y = normal.CrossProduct(x).Normalize();
         DrawingPoint Project(XYZ point)
         {
-            XYZ delta = point - origin;
-            if (Math.Abs(delta.DotProduct(normal)) > 1e-5)
+            if (OutsidePlane(point))
                 throw new InvalidOperationException(Translate("Rebar_NoPlane", id));
+            XYZ delta = point - origin;
             return new DrawingPoint(delta.DotProduct(x), delta.DotProduct(y));
         }
         DrawingCurve Convert(Curve curve)
@@ -43,12 +71,6 @@ public sealed class RebarGeometryReader
         var labels = new List<DrawingDimension>();
         if (dimensions)
         {
-            bool freeForm = rebar.IsRebarFreeForm();
-            var accessor = freeForm ? rebar.GetFreeFormAccessor() : null;
-            ElementId shapeId = accessor == null ? rebar.GetShapeId() : accessor.GetShapeIdAtIndex(positions[0]);
-            bool matchingShape = accessor == null || positions.All(p => accessor.GetShapeIdAtIndex(p) == shapeId);
-            var shape = matchingShape ? rebar.Document.GetElement(shapeId) as RebarShape : null;
-            var definition = shape?.GetRebarShapeDefinition();
             if (definition is RebarShapeDefinitionBySegments segments && (!freeForm || segments.NumberOfSegments == main.Count))
             {
                 if (segments.NumberOfSegments != main.Count)
@@ -87,7 +109,11 @@ public sealed class RebarGeometryReader
             {
                 var all = positions.Select(p => Curves(rebar, p, true)).ToList();
                 if (all.Any(c => c.Count != main.Count || c.Where((curve, i) => curve.GetType() != main[i].GetType()).Any()))
+                {
+                    if (singleSegmentFreeForm)
+                        return RebarImageProjection.FreeForm(rebar, full, main, positions);
                     throw new InvalidOperationException(Translate("Rebar_NoDimension", id, 0));
+                }
                 for (int i = 0; i < main.Count; i++)
                 {
                     var lengths = all.Select(c => c[i] is Arc circle ? ArcLength(circle) : c[i].Length).ToArray();
@@ -136,9 +162,8 @@ public sealed class RebarGeometryReader
     private static IList<Curve> Curves(Rebar rebar, int position, bool main) =>
         rebar.GetCenterlineCurves(false, main, main, MultiplanarOption.IncludeOnlyPlanarCurves, position);
 
-    private static XYZ GetNormal(Rebar rebar, IList<Curve> curves, XYZ origin, XYZ x)
+    private static XYZ CurveNormal(IList<Curve> curves, XYZ origin, XYZ x)
     {
-        if (!rebar.IsRebarFreeForm()) return rebar.GetShapeDrivenAccessor().Normal.Normalize();
         foreach (Curve curve in curves)
         {
             foreach (XYZ point in curve.Tessellate())
