@@ -139,15 +139,29 @@ public sealed class RebarGeometryReader
             }
         }
         if (!dimensions) return new RebarDrawing(id, curves, labels, 0, LengthRounding.None);
-        var rounding = rebar.GetReinforcementRoundingManager();
+        var (segment, _) = ReadLengthRounding(rebar);
+        return new RebarDrawing(id, curves, labels, segment.IncrementMm, segment.Method);
+    }
+
+    internal static (RebarLengthRounding Segment, RebarLengthRounding Bar) ReadLengthRounding(Rebar rebar,
+        bool includeBarLength = false)
+    {
         var project = ReinforcementSettings.GetReinforcementSettings(rebar.Document).GetRebarRoundingManager();
-        double increment = project.IsActiveOnElement
-            ? UnitUtils.Convert(rounding.ApplicableSegmentLengthRounding, rounding.GetLengthUnitTypeId(), UnitTypeId.Millimeters)
-            : 0;
-        LengthRounding method = increment == 0 ? LengthRounding.None :
-            Enum.TryParse(rounding.ApplicableSegmentLengthRoundingMethod.ToString(), true, out LengthRounding parsed)
-                ? parsed : LengthRounding.Nearest;
-        return new RebarDrawing(id, curves, labels, increment, method);
+        if (!project.IsActiveOnElement) return default;
+
+        var rounding = rebar.GetReinforcementRoundingManager();
+        var units = rounding.GetLengthUnitTypeId();
+        RebarLengthRounding Read(double increment, RoundingMethod method) => new(
+            UnitUtils.Convert(increment, units, UnitTypeId.Millimeters),
+            increment == 0 ? LengthRounding.None : method switch
+            {
+                RoundingMethod.Up => LengthRounding.Up,
+                RoundingMethod.Down => LengthRounding.Down,
+                _ => LengthRounding.Nearest
+            });
+
+        return (Read(rounding.ApplicableSegmentLengthRounding, rounding.ApplicableSegmentLengthRoundingMethod),
+            includeBarLength ? Read(rounding.ApplicableTotalLengthRounding, rounding.ApplicableTotalLengthRoundingMethod) : default);
     }
 
     private static double ArcLength(Arc arc) => arc.IsBound ? arc.Length : 2 * Math.PI * arc.Radius;

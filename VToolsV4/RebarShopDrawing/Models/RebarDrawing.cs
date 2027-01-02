@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using VToolsV4.Core.ViewModels;
 
@@ -7,16 +8,18 @@ namespace VToolsV4.RebarShopDrawing.Models;
 
 public enum DrawingUnit { mm, cm, m, inch, feet }
 public enum LengthRounding { None, Nearest, Up, Down }
+internal readonly record struct RebarLengthRounding(double IncrementMm, LengthRounding Method);
 public record DrawingPoint(double X, double Y);
 public record DrawingCurve(DrawingPoint Start, DrawingPoint End, DrawingPoint? Middle, IReadOnlyList<DrawingPoint>? Samples = null);
 public record DrawingDimension(DrawingCurve Curve, double MinFeet, double MaxFeet);
-public enum MeasureKind { Length, Degrees, ApproximateLength, RepeatedLength }
+public enum MeasureKind { Length, Degrees, ApproximateLength, RepeatedLength, SegmentLength, BarLength }
 public record ImageMeasure(string Symbol, double Min, double Max, MeasureKind Kind = MeasureKind.Length);
 public record RebarDrawing(long RebarId, IReadOnlyList<DrawingCurve> Curves,
     IReadOnlyList<DrawingDimension> Dimensions, double IncrementMm, LengthRounding Rounding)
 {
     public IReadOnlyList<ImageMeasure> Measures { get; init; } = System.Array.Empty<ImageMeasure>();
     public bool IsSpatial { get; init; }
+    internal RebarLengthRounding BarLengthRounding { get; init; }
 }
 public record NamedOption(long Id, string Name);
 public record ShapeOptions(IReadOnlyList<NamedOption> Lines, IReadOnlyList<NamedOption> Texts, IReadOnlyList<NamedOption> Tags);
@@ -67,6 +70,9 @@ public record ImageRow(long Id, string Host, string Category, bool Assigned, str
     bool CreateFailed = false)
 {
     public bool PngExists { get; init; }
+
+    internal static string GetOutputPath(string folder, long id) =>
+        string.IsNullOrWhiteSpace(folder) ? "" : Path.GetFullPath(Path.Combine(folder, id + ".png"));
 }
 public record ImageSelection(string Folder, IReadOnlyList<ImageRow> Rows, IReadOnlyList<string> ParameterNames);
 

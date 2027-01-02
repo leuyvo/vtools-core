@@ -29,7 +29,7 @@ internal static class RebarCurveMeasures
             Range("R", b => b.Radii[0]);
             Range("θ", b => b.Sweep!.Value * 180 / Math.PI, MeasureKind.Degrees);
             if (bars.Any(b => Math.Abs(b.Length - b.ArcLength!.Value) > PlaneTolerance))
-                Range("s", b => b.ArcLength!.Value);
+                Range("s", b => b.ArcLength!.Value, MeasureKind.SegmentLength);
         }
         else if (bars.All(b => b.FittedRadius.HasValue))
             Range("R", b => b.FittedRadius!.Value, MeasureKind.ApproximateLength);
@@ -52,7 +52,7 @@ internal static class RebarCurveMeasures
         }
         if (bars[0].RepeatCount > 1 && bars.All(b => b.RepeatCount == bars[0].RepeatCount))
             Range(bars[0].RepeatCount + "×", b => b.RepeatLength!.Value, MeasureKind.RepeatedLength);
-        Range("L", b => b.Length);
+        Range("L", b => b.Length, MeasureKind.BarLength);
         return result;
     }
 

@@ -11,19 +11,28 @@ public static class RebarLengthFormatter
 
     public static string FormatRange(double minFeet, double maxFeet, RebarDrawing drawing, DrawingUnit unit)
     {
-        string min = FormatValue(minFeet, drawing, unit);
-        string max = FormatValue(maxFeet, drawing, unit);
+        var rounding = new RebarLengthRounding(drawing.IncrementMm, drawing.Rounding);
+        string min = FormatValue(minFeet, rounding, unit);
+        string max = FormatValue(maxFeet, rounding, unit);
         return min == max ? min : min + "–" + max;
     }
 
-    private static string FormatValue(double feet, RebarDrawing drawing, DrawingUnit unit)
+    internal static string FormatMeasureValue(double feet, MeasureKind kind, RebarDrawing drawing, DrawingUnit unit) =>
+        FormatValue(feet, kind switch
+        {
+            MeasureKind.SegmentLength or MeasureKind.RepeatedLength => new(drawing.IncrementMm, drawing.Rounding),
+            MeasureKind.BarLength => drawing.BarLengthRounding,
+            _ => default
+        }, unit);
+
+    private static string FormatValue(double feet, RebarLengthRounding rounding, DrawingUnit unit)
     {
         double mm = feet * 304.8;
-        double increment = drawing.IncrementMm;
-        if (increment > 0 && drawing.Rounding != LengthRounding.None)
+        double increment = rounding.IncrementMm;
+        if (increment > 0 && rounding.Method != LengthRounding.None)
         {
             double steps = mm / increment;
-            mm = increment * (drawing.Rounding switch
+            mm = increment * (rounding.Method switch
             {
                 LengthRounding.Up => Math.Ceiling(steps - 1e-9),
                 LengthRounding.Down => Math.Floor(steps + 1e-9),

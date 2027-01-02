@@ -53,8 +53,10 @@ public sealed class RebarImageViewModel : ViewModelBase
         if (SelectedRow != null && !string.IsNullOrWhiteSpace(Folder))
         {
             // The folder field can temporarily contain an incomplete path while it is edited.
-            try { output = Path.Combine(Folder, SelectedRow.Id + ".png"); }
+            try { output = ImageRow.GetOutputPath(Folder, SelectedRow.Id); }
             catch (ArgumentException) { }
+            catch (NotSupportedException) { }
+            catch (PathTooLongException) { }
         }
 
         bool hasOutput = File.Exists(output);

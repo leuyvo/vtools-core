@@ -79,7 +79,12 @@ internal static class RebarImageProjection
         bool spatial = curves.SelectMany(c => c.Tessellate()).Any(p =>
             Math.Abs((p - origin).DotProduct(z)) > RebarGeometryReader.PlaneToleranceFeet);
         if (spatial) y = (y + z).Normalize();
-        return Project(rebar, curves, x, y, RebarCurveMeasures.Read(rebar, positions)) with { IsSpatial = spatial };
+        var measures = RebarCurveMeasures.Read(rebar, positions);
+        var (segment, bar) = RebarGeometryReader.ReadLengthRounding(rebar, includeBarLength: true);
+        return Project(rebar, curves, x, y, measures) with
+        {
+            IsSpatial = spatial, IncrementMm = segment.IncrementMm, Rounding = segment.Method, BarLengthRounding = bar
+        };
     }
 
     private static RebarDrawing Project(Rebar rebar, IList<Curve> curves, XYZ x, XYZ y,

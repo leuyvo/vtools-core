@@ -13,7 +13,9 @@ namespace VToolsV4.RebarShopDrawing.Services;
 
 public static class RebarImageRenderer
 {
-    public static void Save(RebarDrawing drawing, ImageSettings settings, string path)
+    public static void Save(RebarDrawing drawing, ImageSettings settings, string path) => SaveIfAllowed(drawing, settings, path);
+
+    internal static bool SaveIfAllowed(RebarDrawing drawing, ImageSettings settings, string path)
     {
         if (settings.Width < 50 || settings.Width > 10000 || settings.Height < 50 || settings.Height > 10000 ||
             settings.FontSize <= 0 || settings.Thickness <= 0)
@@ -41,7 +43,7 @@ public static class RebarImageRenderer
         {
             string Value(double value) => measure.Kind == MeasureKind.Degrees
                 ? value.ToString("0.##", CultureInfo.CurrentCulture) + "°"
-                : RebarLengthFormatter.FormatRange(value, value, drawing, settings.Unit);
+                : RebarLengthFormatter.FormatMeasureValue(value, measure.Kind, drawing, settings.Unit);
             string prefix = measure.Symbol + (measure.Kind switch
             {
                 MeasureKind.ApproximateLength => "≈",
@@ -159,9 +161,11 @@ public static class RebarImageRenderer
             using (var stream = File.Create(temp)) encoder.Save(stream);
             if (File.Exists(path))
             {
-                if (settings.Overwrite) File.Replace(temp, path, null);
+                if (!settings.Overwrite) return false;
+                File.Replace(temp, path, null);
             }
             else File.Move(temp, path);
+            return true;
         }
         finally { if (File.Exists(temp)) File.Delete(temp); }
     }

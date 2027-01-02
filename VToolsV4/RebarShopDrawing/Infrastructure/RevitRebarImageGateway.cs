@@ -25,6 +25,8 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
         BuiltInCategory.OST_StructuralColumns, BuiltInCategory.OST_Walls, BuiltInCategory.OST_Floors
     ];
     private Document? _document;
+    private readonly Dictionary<Document, Dictionary<string, CreateFailure>> _createFailures = new();
+    private sealed record CreateFailure(string UniqueId, string Error);
 
     public Task<IReadOnlyList<HostCategory>> CategoriesAsync() => context.Executor.RunAsync<IReadOnlyList<HostCategory>>(app =>
     {
@@ -139,25 +141,33 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
                 continue;
             }
             string stage = operation.ToString();
+            ImageRow? current = null;
+            bool generating = false;
             try
             {
-                var current = Row(doc, rebar, columns, folder);
+                current = Row(doc, rebar, columns, folder);
                 bool shouldProcess = operation == ImageOperation.Reload ? current.Assigned : settings.Overwrite || !current.Assigned;
                 bool exists = File.Exists(current.File);
                 bool reuseFile = shouldProcess && operation == ImageOperation.Create && !settings.Overwrite && exists;
                 if (shouldProcess)
                 {
-                    if (exists && previous.CreateFailed && SameFile(previous, current) &&
+                    if (exists && current.CreateFailed &&
                         (operation != ImageOperation.Create || !settings.Overwrite))
                         throw new InvalidOperationException(Translate("Rebar_StalePng", current.File));
                     if (operation == ImageOperation.Create)
                     {
                         if (!reuseFile)
                         {
+                            generating = true;
                             stage = Translate("Rebar_GeometryStage");
                             var drawing = new RebarGeometryReader().ReadImage(rebar);
                             stage = Translate("Rebar_RenderStage");
-                            RebarImageRenderer.Save(drawing, settings, current.File);
+                            reuseFile = !RebarImageRenderer.SaveIfAllowed(drawing, settings, current.File);
+                            generating = false;
+                            if (reuseFile && current.CreateFailed)
+                                throw new InvalidOperationException(Translate("Rebar_StalePng", current.File));
+                            if (!reuseFile && _createFailures.TryGetValue(doc, out var failures))
+                                failures.Remove(current.File);
                         }
                     }
                     else
@@ -180,7 +190,7 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
                 var refreshed = Row(doc, rebar, columns, folder);
                 if (shouldProcess && File.Exists(refreshed.File))
                     refreshed = refreshed with { FileStatus = Translate(operation == ImageOperation.Create ? "Rebar_Ready" : "Rebar_FileApplied") };
-                result.Add(shouldProcess ? refreshed : PreserveFailure(previous, refreshed));
+                result.Add(refreshed);
                 if (!shouldProcess) skipped++;
                 else if (reuseFile) reused++;
                 else succeeded++;
@@ -190,22 +200,21 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
                 failed++;
                 log.Error(LogFeatures.RebarShopDrawing,
                     $"Rebar Image: {operation} failed for rebar {previous.Id}. Stage: {stage}. File: {Path.Combine(folder, previous.Id + ".png")}", ex);
-                ImageRow failedRow = previous;
+                string error = stage + " — " + ex.Message;
+                if (generating && current != null)
+                {
+                    if (!_createFailures.TryGetValue(doc, out var failures))
+                        _createFailures[doc] = failures = new Dictionary<string, CreateFailure>(StringComparer.OrdinalIgnoreCase);
+                    failures[current.File] = new CreateFailure(current.UniqueId, error);
+                    current = WithCreateFailure(current, error);
+                }
+                ImageRow failedRow = current ?? previous;
                 try { failedRow = Row(doc, rebar, columns, folder); }
                 catch (Exception readError)
                 {
                     log.Error(LogFeatures.RebarShopDrawing, $"Rebar Image: state refresh failed for rebar {previous.Id}.", readError);
                 }
-                bool createFailed = operation == ImageOperation.Create;
-                if (previous.CreateFailed && SameFile(previous, failedRow) && !createFailed)
-                    result.Add(PreserveFailure(previous, failedRow));
-                else
-                    result.Add(failedRow with
-                    {
-                        Status = Translate("Rebar_Error"), Error = stage + " — " + ex.Message,
-                        FileStatus = createFailed ? Translate("Rebar_CreateFailed") : failedRow.FileStatus,
-                        CreateFailed = createFailed
-                    });
+                result.Add(failedRow.CreateFailed ? failedRow : failedRow with { Status = Translate("Rebar_Error"), Error = error });
             }
             progress.UpdateProgress(++completed * 100 / Math.Max(1, rows.Count), $"{completed}/{rows.Count}");
             progress.ProcessPendingCancellation();
@@ -217,15 +226,12 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
         return ExecutorResult<IReadOnlyList<ImageRow>>.Success(result);
     });
 
-    private static bool SameFile(ImageRow previous, ImageRow current) =>
-        string.Equals(previous.File, current.File, StringComparison.OrdinalIgnoreCase);
+    private static ImageRow WithCreateFailure(ImageRow row, string error) => row with
+    {
+        Status = Translate("Rebar_Error"), Error = error, FileStatus = Translate("Rebar_CreateFailed"), CreateFailed = true
+    };
 
-    private static ImageRow PreserveFailure(ImageRow previous, ImageRow current) =>
-        previous.CreateFailed && SameFile(previous, current)
-            ? current with { Status = previous.Status, FileStatus = previous.FileStatus, Error = previous.Error, CreateFailed = true }
-            : current;
-
-    private static ImageRow Row(Document doc, Rebar rebar, IReadOnlyList<string> columns, string folder)
+    private ImageRow Row(Document doc, Rebar rebar, IReadOnlyList<string> columns, string folder)
     {
         long id = rebar.Id.ToLong();
         Element? host = doc.GetElement(rebar.GetHostId());
@@ -236,15 +242,17 @@ public sealed class RevitRebarImageGateway(IRevitContext context) : IRebarImageG
         if (!string.IsNullOrWhiteSpace(source) && !Path.IsPathRooted(source) &&
             !doc.IsModelInCloud && Path.IsPathRooted(doc.PathName))
             source = Path.Combine(Path.GetDirectoryName(doc.PathName)!, source);
-        string file = string.IsNullOrWhiteSpace(folder) ? "" : Path.Combine(folder, id + ".png");
+        string file = ImageRow.GetOutputPath(folder, id);
         string status = assigned ? (File.Exists(source) ? Translate("Rebar_Assigned") : Translate("Rebar_MissingSource")) :
             Translate("Rebar_Unassigned");
         bool pngExists = File.Exists(file);
-        return new ImageRow(id, host?.Name ?? "", host?.Category?.Name ?? "", assigned, source, file, ReadParameters(rebar, columns), status,
+        var row = new ImageRow(id, host?.Name ?? "", host?.Category?.Name ?? "", assigned, source, file, ReadParameters(rebar, columns), status,
             FileStatus: Translate(pngExists ? "Rebar_FileExists" : "Rebar_MissingFile"), UniqueId: rebar.UniqueId)
         {
             PngExists = pngExists
         };
+        return _createFailures.TryGetValue(doc, out var failures) && failures.TryGetValue(file, out var failure) &&
+            failure.UniqueId == row.UniqueId ? WithCreateFailure(row, failure.Error) : row;
     }
 
     private static string?[] ReadParameters(Rebar rebar, IReadOnlyList<string> columns)
