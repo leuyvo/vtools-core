@@ -5,6 +5,7 @@
 // Website: https://leuyvo.com
 
 using System.Collections.Generic;
+using System.Linq;
 using VToolsV4.Core.ViewModels;
 
 namespace VToolsV4.PropertySelection.Models
@@ -12,6 +13,7 @@ namespace VToolsV4.PropertySelection.Models
     public sealed class PropertySelectionValue : ViewModelBase
     {
         private bool isSelected;
+        private int? scopedElementCount;
 
         public PropertySelectionValue(
             string value,
@@ -27,7 +29,13 @@ namespace VToolsV4.PropertySelection.Models
         public string Value { get; }
         public IReadOnlyList<long> ElementIds { get; }
         public bool IsEnabled { get; }
-        public int ElementCount => ElementIds.Count;
+        public int ElementCount => scopedElementCount ?? ElementIds.Count;
+
+        public void SetCategoryScope(ISet<long>? categoryIds)
+        {
+            scopedElementCount = categoryIds is null ? null : ElementIds.Count(categoryIds.Contains);
+            OnPropertyChanged(nameof(ElementCount));
+        }
 
         public bool IsSelected
         {
@@ -35,9 +43,6 @@ namespace VToolsV4.PropertySelection.Models
             set => SetProperty(ref isSelected, value);
         }
 
-        public static PropertySelectionValue Placeholder()
-        {
-            return new PropertySelectionValue("---", [], false);
-        }
+        public override string ToString() => Value;
     }
 }

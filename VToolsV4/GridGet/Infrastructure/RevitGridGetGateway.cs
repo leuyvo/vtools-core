@@ -48,7 +48,9 @@ namespace VToolsV4.GridGet.Infrastructure
                 {
                     TotalGridCount = grids.Count,
                     FirstAxisGridCount = axes.FirstAxis.Count,
-                    SecondAxisGridCount = axes.SecondAxis.Count
+                    SecondAxisGridCount = axes.SecondAxis.Count,
+                    FirstAxisGridNames = string.Join(" · ", axes.FirstAxis.Select(grid => grid.Name)),
+                    SecondAxisGridNames = string.Join(" · ", axes.SecondAxis.Select(grid => grid.Name))
                 });
             });
         }
@@ -193,7 +195,7 @@ namespace VToolsV4.GridGet.Infrastructure
                         parameterTransaction.Commit();
                     }
 
-                    Dictionary<string, string> locationsByUniqueId = new(StringComparer.Ordinal);
+                Dictionary<string, (string Location, double? MaxDistanceFeet)> locationsByUniqueId = new(StringComparer.Ordinal);
                     for (int i = 0; i < revitElements.Count; i++)
                     {
                         if (progressViewModel.IsCancelled)
@@ -210,8 +212,7 @@ namespace VToolsV4.GridGet.Infrastructure
                         }
 
                         Element element = revitElements[i];
-                        string location = CalculateGridLocation(element, axes, settings.IgnoreDistanceMm);
-                        locationsByUniqueId[element.UniqueId] = location;
+                        locationsByUniqueId.Add(element.UniqueId, CalculateGridLocation(element, axes, settings.IgnoreDistanceMm));
                         processed++;
                         UpdateProgress(progressViewModel, processed, revitElements.Count, Translate("GridGet_Analyzing", element.Id.ToLong()));
                     }
@@ -239,9 +240,7 @@ namespace VToolsV4.GridGet.Infrastructure
                             ));
                         }
 
-                        string location = locationsByUniqueId.TryGetValue(element.UniqueId, out string? value)
-                            ? value
-                            : "N/A";
+                        var (location, maxDistanceFeet) = locationsByUniqueId[element.UniqueId];
 
                         if (_context.Api.SetParameter(element, definition, location))
                         {
@@ -269,7 +268,9 @@ namespace VToolsV4.GridGet.Infrastructure
                             ));
                         }
 
-                        refreshedElements.Add(BuildElementItem(element, location));
+                        double? maxDistanceMm = maxDistanceFeet * 304.8;
+                        bool isBeyondThreshold = maxDistanceFeet > Math.Max(0, settings.IgnoreDistanceMm) / 304.8;
+                        refreshedElements.Add(BuildElementItem(element, location, maxDistanceMm, isBeyondThreshold));
                         setIndex++;
                         UpdateProgress(progressViewModel, setIndex, revitElements.Count, Translate("GridGet_Applying", element.Id.ToLong()));
                     }
@@ -463,14 +464,20 @@ namespace VToolsV4.GridGet.Infrastructure
             return items;
         }
 
-        private static GridGetElementItem BuildElementItem(Element element, string gridLocation = "")
+        private static GridGetElementItem BuildElementItem(
+            Element element,
+            string gridLocation = "",
+            double? maxDistanceMm = null,
+            bool isBeyondThreshold = false)
         {
             return new GridGetElementItem(
                 element.UniqueId,
                 element.Id.ToLong(),
                 element.Name ?? string.Empty,
                 element.Category?.Name ?? string.Empty,
-                gridLocation
+                gridLocation,
+                maxDistanceMm,
+                isBeyondThreshold
             );
         }
 
@@ -505,7 +512,8 @@ namespace VToolsV4.GridGet.Infrastructure
                 && element.Category.AllowsBoundParameters;
         }
 
-        private static string CalculateGridLocation(Element element, GridAxes axes, double ignoreDistanceMm)
+        private static (string Location, double? MaxDistanceFeet) CalculateGridLocation(
+            Element element, GridAxes axes, double ignoreDistanceMm)
         {
             double ignoreDistanceFeet = Math.Max(0, ignoreDistanceMm) / 304.8;
 
@@ -522,7 +530,7 @@ namespace VToolsV4.GridGet.Infrastructure
 
                 if (!startFirst.IsValid || !startSecond.IsValid || !endFirst.IsValid || !endSecond.IsValid)
                 {
-                    return "N/A";
+                    return ("N/A", null);
                 }
 
                 string startFirstText = FormatParenthesizedDistance(startFirst.DistanceFeet, ignoreDistanceFeet);
@@ -530,7 +538,11 @@ namespace VToolsV4.GridGet.Infrastructure
                 string endFirstText = FormatParenthesizedDistance(endFirst.DistanceFeet, ignoreDistanceFeet);
                 string endSecondText = FormatParenthesizedDistance(endSecond.DistanceFeet, ignoreDistanceFeet);
 
-                return $"{startFirst.GridName}{startFirstText}-{startSecond.GridName}{startSecondText}/{endFirst.GridName}{endFirstText}-{endSecond.GridName}{endSecondText}";
+                string location = $"{startFirst.GridName}{startFirstText}-{startSecond.GridName}{startSecondText}/{endFirst.GridName}{endFirstText}-{endSecond.GridName}{endSecondText}";
+                double maxDistanceFeet = Math.Max(
+                    Math.Max(startFirst.DistanceFeet, startSecond.DistanceFeet),
+                    Math.Max(endFirst.DistanceFeet, endSecond.DistanceFeet));
+                return (location, maxDistanceFeet);
             }
 
             if (element.Location is LocationPoint locationPoint)
@@ -541,15 +553,15 @@ namespace VToolsV4.GridGet.Infrastructure
 
                 if (!first.IsValid || !second.IsValid)
                 {
-                    return "N/A";
+                    return ("N/A", null);
                 }
 
                 string firstText = first.GridName + FormatDashedDistance(first.DistanceFeet, ignoreDistanceFeet);
                 string secondText = second.GridName + FormatDashedDistance(second.DistanceFeet, ignoreDistanceFeet);
-                return $"{firstText}/{secondText}";
+                return ($"{firstText}/{secondText}", Math.Max(first.DistanceFeet, second.DistanceFeet));
             }
 
-            return "N/A";
+            return ("N/A", null);
         }
 
         private static XYZ FlattenPoint(XYZ point)

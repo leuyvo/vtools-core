@@ -10,7 +10,6 @@ using Autodesk.Revit.UI;
 using Autodesk.Revit.UI.Selection;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Threading;
@@ -2077,12 +2076,18 @@ namespace VToolsV4.OffsetWall.Infrastructure
                 .ToDictionary(x => x.Key, x => x.Last());
 
             List<long> wallIds = [];
+            Dictionary<long, string> referencesByWallId = [];
             foreach (OffsetWallElementItem input in inputWalls)
             {
                 if (workItemByInputId.TryGetValue(input.ElementId, out WallWorkItem? workItem)
                     && workItem.Wall.IsValidObject)
                 {
-                    wallIds.Add(workItem.Wall.Id.ToLong());
+                    long wallId = workItem.Wall.Id.ToLong();
+                    wallIds.Add(wallId);
+                    referencesByWallId[wallId] = string.Join(" • ", workItem.StructuralFrames.Concat(workItem.StructuralFloors)
+                        .Where(reference => reference.Element.IsValidObject)
+                        .Select(reference => reference.DisplayName)
+                        .Distinct());
                 }
                 else
                 {
@@ -2090,7 +2095,14 @@ namespace VToolsV4.OffsetWall.Infrastructure
                 }
             }
 
-            return RefreshWallItems(doc, wallIds);
+            IReadOnlyList<OffsetWallElementItem> refreshed = RefreshWallItems(doc, wallIds);
+            foreach (OffsetWallElementItem wall in refreshed)
+            {
+                if (referencesByWallId.TryGetValue(wall.ElementId, out string? references) && references.Length > 0)
+                    wall.StructuralReferences = references;
+            }
+
+            return refreshed;
         }
 
         private static IReadOnlyList<OffsetWallElementItem> RefreshWallItems(Document doc, IEnumerable<long> wallIds)
@@ -2120,9 +2132,7 @@ namespace VToolsV4.OffsetWall.Infrastructure
             try
             {
                 Parameter? topOffsetParameter = wall.get_Parameter(BuiltInParameter.WALL_TOP_OFFSET);
-                string topOffset = topOffsetParameter?.AsValueString()
-                    ?? topOffsetParameter?.AsDouble().ToString("G4", CultureInfo.CurrentCulture)
-                    ?? "N/A";
+                double? topOffsetMillimeters = topOffsetParameter?.AsDouble() * OffsetWallConstants.MillimetersPerFoot;
 
                 string levelName = GetWallLevelName(doc, wall);
                 item = new OffsetWallElementItem(
@@ -2130,7 +2140,7 @@ namespace VToolsV4.OffsetWall.Infrastructure
                     wall.UniqueId,
                     wall.Name ?? $"Wall {wall.Id.ToLong()}",
                     levelName,
-                    topOffset,
+                    topOffsetMillimeters,
                     wall.Category?.Name ?? "Walls"
                 );
                 return true;
@@ -2376,15 +2386,18 @@ namespace VToolsV4.OffsetWall.Infrastructure
 
         private sealed class StructureElementRef
         {
-            private StructureElementRef(Element element, Transform? linkToHostTransform)
+            private StructureElementRef(Element element, Transform? linkToHostTransform, string? linkName = null)
             {
                 Element = element;
                 LinkToHostTransform = linkToHostTransform;
+                LinkName = linkName;
             }
 
             public Element Element { get; }
             public Transform? LinkToHostTransform { get; }
+            public string? LinkName { get; }
             public bool IsLinked => LinkToHostTransform is not null;
+            public string DisplayName => $"{LinkName}{(LinkName is null ? "" : " / ")}{Element.Name} [{Element.Id.ToLong()}]";
 
             public static StructureElementRef CreateCurrent(Element element)
             {
@@ -2393,7 +2406,7 @@ namespace VToolsV4.OffsetWall.Infrastructure
 
             public static StructureElementRef CreateLinked(Element element, LinkContext context)
             {
-                return new StructureElementRef(element, context.Transform);
+                return new StructureElementRef(element, context.Transform, context.Name);
             }
         }
 

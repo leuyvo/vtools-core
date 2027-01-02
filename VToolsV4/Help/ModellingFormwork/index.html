@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelling Formwork · Hướng dẫn / User guide</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Modelling Formwork</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi" lang="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <p>Dựng tấm cốp pha trong mô hình hiện tại từ cấu kiện của mô hình Revit liên kết đã nạp.</p>
+    <ol>
+      <li>Bấm <strong>Chọn từ liên kết</strong> và chọn các cấu kiện kết cấu. Đối chiếu phần tử và liên kết trong tab <strong>Nguồn dựng hình</strong>.</li>
+      <li>Nhập <strong>Chiều dày (mm)</strong> và chọn cách tách tấm. Có thể tách thân và đầu cột, tách mặt bên và mặt đáy, hoặc bỏ qua đáy dầm hay đáy sàn theo phạm vi cần dựng.</li>
+      <li>Chọn các tham số cần chuyển từ cấu kiện sang tấm cốp pha ở phần <strong>Sao chép tham số</strong>.</li>
+      <li>Bấm <strong>Dựng cốp pha</strong>.</li>
+    </ol>
+    <h3>Kiểm tra kết quả</h3>
+    <p>Kết quả là các phần tử <code>DirectShape</code> trong mô hình hiện tại. Mở <strong>Báo cáo</strong> để kiểm tra diện tích hoặc lỗi, <strong>Định vị trong Revit</strong> để xem tấm và <strong>Xuất báo cáo</strong> để lưu kết quả.</p>
+  </article>
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <p>Create formwork panels in the current model from structural elements in a loaded Revit link.</p>
+    <ol>
+      <li>Click <strong>Pick from links</strong> and select structural elements. Verify the elements and links in <strong>Formwork sources</strong>.</li>
+      <li>Enter <strong>Thickness (mm)</strong> and select the split options. Separate the column body and head or the sides and bottom, or skip beam or floor bottoms as the scope requires.</li>
+      <li>Choose which values to transfer from structural elements to the formwork under <strong>Copy Parameters</strong>.</li>
+      <li>Click <strong>Model formwork</strong>.</li>
+    </ol>
+    <h3>Check the results</h3>
+    <p>The panels are <code>DirectShape</code> elements in the current model. Use <strong>Report</strong> to review areas or errors, <strong>Show in Revit</strong> to locate panels, and <strong>Export report</strong> to save the results.</p>
+  </article>
+</main>
+</body>
+</html>

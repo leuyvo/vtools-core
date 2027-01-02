@@ -16,15 +16,13 @@ namespace VToolsV4.Excavation.Models
             long mainElementId,
             string reportType,
             string category,
-            string message,
-            IReadOnlyList<long>? relatedElementIds = null)
+            string message)
         {
             Code = code;
             MainElementId = mainElementId;
             ReportTypeCode = reportType;
             Category = category;
             Message = message;
-            RelatedElementIds = relatedElementIds ?? [];
         }
 
         public int Code { get; }
@@ -34,7 +32,11 @@ namespace VToolsV4.Excavation.Models
         public string ReportLevel => TranslateReportLabel("Tool");
         public string Category { get; }
         public string Message { get; }
-        public IReadOnlyList<long> RelatedElementIds { get; }
+        public long? ZoneId { get; init; }
+        public IReadOnlyList<long> TerrainIds { get; init; } = [];
+        public string TerrainIdList => string.Join(", ", TerrainIds);
+        public double? ExcavationCubicMeters { get; init; }
+        public double? BackfillCubicMeters { get; init; }
         public bool IsIssue => !string.Equals(ReportTypeCode, "Success", System.StringComparison.OrdinalIgnoreCase);
     }
 }

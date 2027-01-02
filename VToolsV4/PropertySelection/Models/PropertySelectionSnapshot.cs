@@ -13,16 +13,19 @@ namespace VToolsV4.PropertySelection.Models
         public PropertySelectionSnapshot(
             IReadOnlyList<PropertySelectionParameter> parameters,
             int sourceElementCount,
-            string scopeDescription
+            string scopeDescription,
+            IReadOnlyList<PropertySelectionValue> categories
         )
         {
             Parameters = parameters;
             SourceElementCount = sourceElementCount;
             ScopeDescription = scopeDescription;
+            Categories = categories;
         }
 
         public IReadOnlyList<PropertySelectionParameter> Parameters { get; }
         public int SourceElementCount { get; }
         public string ScopeDescription { get; }
+        public IReadOnlyList<PropertySelectionValue> Categories { get; }
     }
 }

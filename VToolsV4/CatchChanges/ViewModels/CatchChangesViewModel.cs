@@ -29,6 +29,9 @@ namespace VToolsV4.CatchChanges.ViewModels
         private string _snapshotName;
         private string _snapshotSaveFilePath;
         private string _baselineFilePath = string.Empty;
+        private string _comparedBaselineName = string.Empty;
+        private string _comparedDocumentTitle = string.Empty;
+        private bool _hasCompared;
         private string _statusMessage = Translate("CatchChanges_InitialStatus");
         private bool _createColoredView = true;
         private bool _isBusy;
@@ -63,8 +66,8 @@ namespace VToolsV4.CatchChanges.ViewModels
             BrowseBaselineCommand = new RelayCommand(_ => BrowseBaselinePath(), _ => !_isBusy);
             CompareCommand = new RelayCommand(async _ => await CompareAsync(), _ => CanCompare());
             ExportReportCommand = new RelayCommand(async _ => await ExportReportAsync(), _ => CanExportReport());
-            ShowSelectedElementCommand = new RelayCommand(async _ => await ShowSelectedElementAsync(), _ => CanShowSelectedElement());
-            ZoomToDeletedElementCommand = new RelayCommand(async _ => await ZoomToDeletedElementAsync(), _ => CanZoomToDeletedElement());
+            LocateChangeCommand = new RelayCommand(async _ => await LocateChangeAsync(),
+                _ => !IsBusy && SelectedReportElement?.CanLocate == true);
             ClearReportCommand = new RelayCommand(_ => ClearReport(), _ => ReportElements.Count > 0 && !_isBusy);
             CloseCommand = new RelayCommand(parameter =>
             {
@@ -77,6 +80,9 @@ namespace VToolsV4.CatchChanges.ViewModels
 
         public ObservableCollection<ReportElementItem> ReportElements { get; }
         public ObservableCollection<string> LogLines { get; }
+        public string CurrentModel => _gateway.GetActiveDocumentTitle();
+
+        public void RefreshCurrentModel() => OnPropertyChanged(nameof(CurrentModel));
 
         public string SnapshotName
         {
@@ -181,6 +187,14 @@ namespace VToolsV4.CatchChanges.ViewModels
         }
 
         public int ReportCount => ReportElements.Count;
+        public string LocateChangeLabel => Translate(SelectedReportElement?.IsDeleted == true
+            ? "CatchChanges_LocateOldPosition" : "CatchChanges_Locate");
+        public bool SelectedLocationUnavailable => SelectedReportElement?.CanLocate == false;
+        public string EmptyReportMessage => Translate(_hasCompared ? "CatchChanges_NoChanges" : "CatchChanges_EmptyReport");
+        public string ComparedModels => _hasCompared
+            ? Translate("CatchChanges_ComparedModels", _comparedBaselineName, OldElementCount,
+                _comparedDocumentTitle, CurrentElementCount)
+            : string.Empty;
 
         public ReportElementItem? SelectedReportElement
         {
@@ -189,6 +203,8 @@ namespace VToolsV4.CatchChanges.ViewModels
             {
                 if (SetProperty(ref _selectedReportElement, value))
                 {
+                    OnPropertyChanged(nameof(LocateChangeLabel));
+                    OnPropertyChanged(nameof(SelectedLocationUnavailable));
                     CommandManager.InvalidateRequerySuggested();
                 }
             }
@@ -199,8 +215,7 @@ namespace VToolsV4.CatchChanges.ViewModels
         public ICommand BrowseBaselineCommand { get; }
         public ICommand CompareCommand { get; }
         public ICommand ExportReportCommand { get; }
-        public ICommand ShowSelectedElementCommand { get; }
-        public ICommand ZoomToDeletedElementCommand { get; }
+        public ICommand LocateChangeCommand { get; }
         public ICommand ClearReportCommand { get; }
         public ICommand CloseCommand { get; }
 
@@ -213,8 +228,8 @@ namespace VToolsV4.CatchChanges.ViewModels
                     SnapshotSaveFilePath = _snapshotStore.BuildDefaultSnapshotPath(_gateway.GetRevitVersion(), SnapshotName);
                 }
 
-                AppendLog(Translate("CatchChanges_CaptureStarting"));
-                var progress = new Progress<string>(AppendLog);
+                ShowProgress(Translate("CatchChanges_CaptureStarting"));
+                var progress = new Progress<string>(ShowProgress);
                 var result = await _gateway.CaptureSnapshotAsync(SnapshotName, progress);
                 if (!result.IsSuccess)
                 {
@@ -232,11 +247,11 @@ namespace VToolsV4.CatchChanges.ViewModels
         {
             await RunBusyAsync(async () =>
             {
-                AppendLog(Translate("CatchChanges_LoadingBaseline"));
+                ShowProgress(Translate("CatchChanges_LoadingBaseline"));
                 SnapshotFile baseline = await _snapshotStore.LoadAsync(BaselineFilePath);
 
-                AppendLog(Translate("CatchChanges_CompareStarting"));
-                var progress = new Progress<string>(AppendLog);
+                ShowProgress(Translate("CatchChanges_CompareStarting"));
+                var progress = new Progress<string>(ShowProgress);
                 var result = await _gateway.CompareSnapshotAsync(baseline, CreateColoredView, progress);
                 if (!result.IsSuccess)
                 {
@@ -262,6 +277,7 @@ namespace VToolsV4.CatchChanges.ViewModels
 
             await RunBusyAsync(async () =>
             {
+                ShowProgress(Translate("CatchChanges_ExportingReport"));
                 await _reportExporter.ExportAsync(ReportElements.ToList(), filePath);
                 StatusMessage = Translate("Common_ReportExported", filePath);
                 AppendLog(StatusMessage);
@@ -269,32 +285,27 @@ namespace VToolsV4.CatchChanges.ViewModels
             });
         }
 
-        private async Task ShowSelectedElementAsync()
+        private async Task LocateChangeAsync()
         {
-            if (SelectedReportElement is null)
+            if (SelectedReportElement is not { CanLocate: true } item)
             {
                 return;
             }
 
-            await _gateway.ShowElementsAsync([SelectedReportElement.ElementId]);
-        }
-
-        private async Task ZoomToDeletedElementAsync()
-        {
-            if (SelectedReportElement?.BoundingBoxMinPoint is null
-                || SelectedReportElement.BoundingBoxMaxPoint is null)
+            await RunBusyAsync(async () =>
             {
-                return;
-            }
-
-            await _gateway.ZoomToBoxAsync(
-                SelectedReportElement.BoundingBoxMinPoint,
-                SelectedReportElement.BoundingBoxMaxPoint
-            );
+                await _gateway.LocateChangeAsync(item);
+                StatusMessage = Translate(item.IsDeleted ? "CatchChanges_OldPositionShown" : "CatchChanges_ElementShown",
+                    item.ElementId);
+            });
         }
 
         private void ApplyComparisonResult(SnapshotComparisonResult result)
         {
+            _hasCompared = true;
+            _comparedBaselineName = string.IsNullOrWhiteSpace(result.BaselineName)
+                ? Path.GetFileName(BaselineFilePath) : result.BaselineName;
+            _comparedDocumentTitle = result.CurrentDocumentTitle;
             ReportElements.Clear();
             foreach (ReportElementItem item in result.ReportElements)
             {
@@ -309,12 +320,15 @@ namespace VToolsV4.CatchChanges.ViewModels
             LocationChangedCount = result.LocationChangedCount;
             ParameterChangedCount = result.ParameterChangedCount;
             SelectedReportElement = ReportElements.FirstOrDefault();
+            OnPropertyChanged(nameof(ComparedModels));
+            OnPropertyChanged(nameof(EmptyReportMessage));
             OnPropertyChanged(nameof(ReportCount));
             CommandManager.InvalidateRequerySuggested();
         }
 
         private void ClearReport()
         {
+            _hasCompared = false;
             ReportElements.Clear();
             SelectedReportElement = null;
             OldElementCount = 0;
@@ -326,6 +340,8 @@ namespace VToolsV4.CatchChanges.ViewModels
             ParameterChangedCount = 0;
             StatusMessage = Translate("CatchChanges_ReportCleared");
             AppendLog(StatusMessage);
+            OnPropertyChanged(nameof(ComparedModels));
+            OnPropertyChanged(nameof(EmptyReportMessage));
             OnPropertyChanged(nameof(ReportCount));
             CommandManager.InvalidateRequerySuggested();
         }
@@ -417,20 +433,14 @@ namespace VToolsV4.CatchChanges.ViewModels
             return !_isBusy && ReportElements.Count > 0;
         }
 
-        private bool CanShowSelectedElement()
+        private void ShowProgress(string message)
         {
-            return !_isBusy
-                && SelectedReportElement is not null
-                && !SelectedReportElement.IsDeleted
-                && SelectedReportElement.ElementId > 0;
-        }
+            if (IsBusy)
+            {
+                StatusMessage = message;
+            }
 
-        private bool CanZoomToDeletedElement()
-        {
-            return !_isBusy
-                && SelectedReportElement?.IsDeleted == true
-                && SelectedReportElement.BoundingBoxMinPoint is not null
-                && SelectedReportElement.BoundingBoxMaxPoint is not null;
+            AppendLog(message);
         }
 
         private void AppendLog(string message)

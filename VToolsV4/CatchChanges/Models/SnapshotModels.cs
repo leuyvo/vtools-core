@@ -117,6 +117,7 @@ namespace VToolsV4.CatchChanges.Models
     public sealed class SnapshotComparisonResult
     {
         public string BaselineName { get; init; } = string.Empty;
+        public string CurrentDocumentTitle { get; init; } = string.Empty;
         public DateTime BaselineCreatedTime { get; init; }
         public string BaselineVersion { get; init; } = string.Empty;
         public int TotalOldElements { get; init; }
@@ -139,6 +140,12 @@ namespace VToolsV4.CatchChanges.Models
         public string Name { get; set; } = string.Empty;
         public string Category { get; set; } = string.Empty;
         public bool IsDeleted { get; set; }
+        public string? PreviousName { get; init; }
+        public string BeforeName => IsDeleted ? Name : PreviousName ?? "—";
+        public string AfterName => IsDeleted ? "—" : Name;
+        public bool CanLocate => IsDeleted
+            ? BoundingBoxMinPoint is not null && BoundingBoxMaxPoint is not null
+            : !string.IsNullOrWhiteSpace(UniqueId);
         public bool IsNew { get; set; }
         public bool IsChanged { get; set; }
         public string Message { get; set; } = string.Empty;

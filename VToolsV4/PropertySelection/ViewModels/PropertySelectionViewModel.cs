@@ -28,6 +28,9 @@ namespace VToolsV4.PropertySelection.ViewModels
         private bool isAndOperator = true;
         private bool suppressSelectionUpdate;
         private IReadOnlyList<long> currentSelectedElementIds = [];
+        private PropertySelectionValue? selectedCategory;
+        private PropertySelectionParameter? selectedParameter;
+        private HashSet<long>? categoryIds;
         private int sourceElementCount;
         private int filteredElementsCount;
         private int selectedValuesCount;
@@ -39,6 +42,9 @@ namespace VToolsV4.PropertySelection.ViewModels
             this.gateway = gateway ?? throw new ArgumentNullException(nameof(gateway));
 
             RefreshCommand = new RelayCommand(async _ => await RefreshAsync(), _ => CanRefresh());
+            LoadValuesCommand = new RelayCommand(
+                async parameter => await LoadValuesAsync((PropertySelectionParameter)parameter!),
+                parameter => CanRefresh() && parameter is PropertySelectionParameter { IsValuesLoaded: false });
             ClearCommand = new RelayCommand(async _ => await ClearAsync(), _ => CanClear());
             ShowSelectedCommand = new RelayCommand(async _ => await ShowSelectedAsync(), _ => CanShowSelected());
             CloseCommand = new RelayCommand(_ => CloseRequested?.Invoke(this, EventArgs.Empty));
@@ -47,8 +53,41 @@ namespace VToolsV4.PropertySelection.ViewModels
         public event EventHandler? CloseRequested;
 
         public ObservableCollection<PropertySelectionParameter> Parameters { get; } = [];
+        public ObservableCollection<PropertySelectionValue> Categories { get; } = [];
+        public IReadOnlyList<PropertySelectionValue> VisibleValues => SelectedParameter?.Values
+            .Where(value => value.ElementCount > 0)
+            .ToList() ?? [];
+
+        public PropertySelectionParameter? SelectedParameter
+        {
+            get => selectedParameter;
+            set
+            {
+                if (SetProperty(ref selectedParameter, value))
+                    OnPropertyChanged(nameof(VisibleValues));
+            }
+        }
+
+        public PropertySelectionValue? SelectedCategory
+        {
+            get => selectedCategory;
+            set
+            {
+                if (!SetProperty(ref selectedCategory, value))
+                    return;
+
+                categoryIds = value is { ElementIds.Count: > 0 } ? [.. value.ElementIds] : null;
+                foreach (PropertySelectionValue item in GetLoadedValues())
+                    item.SetCategoryScope(categoryIds);
+
+                OnPropertyChanged(nameof(VisibleValues));
+                if (!IsBusy && HasCheckedValues())
+                    _ = ApplyCurrentFilterAsync();
+            }
+        }
 
         public ICommand RefreshCommand { get; }
+        public ICommand LoadValuesCommand { get; }
         public ICommand ClearCommand { get; }
         public ICommand ShowSelectedCommand { get; }
         public ICommand CloseCommand { get; }
@@ -153,6 +192,11 @@ namespace VToolsV4.PropertySelection.ViewModels
             await operationGate.WaitAsync();
             try
             {
+                if (parameter.IsValuesLoaded || !Parameters.Contains(parameter))
+                {
+                    return;
+                }
+
                 IsBusy = true;
                 parameter.IsLoadingValues = true;
                 StatusMessage = Translate("PropertySelection_LoadingValues", parameter.Name);
@@ -168,8 +212,12 @@ namespace VToolsV4.PropertySelection.ViewModels
                 parameter.ReplaceValues(result.Result);
                 foreach (PropertySelectionValue value in parameter.Values)
                 {
+                    value.SetCategoryScope(categoryIds);
                     value.PropertyChanged += OnValuePropertyChanged;
                 }
+
+                if (parameter == SelectedParameter)
+                    OnPropertyChanged(nameof(VisibleValues));
 
                 StatusMessage = Translate("PropertySelection_ValuesLoaded", parameter.Values.Count, parameter.Name);
             }
@@ -187,8 +235,10 @@ namespace VToolsV4.PropertySelection.ViewModels
 
         private bool CanClear()
         {
-            return !IsBusy && SelectedValuesCount > 0;
+            return !IsBusy && HasCheckedValues();
         }
+
+        private bool HasCheckedValues() => GetLoadedValues().Any(value => value.IsSelected);
 
         private bool CanShowSelected()
         {
@@ -204,7 +254,10 @@ namespace VToolsV4.PropertySelection.ViewModels
                 StatusMessage = Translate("PropertySelection_Reading");
                 UnsubscribeValueHandlers();
                 Parameters.Clear();
+                Categories.Clear();
+                SelectedCategory = null;
                 SourceElementCount = 0;
+                ScopeDescription = string.Empty;
                 SetCurrentSelectedElementIds([]);
                 SelectedValuesCount = 0;
 
@@ -219,6 +272,11 @@ namespace VToolsV4.PropertySelection.ViewModels
                 {
                     Parameters.Add(parameter);
                 }
+
+                Categories.Add(new PropertySelectionValue(Translate("Formwork_AllCategories"), []));
+                foreach (PropertySelectionValue category in result.Result.Categories)
+                    Categories.Add(category);
+                SelectedCategory = Categories[0];
 
                 SourceElementCount = result.Result.SourceElementCount;
                 ScopeDescription = result.Result.ScopeDescription;
@@ -238,6 +296,7 @@ namespace VToolsV4.PropertySelection.ViewModels
             await operationGate.WaitAsync();
             try
             {
+                IsBusy = true;
                 suppressSelectionUpdate = true;
                 foreach (PropertySelectionValue value in GetLoadedValues())
                 {
@@ -254,6 +313,7 @@ namespace VToolsV4.PropertySelection.ViewModels
             finally
             {
                 suppressSelectionUpdate = false;
+                IsBusy = false;
                 operationGate.Release();
             }
         }
@@ -292,7 +352,7 @@ namespace VToolsV4.PropertySelection.ViewModels
             try
             {
                 List<PropertySelectionValue> selectedValues = GetLoadedValues()
-                    .Where(x => x.IsEnabled && x.IsSelected)
+                    .Where(x => x.IsEnabled && x.IsSelected && x.ElementCount > 0)
                     .ToList();
 
                 List<long> filteredIds = BuildFilteredElementIds(selectedValues);
@@ -308,7 +368,7 @@ namespace VToolsV4.PropertySelection.ViewModels
 
                 StatusMessage = selectedValues.Count == 0
                     ? Translate("PropertySelection_NoValuesSelected")
-                    : Translate("PropertySelection_SelectedValues", filteredIds.Count, selectedValues.Count);
+                    : Translate("PropertySelection_FilterResult", filteredIds.Count, selectedValues.Count);
             }
             finally
             {
@@ -339,6 +399,8 @@ namespace VToolsV4.PropertySelection.ViewModels
                 }
             }
 
+            if (categoryIds is not null)
+                ids.IntersectWith(categoryIds);
             return ids.OrderBy(x => x).ToList();
         }
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculate Formwork / Tính toán Cốp pha · Hướng dẫn / User guide</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Calculate Formwork / Tính toán Cốp pha</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi" lang="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <p>Phân tích diện tích cốp pha của cấu kiện trong mô hình hiện tại và trừ phần tiếp xúc với cấu kiện lân cận.</p>
+    <ol>
+      <li>Chọn cấu kiện trong Revit rồi bấm <strong>Lấy lựa chọn</strong>. Kiểm tra <strong>Danh mục</strong> và <strong>Vật liệu</strong> cho phạm vi cần phân tích.</li>
+      <li>Bấm <strong>Phân tích lựa chọn</strong>. So sánh <strong>Gốc (m²)</strong>, <strong>Tiếp xúc (m²)</strong> và <strong>Còn lại (m²)</strong>.</li>
+      <li>Nếu cần đặt tên kết quả theo dữ liệu mô hình, chọn <strong>Tham số tên cấu kiện</strong> trong phần báo cáo. Khi thay đổi tập cấu kiện hoặc thiết lập phân tích, chạy phân tích lại.</li>
+      <li>Bấm <strong>Lưu vào tham số</strong> sau khi kiểm tra kết quả.</li>
+    </ol>
+    <h3>Kiểm tra kết quả</h3>
+    <p>Xem <strong>Xem lỗi</strong> hoặc tab <strong>Báo cáo</strong> khi một cấu kiện không tính được. Kiểm tra các tham số dùng chung <code>LUV.FM.*</code> trên một cấu kiện sau khi lưu.</p>
+  </article>
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <p>Calculate formwork area for elements in the current model and subtract contact with neighboring elements.</p>
+    <ol>
+      <li>Select elements in Revit and click <strong>Get Selection</strong>. Review <strong>Category</strong> and <strong>Material</strong> for the scope you want to analyze.</li>
+      <li>Click <strong>Analyze Selection</strong>. Compare <strong>Original (m²)</strong>, <strong>Contact (m²)</strong>, and <strong>Remaining (m²)</strong>.</li>
+      <li>Select an <strong>Element name parameter</strong> in the report area if the output names should come from model data. Reanalyze after adding elements or changing the analysis settings.</li>
+      <li>Click <strong>Save To Parameters</strong> after reviewing the results.</li>
+    </ol>
+    <h3>Check the results</h3>
+    <p>Open <strong>View Errors</strong> or <strong>Report</strong> to investigate elements that could not be calculated. Check the <code>LUV.FM.*</code> shared parameters on a sample element after saving.</p>
+  </article>
+</main>
+</body>
+</html>

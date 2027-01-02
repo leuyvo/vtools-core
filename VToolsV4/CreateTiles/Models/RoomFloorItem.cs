@@ -22,6 +22,8 @@ namespace VToolsV4.CreateTiles.Models
         public string Category { get; init; } = string.Empty;
         public long TileTypeId { get; init; }
         public string TileTypeName { get; init; } = string.Empty;
+        public long? ExistingStarterTileId { get; init; }
+        public long? StarterTileId => CreatedTileId > 0 ? CreatedTileId : ExistingStarterTileId;
 
         public bool PlaceTile
         {
@@ -44,7 +46,13 @@ namespace VToolsV4.CreateTiles.Models
         public long CreatedTileId
         {
             get => _createdTileId;
-            set => SetProperty(ref _createdTileId, value);
+            set
+            {
+                if (SetProperty(ref _createdTileId, value))
+                {
+                    OnPropertyChanged(nameof(StarterTileId));
+                }
+            }
         }
 
         public string Message

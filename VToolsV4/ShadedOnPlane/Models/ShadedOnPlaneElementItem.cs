@@ -4,10 +4,20 @@
 // Original author: Lê Uy Võ
 // Website: https://leuyvo.com
 
+using VToolsV4.Core.ViewModels;
+
 namespace VToolsV4.ShadedOnPlane.Models
 {
-    public sealed class ShadedOnPlaneElementItem
+    public sealed class ShadedOnPlaneElementItem : ViewModelBase
     {
+        private double? _projectedArea;
+
+        public double? ProjectedArea
+        {
+            get => _projectedArea;
+            set => SetProperty(ref _projectedArea, value);
+        }
+
         public long ElementId { get; set; }
         public long LinkInstanceId { get; set; }
         public long LinkedElementId { get; set; }

@@ -12,6 +12,8 @@ namespace VToolsV4.GridGet.Models
         public int TotalGridCount { get; init; }
         public int FirstAxisGridCount { get; init; }
         public int SecondAxisGridCount { get; init; }
+        public string FirstAxisGridNames { get; init; } = string.Empty;
+        public string SecondAxisGridNames { get; init; } = string.Empty;
         public bool CanCalculate => FirstAxisGridCount > 0 && SecondAxisGridCount > 0;
 
         public string StatusMessage
@@ -25,10 +27,10 @@ namespace VToolsV4.GridGet.Models
 
                 if (!CanCalculate)
                 {
-                    return $"Loaded {TotalGridCount} straight grid(s), but two grid directions are required.";
+                    return Translate("GridGet_NeedTwoDirections", TotalGridCount);
                 }
 
-                return $"Loaded {TotalGridCount} straight grid(s) across two directions.";
+                return Translate("GridGet_GridsLoaded", TotalGridCount);
             }
         }
     }

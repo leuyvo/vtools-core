@@ -27,6 +27,7 @@ namespace VToolsV4.BeamViewSection.Infrastructure
     public sealed class RevitBeamViewSectionGateway(IRevitContext context) : IBeamViewSectionGateway
     {
         private const double MinInternalLength = 1e-9;
+        private const int HorizontalSectionCount = 3;
         private static readonly Regex ParameterTokenRegex = new(@"\{(.*?)\}", RegexOptions.Compiled);
 
         private readonly IRevitContext _context = context ?? throw new ArgumentNullException(nameof(context));
@@ -115,6 +116,66 @@ namespace VToolsV4.BeamViewSection.Infrastructure
                 return ExecutorResult<IReadOnlyList<BeamElementItem>>.Success(
                     BuildBeamItems(uidoc.Document, picked.Select(x => x.ElementId).ToList())
                 );
+            });
+        }
+
+        public Task<ExecutorResult<IReadOnlyList<BeamSectionNamePreview>>> PreviewSectionNamesAsync(
+            IReadOnlyList<BeamElementItem> beams,
+            BeamViewSectionProfile profile)
+        {
+            return _context.Executor.RunAsync(app =>
+            {
+                Document? doc = app.ActiveUIDocument?.Document;
+                if (doc is null)
+                {
+                    return ExecutorResult<IReadOnlyList<BeamSectionNamePreview>>.Failure(Translate("Common_NoActiveDocument"));
+                }
+
+                HashSet<string> existingNames = GetExistingViewNames(doc);
+                var requestedNames = new List<(BeamElementItem Item, bool Available, string Vertical, string[] Horizontal)>();
+                foreach (BeamElementItem item in beams)
+                {
+                    if (ResolveElement(doc, item) is not FamilyInstance beam || !IsStructuralFraming(beam))
+                    {
+                        requestedNames.Add((item, false, string.Empty, []));
+                        continue;
+                    }
+
+                    string vertical = profile.CreateVerticalSection
+                        ? SanitizeViewName(BuildViewName(beam, profile.VerticalViewNamePattern))
+                        : string.Empty;
+                    string[] horizontal = profile.CreateHorizontalSection
+                        ? Enumerable.Range(1, HorizontalSectionCount)
+                            .Select(index => SanitizeViewName(BuildHorizontalViewName(beam, profile, index)))
+                            .ToArray()
+                        : [];
+                    requestedNames.Add((item, true, vertical, horizontal));
+                }
+
+                var duplicates = requestedNames.SelectMany(row => row.Horizontal.Prepend(row.Vertical))
+                    .Where(name => name.Length > 0)
+                    .GroupBy(name => name, existingNames.Comparer)
+                    .Where(group => group.Count() > 1 || existingNames.Contains(group.Key))
+                    .Select(group => group.Key)
+                    .ToHashSet(existingNames.Comparer);
+
+                List<BeamSectionNamePreview> rows = [];
+                foreach (var row in requestedNames)
+                {
+                    string status = string.Empty;
+                    if (!row.Available)
+                    {
+                        status = Translate("BeamViewSection_NotABeam");
+                    }
+                    else if (row.Horizontal.Prepend(row.Vertical).Any(duplicates.Contains))
+                    {
+                        status = Translate("BeamViewSection_NameConflict");
+                    }
+
+                    rows.Add(new BeamSectionNamePreview(row.Item.ElementId, row.Item.Name, row.Vertical,
+                        string.Join(", ", row.Horizontal), status));
+                }
+                return ExecutorResult<IReadOnlyList<BeamSectionNamePreview>>.Success(rows);
             });
         }
 
@@ -248,7 +309,7 @@ namespace VToolsV4.BeamViewSection.Infrastructure
 
                         if (profile.CreateHorizontalSection && horizontalViewFamilyType is not null)
                         {
-                            for (int index = 1; index <= 3; index++)
+                            for (int index = 1; index <= HorizontalSectionCount; index++)
                             {
                                 CreateHorizontalSection(
                                     doc,
@@ -391,8 +452,7 @@ namespace VToolsV4.BeamViewSection.Infrastructure
             }
 
             result.CreatedViews++;
-            string baseName = BuildViewName(beam, profile.HorizontalViewNamePattern);
-            ConfigureView(doc, view, viewTemplate, $"{baseName}_{sectionIndex}", beam.Id.ToLong(), result, "horizontal");
+            ConfigureView(doc, view, viewTemplate, BuildHorizontalViewName(beam, profile, sectionIndex), beam.Id.ToLong(), result, "horizontal");
             CreateDimensions(doc, beam, view, dimensionType, height, width, profile.HorizontalBottomOffsetMm, profile.HorizontalLeftOffsetMm, result);
         }
 
@@ -790,6 +850,11 @@ namespace VToolsV4.BeamViewSection.Infrastructure
             }
         }
 
+        private static string BuildHorizontalViewName(FamilyInstance beam, BeamViewSectionProfile profile, int index)
+        {
+            return $"{BuildViewName(beam, profile.HorizontalViewNamePattern)}_{index}";
+        }
+
         private static string BuildViewName(FamilyInstance beam, string pattern)
         {
             string result = string.IsNullOrWhiteSpace(pattern)
@@ -871,11 +936,7 @@ namespace VToolsV4.BeamViewSection.Infrastructure
                 cleanName = "Beam Section";
             }
 
-            HashSet<string> existingNames = new FilteredElementCollector(doc)
-                .OfClass(typeof(View))
-                .Cast<View>()
-                .Select(x => x.Name)
-                .ToHashSet(StringComparer.CurrentCultureIgnoreCase);
+            HashSet<string> existingNames = GetExistingViewNames(doc);
 
             if (!existingNames.Contains(cleanName))
             {
@@ -893,6 +954,12 @@ namespace VToolsV4.BeamViewSection.Infrastructure
 
             return $"{cleanName}_{Guid.NewGuid():N}";
         }
+
+        private static HashSet<string> GetExistingViewNames(Document doc) => new FilteredElementCollector(doc)
+            .OfClass(typeof(View))
+            .Cast<View>()
+            .Select(view => view.Name)
+            .ToHashSet(StringComparer.CurrentCultureIgnoreCase);
 
         private static double MmToInternal(double millimeters)
         {

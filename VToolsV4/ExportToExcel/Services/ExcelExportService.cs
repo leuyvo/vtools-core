@@ -21,7 +21,7 @@ namespace VToolsV4.ExportToExcel.Services
         private const int TitleRowIndex = 1;
         private const int TitleColumnIndex = 1;
         private const int HeaderRowIndex = 3;
-        private const int ContentStartColumnIndex = 2;
+        internal const int ContentStartColumnIndex = 2;
         private const int ContentStartRowIndex = HeaderRowIndex + 1;
 
         public int Export(IReadOnlyList<ExportSchedule> exportSchedules, string saveFilePath, ExportToExcelSettings settings)

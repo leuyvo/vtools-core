@@ -3,232 +3,230 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:core="clr-namespace:VToolsV4.Core"
         Title="{core:Localize CopyParameter_Title}"
-        Height="660"
-        Width="980"
-        MinHeight="560"
-        MinWidth="860"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="{DynamicResource BackgroundBrush}">
-
+        Style="{DynamicResource BatchToolWindow}"
+        Width="1120" Height="650" MinWidth="640" MinHeight="320"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="CopyPairRow" TargetType="DataGridRow" BasedOn="{StaticResource BatchToolGridRow}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsApplied}" Value="False">
+                        <Setter Property="Opacity" Value="0.62"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-
-                <StackPanel Grid.Column="0">
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="×"
+                            AutomationProperties.Name="{core:Localize Close}"
+                            Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="CopyParameter"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE8C8;" Style="{StaticResource BatchToolTitleIcon}"/>
                     <TextBlock Text="{core:Localize CopyParameter_Title}"
-                               Style="{StaticResource WindowHeaderText}"
-                               Foreground="{StaticResource PrimaryBrush}"/>
-                    <TextBlock Text="{Binding StatusMessage}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               Margin="10,0,10,10"
-                               TextWrapping="Wrap"/>
-                </StackPanel>
+                               Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
 
-                <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize Common_Elements}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding ElementCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
+            <Border Grid.Row="1" Style="{StaticResource BatchToolToolbar}">
+                <WrapPanel>
+                    <Button Content="{core:Localize Common_PickElements}"
+                            Command="{Binding PickElementsCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            Style="{StaticResource BatchToolButton}" Margin="0,0,9,0"/>
+                    <Button Content="{core:Localize BatchTool_GetSelection}" Command="{Binding GetSelectedElementsCommand}"
+                            Style="{StaticResource BatchToolButton}" Margin="0,0,9,0"/>
+                    <Button Content="{core:Localize CopyParameter_AddPair}" Command="{Binding OpenPairEditorCommand}"
+                            Style="{StaticResource BatchToolButton}" Margin="0,0,9,0"/>
+                    <Button Content="{core:Localize CopyParameter_RemovePair}" Command="{Binding RemoveParameterPairCommand}"
+                            Style="{StaticResource BatchToolButton}"/>
+                </WrapPanel>
+            </Border>
 
-                <StackPanel Grid.Column="2" Margin="16,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize Common_Parameters}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding AvailableParameterCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="3" Margin="16,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize CopyParameter_Pairs}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding AppliedParameterPairsCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="4" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize CopyParameter_Copied}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding CopiedParameters}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <Grid>
+            <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="0.95*"/>
-                    <ColumnDefinition Width="1.35*"/>
+                    <ColumnDefinition Width="28*" MinWidth="228"/>
+                    <ColumnDefinition Width="72*"/>
                 </Grid.ColumnDefinitions>
 
-                <Grid Grid.Column="0" Margin="0,0,12,0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                <Border Style="{StaticResource BatchToolSettingsPane}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{core:Localize BatchTool_Settings}" Style="{StaticResource BatchToolSectionTitle}"/>
+                            <Label Content="{core:Localize CopyParameter_Scope}" Style="{StaticResource BatchToolFieldLabel}"
+                                   Target="{Binding ElementName=ScopeDetails}"/>
+                            <ToggleButton x:Name="ScopeDetails" Content="{Binding SelectionScope}"
+                                          ToolTip="{core:Localize Common_Elements}"
+                                          FocusVisualStyle="{StaticResource BatchToolKeyboardFocus}"
+                                          Margin="0,0,0,12" SnapsToDevicePixels="True">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Style="{StaticResource BatchToolField}" BorderThickness="2">
+                                            <DockPanel>
+                                                <Path DockPanel.Dock="Right" Data="M 0 0 L 4 4 L 8 0"
+                                                      Stroke="{StaticResource BatchToolTableHeadingText}"
+                                                      VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                                <ContentPresenter/>
+                                            </DockPanel>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
-                        <Button Content="{core:Localize Common_PickElements}"
-                                Command="{Binding PickElementsCommand}"
-                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="130"
-                                Margin="0,0,8,0"/>
-                        <Button Content="{core:Localize Common_GetSelected}"
-                                Command="{Binding GetSelectedElementsCommand}"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="130"
-                                Margin="0,0,8,0"/>
-                        <Button Content="{core:Localize Clear}"
-                                Command="{Binding ClearElementsCommand}"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="90"/>
-                    </StackPanel>
+                            <StackPanel Margin="0,0,0,12"
+                                        Visibility="{Binding IsChecked, ElementName=ScopeDetails, Converter={StaticResource BatchToolVisibility}}">
+                                <DataGrid ItemsSource="{Binding Elements}" AutoGenerateColumns="False" IsReadOnly="True"
+                                          MaxHeight="155" Style="{StaticResource BatchToolGrid}" RowHeight="34"
+                                          AutomationProperties.Name="{core:Localize Common_Elements}">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="Auto"
+                                                            ElementStyle="{StaticResource BatchToolCellText}"/>
+                                        <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"
+                                                            ElementStyle="{StaticResource BatchToolCellText}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                                <Button Content="{core:Localize Clear}" Command="{Binding ClearElementsCommand}"
+                                        HorizontalAlignment="Left" Style="{StaticResource BatchToolButton}" Margin="0,8,0,0"/>
+                            </StackPanel>
 
-                    <DataGrid Grid.Row="1"
-                              ItemsSource="{Binding Elements}"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              CanUserDeleteRows="False"
-                              HeadersVisibility="Column"
-                              BorderBrush="{StaticResource PrimaryLightBrush}"
-                              BorderThickness="1">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="Id"
-                                                Binding="{Binding ElementId}"
-                                                Width="90"/>
-                            <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}"
-                                                Binding="{Binding Name}"
-                                                Width="*"/>
-                            <DataGridTextColumn Header="{core:Localize Common_Category}"
-                                                Binding="{Binding CategoryName}"
-                                                Width="140"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Grid>
+                            <Label Content="{core:Localize CopyParameter_Level}" Style="{StaticResource BatchToolFieldLabel}"/>
+                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,12">
+                                <TextBlock Text="{Binding SelectionLevel}" TextWrapping="Wrap"/>
+                            </Border>
 
-                <Grid Grid.Column="1">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                            <CheckBox Content="{core:Localize CopyParameter_ApplySelectedPair}"
+                                      IsChecked="{Binding SelectedParameterPair.IsApplied, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      Foreground="{StaticResource BatchToolLabelText}">
+                                <CheckBox.Style>
+                                    <Style TargetType="CheckBox" BasedOn="{StaticResource BatchToolCheckBox}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SelectedParameterPair}" Value="{x:Null}">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                            </CheckBox>
 
-                    <Grid Grid.Row="0" Margin="0,0,0,8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,16,0,0" Style="{StaticResource BatchToolIdlePanel}"
+                                        Visibility="{Binding IsPairEditorOpen, Converter={StaticResource BatchToolVisibility}}">
+                                <Label Content="{core:Localize Common_Source}" Target="{Binding ElementName=SourceParameter}"
+                                       Style="{StaticResource BatchToolFieldLabel}"/>
+                                <ComboBox x:Name="SourceParameter" ItemsSource="{Binding AvailableParameters}"
+                                          SelectedItem="{Binding SelectedSourceParameter, Mode=TwoWay}" DisplayMemberPath="DisplayName"
+                                          Style="{StaticResource BatchToolComboBox}" Margin="0,0,0,8"/>
+                                <Label Content="{core:Localize CopyParameter_Destination}" Target="{Binding ElementName=DestinationParameter}"
+                                       Style="{StaticResource BatchToolFieldLabel}"/>
+                                <ComboBox x:Name="DestinationParameter" ItemsSource="{Binding DestinationParameters}"
+                                          SelectedItem="{Binding SelectedDestinationParameter, Mode=TwoWay}" DisplayMemberPath="DisplayName"
+                                          Style="{StaticResource BatchToolComboBox}" Margin="0,0,0,8"/>
+                                <Button Content="{core:Localize CopyParameter_AddPair}" Command="{Binding AddParameterPairCommand}"
+                                        HorizontalAlignment="Left" Style="{StaticResource BatchToolButton}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
 
-                        <ComboBox Grid.Column="0"
-                                  ItemsSource="{Binding AvailableParameters}"
-                                  SelectedItem="{Binding SelectedSourceParameter, Mode=TwoWay}"
-                                  DisplayMemberPath="DisplayName"
-                                  IsTextSearchEnabled="True"
-                                  Style="{StaticResource OutlinedComboBox}"
-                                  Height="48"
-                                  Margin="0,0,8,0"/>
-
-                        <ComboBox Grid.Column="1"
-                                  ItemsSource="{Binding DestinationParameters}"
-                                  SelectedItem="{Binding SelectedDestinationParameter, Mode=TwoWay}"
-                                  DisplayMemberPath="DisplayName"
-                                  IsTextSearchEnabled="True"
-                                  Style="{StaticResource OutlinedComboBox}"
-                                  Height="48"
-                                  Margin="0,0,8,0"/>
-
-                        <Button Grid.Column="2"
-                                Content="{core:Localize CopyParameter_AddPair}"
-                                Command="{Binding AddParameterPairCommand}"
-                                Style="{StaticResource PrimaryButton}"
-                                MinWidth="100"
-                                Margin="0"
-                                VerticalAlignment="Center"/>
-                    </Grid>
-
-                    <DataGrid Grid.Row="1"
-                              ItemsSource="{Binding ParameterPairs}"
-                              SelectedItem="{Binding SelectedParameterPair, Mode=TwoWay}"
-                              AutoGenerateColumns="False"
-                              CanUserAddRows="False"
-                              CanUserDeleteRows="False"
-                              SelectionMode="Single"
-                              HeadersVisibility="Column"
-                              BorderBrush="{StaticResource PrimaryLightBrush}"
-                              BorderThickness="1">
-                        <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="{core:Localize Common_Apply}" Width="70">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding IsApplied, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                  HorizontalAlignment="Center"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="{core:Localize Common_Source}"
-                                                Binding="{Binding SourceParameter.Name}"
-                                                IsReadOnly="True"
-                                                Width="*"/>
-                            <DataGridTextColumn Header="{core:Localize CopyParameter_Destination}"
-                                                Binding="{Binding DestinationParameter.Name}"
-                                                IsReadOnly="True"
-                                                Width="*"/>
-                            <DataGridTextColumn Header="{core:Localize Common_Type}"
-                                                Binding="{Binding Type}"
-                                                IsReadOnly="True"
-                                                Width="150"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Grid>
+                <Border Grid.Column="1" Style="{StaticResource BatchToolDataPane}">
+                    <DockPanel Style="{StaticResource BatchToolIdlePanel}">
+                        <TextBlock DockPanel.Dock="Top" Text="{core:Localize CopyParameter_ParameterMapping}"
+                                   Style="{StaticResource BatchToolSectionTitle}"/>
+                        <Grid>
+                            <DataGrid x:Name="PairTable" ItemsSource="{Binding ParameterPairs}" SelectedItem="{Binding SelectedParameterPair, Mode=TwoWay}"
+                                      AutomationProperties.Name="{core:Localize CopyParameter_ParameterMapping}"
+                                      RowStyle="{StaticResource CopyPairRow}" Style="{StaticResource BatchToolGrid}"
+                                      SelectionMode="Single" IsReadOnly="True">
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                        <MenuItem Header="{core:Localize CopyParameter_CheckAll}" IsCheckable="True"
+                                                  IsChecked="{Binding IsAllPairsApplied, Mode=TwoWay}"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{core:Localize Common_Source}" Binding="{Binding SourceParameter.Name}"
+                                                        Width="28*" ElementStyle="{StaticResource BatchToolCellText}"/>
+                                    <DataGridTemplateColumn Width="30" CanUserSort="False" CanUserResize="False">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="→" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                           AutomationProperties.Name="{core:Localize CopyParameter_Copy}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="{core:Localize CopyParameter_Destination}" SortMemberPath="DestinationParameter.Name" Width="30*">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <DockPanel Margin="8,0" LastChildFill="True">
+                                                    <Border DockPanel.Dock="Right" Style="{StaticResource BatchToolBadge}"
+                                                            Margin="4,0,0,0" ToolTip="{core:Localize CopyParameter_WritableTargets}"
+                                                            Visibility="{Binding HasTargetCheck, Converter={StaticResource BatchToolVisibility}}">
+                                                        <TextBlock Text="{Binding WritableTargets}" Typography.NumeralAlignment="Tabular"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding DestinationParameter.Name}" VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding DestinationParameter.Name}"/>
+                                                </DockPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="{core:Localize CopyParameter_TypeHeading}" Binding="{Binding Type}"
+                                                        Width="16*" ElementStyle="{StaticResource BatchToolCellText}"/>
+                                    <DataGridTextColumn Header="{core:Localize CopyParameter_ElementCount}" Width="30*"
+                                                        Binding="{Binding ElementCountDisplay, TargetNullValue=—}"
+                                                        ElementStyle="{StaticResource BatchToolNumber}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Button Content="{core:Localize BatchTool_GetSelection}" Command="{Binding GetSelectedElementsCommand}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource BatchToolButton}">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ElementCount}" Value="0">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </Grid>
+                    </DockPanel>
+                </Border>
             </Grid>
-        </Border>
 
-        <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                <CheckBox Content="{core:Localize CopyParameter_CheckAll}"
-                          IsChecked="{Binding IsAllPairsApplied, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                          VerticalAlignment="Center"
-                          Margin="0,0,16,0"/>
-                <Button Content="{core:Localize CopyParameter_RemovePair}"
-                        Command="{Binding RemoveParameterPairCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        MinWidth="120"
-                        Margin="0"/>
-            </StackPanel>
-
-            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="{core:Localize Common_Run}"
-                        Command="{Binding RunCommand}"
-                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                        Style="{StaticResource PrimaryButton}"
-                        MinWidth="110"/>
-                <Button Content="{core:Localize Close}"
-                        Command="{Binding CloseCommand}"
-                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                        Style="{StaticResource SecondaryButton}"
-                        MinWidth="110"/>
-            </StackPanel>
+            <Border Grid.Row="3" Style="{StaticResource BatchToolFooter}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                        <Button Content="{core:Localize Close}" Command="{Binding CloseCommand}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                Style="{StaticResource BatchToolButton}" Margin="0,0,9,0"/>
+                        <Button Content="{core:Localize CopyParameter_Copy}" Command="{Binding RunCommand}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                Style="{StaticResource BatchToolPrimaryButton}"/>
+                    </StackPanel>
+                    <Button DockPanel.Dock="Left" Content="{core:Localize CopyParameter_CheckTargets}"
+                            Command="{Binding CheckTargetsCommand}" Style="{StaticResource BatchToolButton}" Margin="0,0,12,0"
+                            Visibility="{Binding NeedsTargetCheck, Converter={StaticResource BatchToolVisibility}}"/>
+                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource BatchToolStatus}"/>
+                </DockPanel>
+            </Border>
         </Grid>
-    </Grid>
+    </Border>
 </Window>

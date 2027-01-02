@@ -8,7 +8,7 @@ On the **VTools Core** tab, open **Formwork → Calculate Formwork**. In the Vie
 
 ## Usage
 
-Use the current element selection, choose the category and applicable filters, and click **Analyze Selection**. Review the results for each element before clicking **Save To Parameters**. In the Vietnamese interface, these buttons are labeled **Phân tích lựa chọn** and **Lưu Vào Parameter**, respectively.
+Click **Get Selection** to retrieve elements from Revit. Choose a category and a material if needed, then click **Analyze Selection**. Review the three area columns before clicking **Save To Parameters**. Open **Report** to view the log or choose an element name parameter. Run the analysis again after adding elements or changing the analysis settings.
 
 ## Results
 

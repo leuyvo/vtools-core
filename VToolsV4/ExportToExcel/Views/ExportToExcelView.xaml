@@ -3,386 +3,334 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:core="clr-namespace:VToolsV4.Core"
         Title="{core:Localize ExportToExcel_Title}"
-        Height="760"
-        Width="1040"
-        MinHeight="640"
-        MinWidth="920"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="{DynamicResource BackgroundBrush}">
-
+        Style="{DynamicResource BatchToolWindow}"
+        Width="1120" Height="650" MinWidth="630" MinHeight="330"
+        MaxWidth="{Binding Width, Source={x:Static SystemParameters.WorkArea}}"
+        MaxHeight="{Binding Height, Source={x:Static SystemParameters.WorkArea}}"
+        WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="ExportList" TargetType="ListBox">
+                <Setter Property="BorderBrush" Value="{StaticResource BatchToolDivider}"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource BatchToolKeyboardFocus}"/>
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            </Style>
+            <DataTemplate x:Key="ExportCheckItem">
+                <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                          AutomationProperties.Name="{Binding Name}" Style="{StaticResource BatchToolCheckBox}"
+                          Padding="4" Margin="4">
+                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap"/>
+                </CheckBox>
+            </DataTemplate>
+            <Style x:Key="ExportEmptyButton" TargetType="Button" BasedOn="{StaticResource BatchToolButton}">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            AutomationProperties.Name="{core:Localize Close}" Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="ExportToExcel"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE9F9;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize ExportToExcel_Title}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource BatchToolToolbar}">
+                <Grid Style="{StaticResource BatchToolIdlePanel}">
+                    <WrapPanel Visibility="{Binding IsSelected, ElementName=SchedulesTab, Converter={StaticResource BatchToolVisibility}}">
+                        <Button Content="{core:Localize ExportToExcel_LoadSchedules}" Command="{Binding LoadSchedulesCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize ExportToExcel_SelectVisible}" Command="{Binding SelectVisibleSchedulesCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize Clear}" Command="{Binding ClearScheduleSelectionCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize Common_Browse}" Command="{Binding BrowseScheduleFileCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                    </WrapPanel>
+                    <WrapPanel Visibility="{Binding IsSelected, ElementName=ElementsTab, Converter={StaticResource BatchToolVisibility}}">
+                        <Button Content="{core:Localize Common_PickElements}" Command="{Binding PickElementsCommand}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize BatchTool_GetSelection}" Command="{Binding GetSelectedElementsCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize Clear}" Command="{Binding ClearElementsCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize ExportToExcel_Up}" Command="{Binding MoveParameterUpCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize ExportToExcel_Down}" Command="{Binding MoveParameterDownCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                        <Button Content="{core:Localize Common_Browse}" Command="{Binding BrowseElementFileCommand}"
+                                Style="{StaticResource BatchToolAction}"/>
+                    </WrapPanel>
+                </Grid>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource BatchToolDataPane}" Padding="0">
+                <TabControl Style="{StaticResource BatchToolResults}">
+                    <TabItem x:Name="SchedulesTab" Header="{core:Localize ExportToExcel_FromSchedules}">
+                        <DockPanel Style="{StaticResource BatchToolIdlePanel}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28*" MinWidth="215"/>
+                                    <ColumnDefinition Width="72*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource BatchToolSettingsPane}">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <Label Content="{core:Localize ExportToExcel_TargetPath}" Target="{Binding ElementName=SchedulePath}"
+                                                   Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <TextBox x:Name="SchedulePath" Text="{Binding ScheduleSaveFilePath, Mode=OneWay}" IsReadOnly="True"
+                                                     ToolTip="{Binding ScheduleSaveFilePath}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,0,12"/>
+                                            <Label Content="{core:Localize BatchTool_FileFormat}" Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,8">
+                                                <TextBlock Text="XLSX"/>
+                                            </Border>
+                                            <Label Content="{core:Localize ExportToExcel_FilterSchedules}" Target="{Binding ElementName=ScheduleFilter}"
+                                                   Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <TextBox x:Name="ScheduleFilter" Text="{Binding ScheduleNameFilter, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource BatchToolTextBox}" Margin="0,0,0,12"/>
+                                            <CheckBox IsChecked="{Binding CombineIntoOneFile}" Style="{StaticResource BatchToolCheckBox}"
+                                                      AutomationProperties.Name="{core:Localize ExportToExcel_CombineSchedulesIntoOneFile}">
+                                                <TextBlock Text="{core:Localize ExportToExcel_CombineSchedulesIntoOneFile}" TextWrapping="Wrap"/>
+                                            </CheckBox>
+                                            <TextBlock Text="{core:Localize ExportToExcel_SelectedSchedulesAreExportedWithVisibleFieldsAndBodyRows}"
+                                                       Style="{StaticResource BatchToolStatus}" Margin="0,8,0,0"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Border>
+                                <DockPanel Grid.Column="1" Margin="12,8,0,0">
+                                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource BatchToolStatus}" Margin="0,0,0,8">
+                                        <Run Text="{core:Localize ExportToExcel_ScheduleCount}"/><Run Text="{Binding SelectedScheduleCount, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <Grid>
+                                        <ListBox ItemsSource="{Binding FilteredScheduleItems}" Style="{StaticResource ExportList}"
+                                                 AutomationProperties.Name="{core:Localize ExportToExcel_Schedules}" ItemTemplate="{StaticResource ExportCheckItem}"/>
+                                        <Button Content="{core:Localize ExportToExcel_LoadSchedules}" Command="{Binding LoadSchedulesCommand}">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource ExportEmptyButton}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ScheduleItems.Count}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </Grid>
+                                </DockPanel>
+                            </Grid>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem x:Name="ElementsTab" Header="{core:Localize ExportToExcel_FromElements}">
+                        <DockPanel Style="{StaticResource BatchToolIdlePanel}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28*" MinWidth="215"/>
+                                    <ColumnDefinition Width="72*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource BatchToolSettingsPane}">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <Label Content="{core:Localize ExportToExcel_TargetPath}" Target="{Binding ElementName=ElementPath}"
+                                                   Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <TextBox x:Name="ElementPath" Text="{Binding ElementSaveFilePath, Mode=OneWay}" IsReadOnly="True"
+                                                     ToolTip="{Binding ElementSaveFilePath}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,0,12"/>
+                                            <Label Content="{core:Localize BatchTool_FileFormat}" Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,8">
+                                                <TextBlock Text="XLSX"/>
+                                            </Border>
+                                            <Label Content="{core:Localize Common_Category}" Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,8">
+                                                <TextBlock Text="{Binding ElementCategories}" TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding ElementCategories}"/>
+                                            </Border>
+                                            <CheckBox IsChecked="{Binding IncludeElementId}" Style="{StaticResource BatchToolCheckBox}" Margin="0,0,0,12">
+                                                <TextBlock Text="{core:Localize ExportToExcel_IncludeElementID}" TextWrapping="Wrap"/>
+                                            </CheckBox>
+                                            <Label Content="{core:Localize ExportToExcel_FilterParameters}" Target="{Binding ElementName=ParameterFilter}"
+                                                   Style="{StaticResource BatchToolFieldLabel}"/>
+                                            <TextBox x:Name="ParameterFilter" Text="{Binding ParameterNameFilter, UpdateSourceTrigger=PropertyChanged}"
+                                                     Style="{StaticResource BatchToolTextBox}" Margin="0,0,0,8"/>
+                                            <ListBox ItemsSource="{Binding FilteredParameters}" Style="{StaticResource ExportList}"
+                                                     MinHeight="68" MaxHeight="250"
+                                                     AutomationProperties.Name="{core:Localize Common_Parameters}" ItemTemplate="{StaticResource ExportCheckItem}"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </Border>
+                                <TabControl Grid.Column="1" Style="{StaticResource BatchToolResults}" Margin="12,8,0,0">
+                                    <TabItem Header="{core:Localize ExportToExcel_ColumnOrder}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource BatchToolStatus}" Margin="0,0,0,8">
+                                                <Run Text="{core:Localize ExportToExcel_ColumnCount}"/><Run Text="{Binding SelectedParameterCount, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <DataGrid ItemsSource="{Binding SelectedParameters}" SelectedItem="{Binding SelectedParameter, Mode=TwoWay}"
+                                                      Style="{StaticResource BatchToolScrollableGrid}" IsReadOnly="True" SelectionMode="Single"
+                                                      CanUserSortColumns="False"
+                                                      AutomationProperties.Name="{core:Localize ExportToExcel_ColumnOrder}">
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="{core:Localize ExportToExcel_ColumnLetter}" Binding="{Binding ColumnLetter}" Width="72"
+                                                                        ElementStyle="{StaticResource BatchToolCellText}"/>
+                                                    <DataGridTextColumn Header="{core:Localize Common_Parameters}" Binding="{Binding Name}" Width="*" MinWidth="115"
+                                                                        ElementStyle="{StaticResource BatchToolCellText}"/>
+                                                    <DataGridTextColumn Header="{core:Localize ExportToExcel_SampleValue}" Binding="{Binding SampleValue}" Width="*" MinWidth="100"
+                                                                        ElementStyle="{StaticResource BatchToolCellText}"/>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </DockPanel>
+                                    </TabItem>
+                                    <TabItem Header="{core:Localize Common_Elements}">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Top" Style="{StaticResource BatchToolStatus}" Margin="0,0,0,8">
+                                                <Run Text="{core:Localize ExportToExcel_ElementCount}"/><Run Text="{Binding SelectedElementCount, Mode=OneWay}"/>
+                                            </TextBlock>
+                                            <DataGrid ItemsSource="{Binding SelectedElements}" Style="{StaticResource BatchToolScrollableGrid}"
+                                                      IsReadOnly="True" AutomationProperties.Name="{core:Localize Common_Elements}">
+                                                <DataGrid.Columns>
+                                                    <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="90"
+                                                                        ElementStyle="{StaticResource BatchToolNumber}"/>
+                                                    <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*" MinWidth="110"
+                                                                        ElementStyle="{StaticResource BatchToolCellText}"/>
+                                                    <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding CategoryName}" Width="*" MinWidth="105"
+                                                                        ElementStyle="{StaticResource BatchToolCellText}"/>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+                                        </DockPanel>
+                                    </TabItem>
+                                </TabControl>
+                            </Grid>
+                        </DockPanel>
+                    </TabItem>
+                    <TabItem Header="{core:Localize Common_Options}">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <Grid Style="{StaticResource BatchToolIdlePanel}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="44"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
 
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="{core:Localize ExportToExcel_TitleBackground}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding TitleBgColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_TitleBackground}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="0" Grid.Column="2" Fill="{Binding TitleBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="{core:Localize ExportToExcel_TitleText}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding TitleTextColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_TitleText}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="1" Grid.Column="2" Fill="{Binding TitleTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="{core:Localize ExportToExcel_Title}"
-                               Style="{StaticResource WindowHeaderText}"
-                               Foreground="{StaticResource PrimaryBrush}"/>
-                    <TextBlock Text="{Binding StatusMessage}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               Margin="10,0,10,10"/>
-                </StackPanel>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="{core:Localize ExportToExcel_HeaderBackground}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding HeaderBgColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_HeaderBackground}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="2" Grid.Column="2" Fill="{Binding HeaderBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-                <StackPanel Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize ExportToExcel_Schedules}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding SelectedScheduleCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="{core:Localize ExportToExcel_HeaderText}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding HeaderTextColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_HeaderText}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="3" Grid.Column="2" Fill="{Binding HeaderTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-                <StackPanel Grid.Column="2" Margin="16,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize Common_Elements}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding SelectedElementCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
+                                <TextBlock Grid.Row="4" Grid.Column="0" Text="{core:Localize ExportToExcel_ContentBackground}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding ContentBgColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_ContentBackground}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="4" Grid.Column="2" Fill="{Binding ContentBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-                <StackPanel Grid.Column="3" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="{core:Localize Common_Parameters}" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="{Binding SelectedParameterCount}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
-                </StackPanel>
-            </Grid>
-        </Border>
+                                <TextBlock Grid.Row="5" Grid.Column="0" Text="{core:Localize ExportToExcel_ContentText}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding ContentTextColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_ContentText}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="5" Grid.Column="2" Fill="{Binding ContentTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <TabControl>
-                <TabItem Header="{core:Localize ExportToExcel_FromSchedules}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.2*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Row="6" Grid.Column="0" Text="{core:Localize ExportToExcel_Border}" VerticalAlignment="Center" Margin="0,0,12,8" TextWrapping="Wrap"/>
+                                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding BorderColor, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="{core:Localize ExportToExcel_Border}" Style="{StaticResource BatchToolTextBox}" Margin="0,0,12,8"/>
+                                <Rectangle Grid.Row="6" Grid.Column="2" Fill="{Binding BorderColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
 
-                        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,8">
-                            <Button Content="{core:Localize ExportToExcel_LoadSchedules}"
-                                    Command="{Binding LoadSchedulesCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="140"
-                                    Margin="0,0,8,0"/>
-                            <Button Content="{core:Localize ExportToExcel_SelectVisible}"
-                                    Command="{Binding SelectVisibleSchedulesCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="130"
-                                    Margin="0,0,8,0"/>
-                            <Button Content="{core:Localize Clear}"
-                                    Command="{Binding ClearScheduleSelectionCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="90"/>
-                        </StackPanel>
+                                <Button Grid.Row="7" Grid.Column="1"
+                                        Content="{core:Localize ExportToExcel_ResetOptions}"
+                                        Command="{Binding ResetOptionsCommand}"
+                                        Style="{StaticResource BatchToolButton}"
+                                        MinWidth="130"
+                                        HorizontalAlignment="Left"
+                                        Margin="0,8,0,0"/>
+                            </Grid>
+                        </ScrollViewer>
+                    </TabItem>
 
-                        <Grid Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                    <TabItem Header="{core:Localize Formwork_TabReport}">
+                        <Grid Margin="0,8,0,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <TextBox Grid.Row="0"
-                                     Text="{Binding ScheduleNameFilter, UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource PrimaryTextBox}"
-                                     Margin="0,0,0,8"/>
-
-                            <ListBox Grid.Row="1"
-                                     ItemsSource="{Binding FilteredScheduleItems}"
-                                     BorderBrush="{StaticResource PrimaryLightBrush}"
-                                     BorderThickness="1">
-                                <ListBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                  Content="{Binding Name}"
-                                                  Margin="4"/>
-                                    </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </Grid>
-
-                        <Grid Grid.Row="1" Grid.Column="1">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <TextBox Grid.Row="0"
-                                     Text="{Binding ScheduleSaveFilePath, UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource PrimaryTextBox}"
-                                     IsReadOnly="True"
-                                     Margin="0,0,0,8"/>
-
-                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button Content="{core:Localize Common_Browse}"
-                                        Command="{Binding BrowseScheduleFileCommand}"
-                                        Style="{StaticResource SecondaryButton}"
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+                                <Button Content="{core:Localize Formwork_ReportRefresh}"
+                                        Command="{Binding Report.RefreshCommand}"
+                                        Style="{StaticResource BatchToolButton}"
                                         MinWidth="100"
                                         Margin="0,0,8,0"/>
-                                <Button Content="{core:Localize Common_Export}"
-                                        Command="{Binding ExportSchedulesCommand}"
-                                        Style="{StaticResource PrimaryButton}"
-                                        MinWidth="100"/>
-                            </StackPanel>
-
-                            <TextBlock Grid.Row="2"
-                                       Text="{core:Localize ExportToExcel_SelectedSchedulesAreExportedWithVisibleFieldsAndBodyRows}"
-                                       TextWrapping="Wrap"
-                                       Foreground="{StaticResource SecondaryTextBrush}"
-                                       VerticalAlignment="Top"
-                                       Margin="0,24,0,0"/>
-                        </Grid>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize ExportToExcel_FromElements}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="1.1*"/>
-                            <ColumnDefinition Width="1.1*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,0,0,8">
-                            <Button Content="{core:Localize Common_PickElements}"
-                                    Command="{Binding PickElementsCommand}"
-                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="130"
-                                    Margin="0,0,8,0"/>
-                            <Button Content="{core:Localize Common_GetSelected}"
-                                    Command="{Binding GetSelectedElementsCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="130"
-                                    Margin="0,0,8,0"/>
-                            <Button Content="{core:Localize Clear}"
-                                    Command="{Binding ClearElementsCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="90"/>
-                        </StackPanel>
-
-                        <DataGrid Grid.Row="1"
-                                  Grid.Column="0"
-                                  ItemsSource="{Binding SelectedElements}"
-                                  AutoGenerateColumns="False"
-                                  HeadersVisibility="Column"
-                                  CanUserAddRows="False"
-                                  CanUserDeleteRows="False"
-                                  IsReadOnly="True"
-                                  Margin="0,0,12,0">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="80"/>
-                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding CategoryName}" Width="140"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-
-                        <Grid Grid.Row="1" Grid.Column="1" Margin="0,0,12,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <TextBox Grid.Row="0"
-                                     Text="{Binding ParameterNameFilter, UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource PrimaryTextBox}"
-                                     Margin="0,0,0,8"/>
-
-                            <ListBox Grid.Row="1"
-                                     ItemsSource="{Binding FilteredParameters}"
-                                     BorderBrush="{StaticResource PrimaryLightBrush}"
-                                     BorderThickness="1">
-                                <ListBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                  Content="{Binding Name}"
-                                                  Margin="4"/>
-                                    </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </Grid>
-
-                        <Grid Grid.Row="1" Grid.Column="2">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="*"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-
-                            <ListBox Grid.Row="0"
-                                     ItemsSource="{Binding SelectedParameters}"
-                                     SelectedItem="{Binding SelectedParameter, Mode=TwoWay}"
-                                     DisplayMemberPath="Name"
-                                     BorderBrush="{StaticResource PrimaryLightBrush}"
-                                     BorderThickness="1"/>
-
-                            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,12">
-                                <Button Content="{core:Localize ExportToExcel_Up}"
-                                        Command="{Binding MoveParameterUpCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="70"
-                                        Margin="0,0,8,0"/>
-                                <Button Content="{core:Localize ExportToExcel_Down}"
-                                        Command="{Binding MoveParameterDownCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="80"/>
-                            </StackPanel>
-
-                            <TextBox Grid.Row="2"
-                                     Text="{Binding ElementSaveFilePath, UpdateSourceTrigger=PropertyChanged}"
-                                     Style="{StaticResource PrimaryTextBox}"
-                                     IsReadOnly="True"
-                                     Margin="0,0,0,8"/>
-
-                            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button Content="{core:Localize Common_Browse}"
-                                        Command="{Binding BrowseElementFileCommand}"
-                                        Style="{StaticResource SecondaryButton}"
+                                <Button Content="{core:Localize Formwork_ReportOpenLog}"
+                                        Command="{Binding Report.OpenLogFileCommand}"
+                                        Style="{StaticResource BatchToolButton}"
                                         MinWidth="100"
                                         Margin="0,0,8,0"/>
-                                <Button Content="{core:Localize Common_Export}"
-                                        Command="{Binding ExportElementsCommand}"
-                                        Style="{StaticResource PrimaryButton}"
-                                        MinWidth="100"/>
+                                <Button Content="{core:Localize Formwork_ReportOpenFolder}"
+                                        Command="{Binding Report.OpenLogFolderCommand}"
+                                        Style="{StaticResource BatchToolButton}"
+                                        MinWidth="120"/>
                             </StackPanel>
+
+                            <ListBox Grid.Row="1"
+                                     ItemsSource="{Binding Report.Lines}"
+                                     AutomationProperties.Name="{core:Localize Formwork_TabReport}"
+                                     FontFamily="Consolas"
+                                     FontSize="12"/>
                         </Grid>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize Common_Options}">
-                    <ScrollViewer Margin="0,8,0,0" VerticalScrollBarVisibility="Auto">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="220"/>
-                                <ColumnDefinition Width="260"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{core:Localize ExportToExcel_FromSchedule}" VerticalAlignment="Center" Margin="0,0,12,12"/>
-                            <CheckBox Grid.Row="0" Grid.Column="1" Content="{core:Localize ExportToExcel_CombineSchedulesIntoOneFile}"
-                                      IsChecked="{Binding CombineIntoOneFile}"
-                                      VerticalAlignment="Center"
-                                      Margin="0,0,0,12"/>
-
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="{core:Localize ExportToExcel_FromElements}" VerticalAlignment="Center" Margin="0,0,12,12"/>
-                            <CheckBox Grid.Row="1" Grid.Column="1" Content="{core:Localize ExportToExcel_IncludeElementID}"
-                                      IsChecked="{Binding IncludeElementId}"
-                                      VerticalAlignment="Center"
-                                      Margin="0,0,0,12"/>
-
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{core:Localize ExportToExcel_TitleBackground}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding TitleBgColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="2" Grid.Column="2" Fill="{Binding TitleBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="{core:Localize ExportToExcel_TitleText}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding TitleTextColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="3" Grid.Column="2" Fill="{Binding TitleTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <TextBlock Grid.Row="4" Grid.Column="0" Text="{core:Localize ExportToExcel_HeaderBackground}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding HeaderBgColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="4" Grid.Column="2" Fill="{Binding HeaderBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <TextBlock Grid.Row="5" Grid.Column="0" Text="{core:Localize ExportToExcel_HeaderText}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding HeaderTextColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="5" Grid.Column="2" Fill="{Binding HeaderTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <TextBlock Grid.Row="6" Grid.Column="0" Text="{core:Localize ExportToExcel_ContentBackground}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding ContentBgColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="6" Grid.Column="2" Fill="{Binding ContentBgColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <TextBlock Grid.Row="7" Grid.Column="0" Text="{core:Localize ExportToExcel_ContentText}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding ContentTextColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="7" Grid.Column="2" Fill="{Binding ContentTextColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <TextBlock Grid.Row="8" Grid.Column="0" Text="{core:Localize ExportToExcel_Border}" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                            <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding BorderColor, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource PrimaryTextBox}" Margin="0,0,12,8"/>
-                            <Rectangle Grid.Row="8" Grid.Column="2" Fill="{Binding BorderColor}" Stroke="Black" StrokeThickness="0.5" Width="28" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,0,8"/>
-
-                            <Button Grid.Row="9" Grid.Column="1"
-                                    Content="{core:Localize ExportToExcel_ResetOptions}"
-                                    Command="{Binding ResetOptionsCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="130"
-                                    HorizontalAlignment="Left"
-                                    Margin="0,8,0,0"/>
-                        </Grid>
-                    </ScrollViewer>
-                </TabItem>
-
-                <TabItem Header="{core:Localize Formwork_TabReport}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
-                            <Button Content="{core:Localize Formwork_ReportRefresh}"
-                                    Command="{Binding Report.RefreshCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="100"
-                                    Margin="0,0,8,0"/>
-                            <Button Content="{core:Localize Formwork_ReportOpenLog}"
-                                    Command="{Binding Report.OpenLogFileCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="100"
-                                    Margin="0,0,8,0"/>
-                            <Button Content="{core:Localize Formwork_ReportOpenFolder}"
-                                    Command="{Binding Report.OpenLogFolderCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="120"/>
-                        </StackPanel>
-
-                        <ListBox Grid.Row="1"
-                                 ItemsSource="{Binding Report.Lines}"
-                                 FontFamily="Consolas"
-                                 FontSize="12"/>
-                    </Grid>
-                </TabItem>
-            </TabControl>
-        </Border>
-
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="{core:Localize Close}"
-                    Command="{Binding CloseCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                    Style="{StaticResource SecondaryButton}"
-                    MinWidth="100"/>
-        </StackPanel>
-    </Grid>
+                    </TabItem>
+                </TabControl>
+            </Border>
+            <Border Grid.Row="3" Style="{StaticResource BatchToolFooter}">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="{core:Localize ExportToExcel_Title}" Command="{Binding ExportSchedulesCommand}"
+                            Style="{StaticResource BatchToolPrimaryButton}"
+                            Visibility="{Binding IsSelected, ElementName=SchedulesTab, Converter={StaticResource BatchToolVisibility}}"/>
+                    <Button DockPanel.Dock="Right" Content="{core:Localize ExportToExcel_Title}" Command="{Binding ExportElementsCommand}"
+                            Style="{StaticResource BatchToolPrimaryButton}"
+                            Visibility="{Binding IsSelected, ElementName=ElementsTab, Converter={StaticResource BatchToolVisibility}}"/>
+                    <Button DockPanel.Dock="Right" Content="{core:Localize Close}" Margin="8,0"
+                            Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            IsCancel="True" Style="{StaticResource BatchToolButton}"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,4"
+                                     AutomationProperties.Name="{Binding StatusMessage}"
+                                     Visibility="{Binding IsBusy, Converter={StaticResource BatchToolVisibility}}"/>
+                        <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource BatchToolStatus}" MaxHeight="66"
+                                   ToolTip="{Binding StatusMessage}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
 </Window>

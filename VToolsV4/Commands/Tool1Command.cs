@@ -23,7 +23,7 @@ namespace VToolsV4.Commands
     {
         protected override Window CreateWindow()
         {
-            return new Tool1View(RevitContext);
+            return new Tool1View(RevitContext!);
         }
     }
 }

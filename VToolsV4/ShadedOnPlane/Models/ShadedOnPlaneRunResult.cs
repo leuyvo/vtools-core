@@ -20,5 +20,6 @@ namespace VToolsV4.ShadedOnPlane.Models
         public double ShadingAreaSquareMeters { get; set; }
         public string StatusMessage { get; set; } = string.Empty;
         public IReadOnlyList<ShadedOnPlaneReportItem> Reports { get; set; } = [];
+        public IReadOnlyDictionary<string, double> SourceAreas { get; init; } = new Dictionary<string, double>();
     }
 }

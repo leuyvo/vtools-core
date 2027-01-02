@@ -43,6 +43,9 @@ namespace VToolsV4.ModellingFormwork.Models
         public string Category { get; }
         public string Message { get; }
         public bool IsLinkedElement { get; }
+        public string SourceDocument { get; internal set; } = string.Empty;
+        public string SourceElement => LinkedElementId > 0 ? $"{LinkInstanceId}:{LinkedElementId}" : string.Empty;
+        public long? HostElementId => ElementId > 0 ? ElementId : null;
         public string DisplayElementId => ElementId > 0 ? ElementId.ToString() : $"{LinkInstanceId}:{LinkedElementId}";
         public bool IsIssue => !string.Equals(ReportTypeCode, "Success", System.StringComparison.OrdinalIgnoreCase);
     }

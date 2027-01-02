@@ -18,6 +18,7 @@ namespace VToolsV4.CatchChanges.Views
 
             InitializeComponent();
             DataContext = viewModel;
+            Activated += (_, _) => viewModel.RefreshCurrentModel();
         }
     }
 }

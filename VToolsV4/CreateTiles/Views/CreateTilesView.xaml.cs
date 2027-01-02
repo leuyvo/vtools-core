@@ -11,10 +11,20 @@ namespace VToolsV4.CreateTiles.Views
 {
     public partial class CreateTilesView : Window
     {
+        private const double MinimumDiagramWindowHeight = 460;
+
         public CreateTilesView(CreateTilesViewModel viewModel)
         {
             InitializeComponent();
             DataContext = viewModel;
+            SizeChanged += (_, e) =>
+            {
+                var diagramHeight = e.NewSize.Height >= MinimumDiagramWindowHeight
+                    ? new GridLength(1, GridUnitType.Star)
+                    : new GridLength(0);
+                RoomDiagramRow.Height = diagramHeight;
+                SourceDiagramRow.Height = diagramHeight;
+            };
             Loaded += (_, _) =>
             {
                 if (viewModel.InitializeCommand.CanExecute(null))
@@ -22,6 +32,16 @@ namespace VToolsV4.CreateTiles.Views
                     viewModel.InitializeCommand.Execute(null);
                 }
             };
+        }
+
+        private void ShowRoomsTab(object sender, RoutedEventArgs e)
+        {
+            RoomsTab.IsSelected = true;
+        }
+
+        private void ShowSourcesTab(object sender, RoutedEventArgs e)
+        {
+            SourcesTab.IsSelected = true;
         }
     }
 }

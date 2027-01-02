@@ -38,6 +38,8 @@ namespace VToolsV4.FormworkManager.ViewModels
         private int _elementCount;
         private string _statusMessage;
         private bool _isBusy;
+        private bool _hasCurrentAnalysis;
+        private FormworkCategoryKind _selectedCategory;
 
         private ObservableCollection<string> _selectedItemErrors;
         private int _totalErrorCount;
@@ -95,6 +97,30 @@ namespace VToolsV4.FormworkManager.ViewModels
         public ObservableCollection<FormworkItem> FoundationItems { get; }
         public ReportLogViewModel Report { get; }
 
+        public FormworkCategoryKind SelectedCategory
+        {
+            get => _selectedCategory;
+            set
+            {
+                if (SetProperty(ref _selectedCategory, value))
+                {
+                    InvalidateAnalysisForOptions();
+                    OnPropertyChanged(nameof(VisibleItems));
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }
+        }
+
+        public ObservableCollection<FormworkItem> VisibleItems => SelectedCategory switch
+        {
+            FormworkCategoryKind.Floor => FloorItems,
+            FormworkCategoryKind.Beam => BeamItems,
+            FormworkCategoryKind.Column => ColumnItems,
+            FormworkCategoryKind.Wall => WallItems,
+            FormworkCategoryKind.Foundation => FoundationItems,
+            _ => Items
+        };
+
         public ObservableCollection<ParameterInfo> AvailableParameters
         {
             get => _availableParameters;
@@ -108,6 +134,7 @@ namespace VToolsV4.FormworkManager.ViewModels
             {
                 if (SetProperty(ref _selectedNameDefinition, value))
                 {
+                    InvalidateAnalysisForOptions();
                     _ = UpdateItemNamesFromSelectedParameterAsync(value);
                 }
             }
@@ -122,7 +149,25 @@ namespace VToolsV4.FormworkManager.ViewModels
         public MaterialInfo? SelectedFormworkMaterial
         {
             get => _selectedFormworkMaterial;
-            set => SetProperty(ref _selectedFormworkMaterial, value);
+            set
+            {
+                if (SetProperty(ref _selectedFormworkMaterial, value))
+                {
+                    InvalidateAnalysisForOptions();
+                }
+            }
+        }
+
+        public bool IsBusy
+        {
+            get => _isBusy;
+            private set
+            {
+                if (SetProperty(ref _isBusy, value))
+                {
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }
         }
 
         public double TotalArea
@@ -190,7 +235,7 @@ namespace VToolsV4.FormworkManager.ViewModels
 
         private bool CanApply()
         {
-            return !_isBusy && gateway.HasActiveDocument() && Items.Count > 0 && TotalVolume > 0;
+            return !IsBusy && _hasCurrentAnalysis && gateway.HasActiveDocument() && TotalVolume > 0;
         }
 
         private bool CanClear(object? parameter)
@@ -207,103 +252,124 @@ namespace VToolsV4.FormworkManager.ViewModels
         {
             try
             {
-                _isBusy = true;
-                CommandManager.InvalidateRequerySuggested();
+                IsBusy = true;
                 Report.Info(Translate("Formwork_GettingSelection"));
 
                 var ids = await gateway.GetSelectedElementIdsAsync();
-                //_currentSelection = [.. ids];
 
-                TotalArea = 0;
-                TotalVolume = 0;
-
-                if (ids.Count > 0)
+                if (ids.Count == 0)
                 {
-                    // Snapshot what's currently in the UI collections (fast) on UI thread
-                    var existingElementIds = Items.Select(x => x.ElementId).ToHashSet();
-                    var filtered = new List<long>(ids.Count);
-                    foreach (var id in ids)
-                    {
-                        if (!existingElementIds.Contains(id))
-                            filtered.Add(id);
-                    }
-
-                    ids = filtered;
-                    if(ids.Count == 0)
-                    {
-                        StatusMessage = LocalizationManager.Instance.GetString("Formwork_NoNewElementsSelected");
-                        Report.Info(StatusMessage);
-                        return;
-                    }
-                    ExecutorResult<IReadOnlyList<FormworkItem>> result =
-                        await gateway.AnalyzeItemMetadata(ids);
-
-                    if (!result.IsSuccess || result.Result.Count == 0)
-                        throw new Exception(result.ErrorMessage ?? LocalizationManager.Instance.GetString("Formwork_AnalysisFailed"));
-
-                    // Heavy-ish work: dedupe + partition (background)
-                    var prepared = await Task.Run(() =>
-                    {
-                        var existing = new HashSet<long>(existingElementIds);
-
-                        var addAll = new List<FormworkItem>(result.Result.Count);
-                        var addFloors = new List<FormworkItem>();
-                        var addBeams = new List<FormworkItem>();
-                        var addColumns = new List<FormworkItem>();
-                        var addWalls = new List<FormworkItem>();
-                        var addFoundations = new List<FormworkItem>();
-
-                        foreach (var item in result.Result)
-                        {
-                            // Deduplicate globally by UniqueId
-                            if (!existing.Add(item.ElementId))
-                                continue;
-
-                            addAll.Add(item);
-
-                            switch (FormworkCategory.FromRevitCategoryId(item.CategoryId).Kind)
-                            {
-                                case FormworkCategoryKind.Floor:
-                                    addFloors.Add(item);
-                                    break;
-                                case FormworkCategoryKind.Beam:
-                                    addBeams.Add(item);
-                                    break;
-                                case FormworkCategoryKind.Column:
-                                    addColumns.Add(item);
-                                    break;
-                                case FormworkCategoryKind.Wall:
-                                    addWalls.Add(item);
-                                    break;
-                                case FormworkCategoryKind.Foundation:
-                                    addFoundations.Add(item);
-                                    break;
-                            }
-                        }
-
-                        return (addAll, addFloors, addBeams, addColumns, addWalls, addFoundations);
-                    });
-
-                    ExecutorResult<IReadOnlyList<ParameterInfo>> parameters = await gateway.GetAvailableParametersAsync(prepared.addAll[0].UniqueId);
-                    ExecutorResult<IReadOnlyList<MaterialInfo>> materials = await gateway.GetAvailableMaterialsAsync();
-                    // Marshal once: apply to ObservableCollections on UI thread
-                    await System.Windows.Application.Current.Dispatcher.InvokeAsync(
-                        () =>
-                        {
-                            foreach (var item in prepared.addAll) Items.Add(item);
-                            foreach (var item in prepared.addFloors) FloorItems.Add(item);
-                            foreach (var item in prepared.addBeams) BeamItems.Add(item);
-                            foreach (var item in prepared.addColumns) ColumnItems.Add(item);
-                            foreach (var item in prepared.addWalls) WallItems.Add(item);
-                            foreach (var item in prepared.addFoundations) FoundationItems.Add(item);
-
-                            ElementCount += prepared.addAll.Count;
-                            // Populate parameters and materials from selected elements
-                            AvailableParameters = new(parameters.Result.OrderBy(x => x.Name));
-                            AvailableMaterials = new(materials.Result.OrderBy(x => x.Name));
-                        }
-                    );
+                    StatusMessage = Translate("Common_NoElementsSelected");
+                    Report.Info(StatusMessage);
+                    return;
                 }
+
+                // Snapshot what's currently in the UI collections (fast) on UI thread
+                var existingElementIds = Items.Select(x => x.ElementId).ToHashSet();
+                var filtered = new List<long>(ids.Count);
+                foreach (var id in ids)
+                {
+                    if (!existingElementIds.Contains(id))
+                        filtered.Add(id);
+                }
+
+                ids = filtered;
+                if (ids.Count == 0)
+                {
+                    StatusMessage = LocalizationManager.Instance.GetString("Formwork_NoNewElementsSelected");
+                    Report.Info(StatusMessage);
+                    return;
+                }
+                ExecutorResult<IReadOnlyList<FormworkItem>> result =
+                    await gateway.AnalyzeItemMetadata(ids);
+
+                if (!result.IsSuccess || result.Result.Count == 0)
+                    throw new Exception(result.ErrorMessage ?? LocalizationManager.Instance.GetString("Formwork_AnalysisFailed"));
+
+                // Heavy-ish work: dedupe + partition (background)
+                var prepared = await Task.Run(() =>
+                {
+                    var existing = new HashSet<long>(existingElementIds);
+
+                    var addAll = new List<FormworkItem>(result.Result.Count);
+                    var addFloors = new List<FormworkItem>();
+                    var addBeams = new List<FormworkItem>();
+                    var addColumns = new List<FormworkItem>();
+                    var addWalls = new List<FormworkItem>();
+                    var addFoundations = new List<FormworkItem>();
+
+                    foreach (var item in result.Result)
+                    {
+                        // Deduplicate by element ID across the category lists.
+                        if (!existing.Add(item.ElementId))
+                            continue;
+
+                        addAll.Add(item);
+
+                        switch (FormworkCategory.FromRevitCategoryId(item.CategoryId).Kind)
+                        {
+                            case FormworkCategoryKind.Floor:
+                                addFloors.Add(item);
+                                break;
+                            case FormworkCategoryKind.Beam:
+                                addBeams.Add(item);
+                                break;
+                            case FormworkCategoryKind.Column:
+                                addColumns.Add(item);
+                                break;
+                            case FormworkCategoryKind.Wall:
+                                addWalls.Add(item);
+                                break;
+                            case FormworkCategoryKind.Foundation:
+                                addFoundations.Add(item);
+                                break;
+                        }
+                    }
+
+                    return (addAll, addFloors, addBeams, addColumns, addWalls, addFoundations);
+                });
+
+                if (prepared.addAll.Count == 0)
+                {
+                    StatusMessage = Translate("Formwork_NoNewElementsSelected");
+                    Report.Info(StatusMessage);
+                    return;
+                }
+
+                ExecutorResult<IReadOnlyList<ParameterInfo>> parameters = await gateway.GetAvailableParametersAsync(prepared.addAll[0].UniqueId);
+                ExecutorResult<IReadOnlyList<MaterialInfo>> materials = await gateway.GetAvailableMaterialsAsync();
+                if (!parameters.IsSuccess || !materials.IsSuccess)
+                {
+                    throw new InvalidOperationException(parameters.ErrorMessage ?? materials.ErrorMessage
+                        ?? Translate("Formwork_AnalysisFailed"));
+                }
+
+                // Marshal once: apply to ObservableCollections on UI thread
+                await System.Windows.Application.Current.Dispatcher.InvokeAsync(
+                    () =>
+                    {
+                        ResetAnalysis();
+                        ParameterInfo? nameDefinition = SelectedNameDefinition;
+                        long? materialId = SelectedFormworkMaterial?.MaterialId;
+                        foreach (var item in prepared.addAll) Items.Add(item);
+                        foreach (var item in prepared.addFloors) FloorItems.Add(item);
+                        foreach (var item in prepared.addBeams) BeamItems.Add(item);
+                        foreach (var item in prepared.addColumns) ColumnItems.Add(item);
+                        foreach (var item in prepared.addWalls) WallItems.Add(item);
+                        foreach (var item in prepared.addFoundations) FoundationItems.Add(item);
+
+                        ElementCount += prepared.addAll.Count;
+                        // Populate parameters and materials from selected elements
+                        AvailableParameters = new(parameters.Result.OrderBy(x => x.Name));
+                        AvailableMaterials = new(materials.Result.OrderBy(x => x.Name)
+                            .Prepend(new MaterialInfo(0, Translate("Formwork_DefaultMaterial"))));
+                        ParameterInfo? retainedDefinition = AvailableParameters.FirstOrDefault(
+                            candidate => IsSameParameter(candidate, nameDefinition));
+                        SelectedNameDefinition = retainedDefinition;
+                        SelectedFormworkMaterial = AvailableMaterials.FirstOrDefault(
+                            candidate => candidate.MaterialId == materialId) ?? AvailableMaterials[0];
+                    }
+                );
 
                 StatusMessage = ElementCount > 0
                     ? Translate("Formwork_ElementsSelected", ElementCount)
@@ -317,17 +383,19 @@ namespace VToolsV4.FormworkManager.ViewModels
             }
             finally
             {
-                _isBusy = false;
-                CommandManager.InvalidateRequerySuggested();
+                IsBusy = false;
             }
         }
 
 
         private bool CanAnalyze()
         {
-            return !_isBusy && gateway.HasActiveDocument() &&
-                (FloorItems.Count > 0 || ColumnItems.Count > 0 || BeamItems.Count > 0 || FoundationItems.Count > 0 || WallItems.Count > 0)
-                ;
+            return !IsBusy && gateway.HasActiveDocument() && VisibleItems.Count > 0;
+        }
+
+        private List<FormworkItem> ItemsForAnalysis(FormworkCategoryKind kind, ObservableCollection<FormworkItem> items)
+        {
+            return SelectedCategory == FormworkCategoryKind.Unknown || SelectedCategory == kind ? [.. items] : [];
         }
 
         private async Task UpdateItemNamesFromSelectedParameterAsync(ParameterInfo? selectedParameter)
@@ -416,17 +484,17 @@ namespace VToolsV4.FormworkManager.ViewModels
         {
             try
             {
-                _isBusy = true;
-                CommandManager.InvalidateRequerySuggested();
+                IsBusy = true;
+                ResetAnalysis();
 
                 StatusMessage = LocalizationManager.Instance.GetString("Formwork_Analyzing");
                 Report.Info(StatusMessage);
 
-                List<FormworkItem> floorItems = [.. FloorItems];
-                List<FormworkItem> beamItems = [.. BeamItems];
-                List<FormworkItem> columnItems = [.. ColumnItems];
-                List<FormworkItem> wallItems = [.. WallItems];
-                List<FormworkItem> foundationItems = [.. FoundationItems];
+                List<FormworkItem> floorItems = ItemsForAnalysis(FormworkCategoryKind.Floor, FloorItems);
+                List<FormworkItem> beamItems = ItemsForAnalysis(FormworkCategoryKind.Beam, BeamItems);
+                List<FormworkItem> columnItems = ItemsForAnalysis(FormworkCategoryKind.Column, ColumnItems);
+                List<FormworkItem> wallItems = ItemsForAnalysis(FormworkCategoryKind.Wall, WallItems);
+                List<FormworkItem> foundationItems = ItemsForAnalysis(FormworkCategoryKind.Foundation, FoundationItems);
 
                 // Get material ID if selected (clean abstraction - no Revit types)
                 long materialId = SelectedFormworkMaterial?.MaterialId ?? 0;
@@ -483,6 +551,8 @@ namespace VToolsV4.FormworkManager.ViewModels
                     TotalVolume = gateway.ConvertCubicFeetToCubicMeters(batch.SummaryByCategoryId.Values.Sum(x => x.TotalVolume));
 
                     UpdateTotalErrorCount();
+                    _hasCurrentAnalysis = batch.ItemUpdatesByUniqueId.Count > 0;
+                    SelectedItem ??= VisibleItems.FirstOrDefault(item => item.FormworkItemUpdate is not null);
 
                     StatusMessage = ElementCount > 0
                         ? LocalizationManager.Instance.GetString("Formwork_AnalysisCompleted")
@@ -497,8 +567,7 @@ namespace VToolsV4.FormworkManager.ViewModels
             }
             finally
             {
-                _isBusy = false;
-                CommandManager.InvalidateRequerySuggested();
+                IsBusy = false;
             }
         }
 
@@ -506,8 +575,7 @@ namespace VToolsV4.FormworkManager.ViewModels
         {
             try
             {
-                _isBusy = true;
-                CommandManager.InvalidateRequerySuggested();
+                IsBusy = true;
 
                 StatusMessage = LocalizationManager.Instance.GetString("Formwork_ApplyingParameters");
                 Report.Info(StatusMessage);
@@ -533,9 +601,40 @@ namespace VToolsV4.FormworkManager.ViewModels
             }
             finally
             {
-                _isBusy = false;
-                CommandManager.InvalidateRequerySuggested();
+                IsBusy = false;
             }
+        }
+
+        private void InvalidateAnalysisForOptions()
+        {
+            if (!_hasCurrentAnalysis)
+            {
+                return;
+            }
+
+            ResetAnalysis();
+            StatusMessage = Translate("Formwork_AnalysisRequired");
+            CommandManager.InvalidateRequerySuggested();
+        }
+
+        private void ResetAnalysis()
+        {
+            _hasCurrentAnalysis = false;
+            foreach (FormworkItem item in Items)
+            {
+                item.FormworkItemUpdate = null;
+                item.OriginalFormworkAreaSquareMeters = 0;
+                item.IntersectionAreaSquareMeters = 0;
+                item.FormworkAreaSquareMeters = 0;
+                item.VolumeCubicMeters = 0;
+                item.ErrorMessages.Clear();
+            }
+
+            TotalArea = 0;
+            TotalVolume = 0;
+            TotalErrorCount = 0;
+            SelectedItemErrors.Clear();
+            IsErrorDialogOpen = false;
         }
 
         private void OnClear(object? parameter)
@@ -549,15 +648,13 @@ namespace VToolsV4.FormworkManager.ViewModels
 
             //_currentSelection.Clear();
 
-            TotalArea = 0;
-            TotalVolume = 0;
+            ResetAnalysis();
             ElementCount = 0;
-            TotalErrorCount = 0;
-            SelectedItemErrors.Clear();
             AvailableParameters.Clear();
             AvailableMaterials.Clear();
             SelectedNameDefinition = null;
             SelectedFormworkMaterial = null;
+            SelectedCategory = FormworkCategoryKind.Unknown;
             StatusMessage = LocalizationManager.Instance.GetString("Formwork_ClearedResults");
             Report.Info(StatusMessage);
 
@@ -575,12 +672,18 @@ namespace VToolsV4.FormworkManager.ViewModels
 
         private void OnShowErrors()
         {
+            if (IsErrorDialogOpen)
+            {
+                IsErrorDialogOpen = false;
+                return;
+            }
+
             SelectedItemErrors.Clear();
             foreach (var item in Items.Where(x => x.HasErrors))
             {
                 foreach (var error in item.ErrorMessages)
                 {
-                    SelectedItemErrors.Add($"[{item.Name}] {error}");
+                    SelectedItemErrors.Add($"[{item.ElementId} · {item.Name}] {error}");
                 }
             }
             IsErrorDialogOpen = true;

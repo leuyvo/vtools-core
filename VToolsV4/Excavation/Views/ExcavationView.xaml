@@ -2,377 +2,238 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:core="clr-namespace:VToolsV4.Core"
-        Title="{core:Localize Excavation_Title}"
-        Topmost="True"
-        Height="720"
-        Width="1020"
-        MinHeight="640"
-        MinWidth="920"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="{DynamicResource BackgroundBrush}">
+        Title="{core:Localize Excavation_WorkspaceTitle}" Style="{DynamicResource BatchToolWindow}" Topmost="True"
+        Width="1120" Height="650" MinWidth="640" MinHeight="320"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-
-            <Style x:Key="MetricLabelText" TargetType="TextBlock">
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-            </Style>
-
-            <Style x:Key="MetricValueText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="22"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
-                <Setter Property="Margin" Value="0,4,0,0"/>
-            </Style>
-
-            <Style x:Key="SectionTitleText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="14"/>
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="VerticalAlignment" Value="Center"/>
-            </Style>
-
-            <Style x:Key="FieldLabelText" TargetType="TextBlock">
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="Margin" Value="0,0,0,4"/>
-            </Style>
 
             <DataTemplate x:Key="ColorOptionTemplate">
                 <StackPanel Orientation="Horizontal">
-                    <Border Width="18"
-                            Height="18"
-                            CornerRadius="2"
-                            BorderThickness="1"
-                            BorderBrush="{DynamicResource DividerBrush}"
-                            Background="{Binding Brush}"
-                            Margin="0,0,8,0"/>
+                    <Border Background="{Binding Brush}" Width="18" Height="12" Margin="0,0,8,0"
+                            BorderBrush="{StaticResource BatchToolBorder}" BorderThickness="1"/>
                     <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
                 </StackPanel>
             </DataTemplate>
         </ResourceDictionary>
     </Window.Resources>
 
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <Grid>
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" AutomationProperties.Name="{core:Localize Close}"
+                            Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="Excavation"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE12B;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize Excavation_WorkspaceTitle}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource BatchToolToolbar}" Padding="10,8">
+                <WrapPanel Style="{StaticResource BatchToolIdlePanel}">
+                    <Button Content="{core:Localize Excavation_ChooseTerrainAction}" Command="{Binding PickToposCommand}"
+                            Style="{StaticResource BatchToolAction}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Button Content="{core:Localize Excavation_ChooseZonesAction}" Command="{Binding PickZonesCommand}"
+                            Style="{StaticResource BatchToolAction}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" />
+                    <Button Content="{core:Localize BatchTool_ShowInRevit}" Command="{Binding ShowSelectedZoneCommand}"
+                            Style="{StaticResource BatchToolAction}" />
+                    <Button Content="{core:Localize Clear}" Command="{Binding ClearCommand}"
+                            Style="{StaticResource BatchToolAction}" />
+                </WrapPanel>
+            </Border>
+
+            <Grid Grid.Row="2" Style="{StaticResource BatchToolIdlePanel}">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="28*" MinWidth="215"/>
+                    <ColumnDefinition Width="72*"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0">
-                    <TextBlock Style="{StaticResource WindowHeaderText}"
-                               Text="{core:Localize Excavation_Title}"
-                               Foreground="{StaticResource PrimaryBrush}"/>
-                    <TextBlock Text="{core:Localize Excavation_Description}"
-                               Foreground="{StaticResource SecondaryTextBrush}"
-                               TextWrapping="Wrap"
-                               Margin="10,0,10,10"/>
-                </StackPanel>
+                <Border Style="{StaticResource BatchToolSettingsPane}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <TextBlock Text="{core:Localize BatchTool_Settings}" Style="{StaticResource BatchToolSectionTitle}"/>
+                            <Separator Margin="0,0,0,12"/>
+                            <Label Content="{core:Localize Excavation_LabelTopo}" Style="{StaticResource BatchToolFieldLabel}" Target="{Binding ElementName=Terrain}"/>
+                            <ComboBox x:Name="Terrain" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding Topos}"
+                                      SelectedItem="{Binding SelectedTopo, Mode=TwoWay}" DisplayMemberPath="Name" Margin="0,0,0,12"/>
+                            <WrapPanel>
+                                <Button Content="{core:Localize BatchTool_GetSelection}" Command="{Binding AddSelectedToposCommand}"
+                                        Style="{StaticResource BatchToolAction}" />
+                                <Button Content="{core:Localize Common_Show}" Command="{Binding ShowSelectedTopoCommand}"
+                                        Style="{StaticResource BatchToolAction}" />
+                            </WrapPanel>
+                            <Separator Margin="0,8,0,12"/>
+                            <Label Content="{core:Localize Excavation_OutputVolumes}" Style="{StaticResource BatchToolFieldLabel}"/>
+                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,8">
+                                <TextBlock TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{core:Localize Excavation_ReportOnly}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding CreateExcavationVolume}" Value="True">
+                                                    <Setter Property="Text" Value="{core:Localize Excavation_ExcavationVolume}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding CreateBackfillVolume}" Value="True">
+                                                    <Setter Property="Text" Value="{core:Localize Excavation_BackfillVolume}"/>
+                                                </DataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding CreateExcavationVolume}" Value="True"/>
+                                                        <Condition Binding="{Binding CreateBackfillVolume}" Value="True"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Text" Value="{core:Localize Excavation_BothVolumes}"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                            <CheckBox Content="{core:Localize Excavation_ExcavationVolume}" IsChecked="{Binding CreateExcavationVolume}"
+                                      Style="{StaticResource BatchToolCheckBox}" Margin="0,0,0,8"/>
+                            <Label Content="{core:Localize Excavation_ExcavationColor}" Style="{StaticResource BatchToolFieldLabel}" Target="{Binding ElementName=CutColor}"/>
+                            <ComboBox x:Name="CutColor" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding ColorOptions}"
+                                      SelectedItem="{Binding SelectedExcavationColor, Mode=TwoWay}" Margin="0,0,0,12" ItemTemplate="{StaticResource ColorOptionTemplate}"/>
+                            <CheckBox Content="{core:Localize Excavation_BackfillVolume}" IsChecked="{Binding CreateBackfillVolume}"
+                                      Style="{StaticResource BatchToolCheckBox}" Margin="0,0,0,8"/>
+                            <Label Content="{core:Localize Excavation_BackfillColor}" Style="{StaticResource BatchToolFieldLabel}" Target="{Binding ElementName=FillColor}"/>
+                            <ComboBox x:Name="FillColor" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding ColorOptions}"
+                                      SelectedItem="{Binding SelectedBackfillColor, Mode=TwoWay}" Margin="0,0,0,12" ItemTemplate="{StaticResource ColorOptionTemplate}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
 
-                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Excavation_Topos}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding TopoCount}"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="2" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Excavation_Zones}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding ZoneCount}"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="3" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_Created}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding CreatedVolumeCount}"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="4" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_Issues}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding IssueCount}"/>
-                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource BatchToolDataPane}">
+                    <TabControl Style="{StaticResource BatchToolResults}">
+                        <TabItem Header="{core:Localize Excavation_ByZone}">
+                            <DockPanel>
+                                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <Button Content="{core:Localize Excavation_GetSelectedZones}" Command="{Binding AddSelectedZonesCommand}"
+                                            Style="{StaticResource BatchToolAction}" />
+                                </WrapPanel>
+                                <Grid>
+                                    <DataGrid ItemsSource="{Binding ZoneSummaries}" Style="{StaticResource BatchToolScrollableGrid}"
+                                              SelectionMode="Single" IsReadOnly="true" SelectedValuePath="Zone" SelectedValue="{Binding SelectedZone, Mode=TwoWay}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_LabelZone}" Binding="{Binding Zone.Name}" Width="2*"
+                                                                ElementStyle="{StaticResource BatchToolCellText}" MinWidth="100"/>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding Zone.ElementId}" Width="100"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_CutCubicMeters}" Binding="{Binding CutVolume, StringFormat=N2, TargetNullValue='—'}" Width="128"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_FillCubicMeters}" Binding="{Binding FillVolume, StringFormat=N2, TargetNullValue='—'}" Width="128"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTemplateColumn Header="{core:Localize Status}" SortMemberPath="Status" Width="*" MinWidth="120">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Border Style="{StaticResource BatchToolBadge}">
+                                                            <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <TextBlock Text="{core:Localize Excavation_ChooseZones}" Margin="24,50,24,0" VerticalAlignment="Top" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ZoneSummaries.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </DockPanel>
+                        </TabItem>
+                        <TabItem Header="{core:Localize Formwork_TabReport}">
+                            <DockPanel>
+                                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <Button Content="{core:Localize BatchTool_ShowInRevit}" Command="{Binding ShowSelectedReportCommand}"
+                                            Style="{StaticResource BatchToolAction}" />
+                                </WrapPanel>
+                                <Grid>
+                                    <DataGrid ItemsSource="{Binding Reports}" Style="{StaticResource BatchToolScrollableGrid}"
+                                              SelectionMode="Single" IsReadOnly="true" SelectedItem="{Binding SelectedReport, Mode=TwoWay}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding MainElementId}" Width="90"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_ZoneId}" Binding="{Binding ZoneId}" Width="92"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_TerrainIds}" Binding="{Binding TerrainIdList}" Width="120"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_CutCubicMeters}" Binding="{Binding ExcavationCubicMeters, StringFormat=N2}" Width="102"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Excavation_FillCubicMeters}" Binding="{Binding BackfillCubicMeters, StringFormat=N2}" Width="102"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Code}" Binding="{Binding Code}" Width="70"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Type}" Binding="{Binding ReportType}" Width="96"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_By}" Binding="{Binding ReportLevel}" Width="88"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}" Width="*"
+                                                                ElementStyle="{StaticResource BatchToolCellText}" MinWidth="95"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding Message}" Width="2*"
+                                                                ElementStyle="{StaticResource BatchToolCellText}" MinWidth="160"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <TextBlock Text="{core:Localize BatchTool_NoReports}" Margin="24,50,24,0" VerticalAlignment="Top" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Reports.Count}" Value="0">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </DockPanel>
+                        </TabItem>
+                    </TabControl>
+                </Border>
             </Grid>
-        </Border>
 
-        <Border Grid.Row="1" Style="{StaticResource Card}">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-
-                <Grid Grid.Row="0" Margin="0,0,0,12">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="16"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <StackPanel Grid.Column="0">
-                        <TextBlock Style="{StaticResource SectionTitleText}" Text="{core:Localize Excavation_OutputVolumes}" Margin="0,0,0,8"/>
-                        <CheckBox Content="{core:Localize Excavation_ExcavationVolume}"
-                                  IsChecked="{Binding CreateExcavationVolume}"
-                                  Margin="0,0,0,8"/>
-                        <CheckBox Content="{core:Localize Excavation_BackfillVolume}"
-                                  IsChecked="{Binding CreateBackfillVolume}"/>
-                    </StackPanel>
-
-                    <Grid Grid.Column="2">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="16"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize Excavation_ExcavationColor}"/>
-                            <ComboBox ItemsSource="{Binding ColorOptions}"
-                                      SelectedItem="{Binding SelectedExcavationColor}"
-                                      ItemTemplate="{StaticResource ColorOptionTemplate}"
-                                      MinWidth="180"/>
-                            <Border Height="8"
-                                    Background="{Binding ExcavationColorBrush}"
-                                    CornerRadius="2"
-                                    Margin="0,8,0,0"/>
-                        </StackPanel>
-
-                        <StackPanel Grid.Column="2">
-                            <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize Excavation_BackfillColor}"/>
-                            <ComboBox ItemsSource="{Binding ColorOptions}"
-                                      SelectedItem="{Binding SelectedBackfillColor}"
-                                      ItemTemplate="{StaticResource ColorOptionTemplate}"
-                                      MinWidth="180"/>
-                            <Border Height="8"
-                                    Background="{Binding BackfillColorBrush}"
-                                    CornerRadius="2"
-                                    Margin="0,8,0,0"/>
-                        </StackPanel>
-                    </Grid>
-                </Grid>
-
-                <TabControl Grid.Row="1">
-                    <TabItem Header="{core:Localize Excavation_Topos}">
-                        <Grid Margin="0,8,0,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
-                                <Button Command="{Binding PickToposCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="118"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_PickModel}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding AddSelectedToposCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="118"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Selection}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding ShowSelectedTopoCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="96"
-                                        Margin="0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Show}"/>
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
-
-                            <DataGrid Grid.Row="1"
-                                      ItemsSource="{Binding Topos}"
-                                      SelectedItem="{Binding SelectedTopo, Mode=TwoWay}"
-                                      AutoGenerateColumns="False"
-                                      CanUserAddRows="False"
-                                      CanUserDeleteRows="False"
-                                      IsReadOnly="True">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="90"/>
-                                    <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding CategoryName}" Width="180"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Grid>
-                    </TabItem>
-
-                    <TabItem Header="{core:Localize Excavation_Zones}">
-                        <Grid Margin="0,8,0,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
-                                <Button Command="{Binding PickZonesCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="118"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_PickModel}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding AddSelectedZonesCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="118"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Selection}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding ShowSelectedZoneCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="96"
-                                        Margin="0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Show}"/>
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
-
-                            <DataGrid Grid.Row="1"
-                                      ItemsSource="{Binding Zones}"
-                                      SelectedItem="{Binding SelectedZone, Mode=TwoWay}"
-                                      AutoGenerateColumns="False"
-                                      CanUserAddRows="False"
-                                      CanUserDeleteRows="False"
-                                      IsReadOnly="True">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="90"/>
-                                    <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding CategoryName}" Width="180"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Grid>
-                    </TabItem>
-
-                    <TabItem Header="{core:Localize Formwork_TabReport}">
-                        <Grid Margin="0,8,0,0">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-
-                            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
-                                <Button Command="{Binding ShowSelectedReportCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="96">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Show}"/>
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
-
-                            <DataGrid Grid.Row="1"
-                                      ItemsSource="{Binding Reports}"
-                                      SelectedItem="{Binding SelectedReport, Mode=TwoWay}"
-                                      AutoGenerateColumns="False"
-                                      CanUserAddRows="False"
-                                      CanUserDeleteRows="False"
-                                      IsReadOnly="True">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="ID" Binding="{Binding MainElementId}" Width="90"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_Code}" Binding="{Binding Code}" Width="70"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_Type}" Binding="{Binding ReportType}" Width="90"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_By}" Binding="{Binding ReportLevel}" Width="90"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}" Width="140"/>
-                                    <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding Message}" Width="*"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-                        </Grid>
-                    </TabItem>
-                </TabControl>
-
-                <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Border Grid.Row="3" Style="{StaticResource BatchToolFooter}" Padding="16,8">
+                <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-
-                    <StackPanel Grid.Column="0" Orientation="Horizontal">
-                        <TextBlock
-                                   Foreground="{StaticResource SecondaryTextBrush}"
-                                   Margin="0,0,18,0">
-                            <Run Text="{core:Localize Excavation_ExcavationLabel}"/><Run Text="{Binding ExcavationVolume, Mode=OneWay, StringFormat='{}{0:F2} m³'}"/>
-                        </TextBlock>
-                        <TextBlock
-                                   Foreground="{StaticResource SecondaryTextBrush}">
-                            <Run Text="{core:Localize Excavation_BackfillLabel}"/><Run Text="{Binding BackfillVolume, Mode=OneWay, StringFormat='{}{0:F2} m³'}"/>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource BatchToolStatus}"/>
+                        <TextBlock Style="{StaticResource BatchToolStatus}">
+                            <Run Text="{core:Localize Excavation_ExcavationLabel}"/>
+                            <Run Text="{Binding ExcavationVolume, Mode=OneWay, StringFormat='{}{0:N2} m&#179;'}"/>
+                            <Run Text="  &#183;  "/>
+                            <Run Text="{core:Localize Excavation_BackfillLabel}"/>
+                            <Run Text="{Binding BackfillVolume, Mode=OneWay, StringFormat='{}{0:N2} m&#179;'}"/>
                         </TextBlock>
                     </StackPanel>
-
-                    <Button Grid.Column="1"
-                            Command="{Binding ClearCommand}"
-                            Style="{StaticResource SecondaryButton}"
-                            MinWidth="92"
-                            Margin="0,0,8,0">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{core:Localize Clear}"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button Grid.Column="2"
-                            Command="{Binding RunCommand}"
-                            Style="{StaticResource PrimaryButton}"
-                            MinWidth="132"
-                            Margin="0">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{core:Localize Common_Run}"/>
-                        </StackPanel>
-                    </Button>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="{core:Localize Close}" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                Margin="0,0,8,0" Style="{StaticResource BatchToolButton}"/>
+                        <Button Content="{core:Localize Excavation_CalculateVolumes}" Command="{Binding RunCommand}" Style="{StaticResource BatchToolPrimaryButton}"/>
+                    </StackPanel>
                 </Grid>
-            </Grid>
-        </Border>
-
-        <Grid Grid.Row="2" Margin="0,8,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <TextBlock Grid.Column="0"
-                       Text="{Binding StatusMessage}"
-                       Foreground="{StaticResource SecondaryTextBrush}"
-                       VerticalAlignment="Center"
-                       TextTrimming="CharacterEllipsis"
-                       Margin="0,0,16,0"/>
-
-            <Button Grid.Column="1"
-                    Command="{Binding CloseCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                    Style="{StaticResource SecondaryButton}"
-                    MinWidth="92"
-                    Margin="0">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{core:Localize Close}"/>
-                </StackPanel>
-            </Button>
+            </Border>
         </Grid>
-    </Grid>
+    </Border>
 </Window>

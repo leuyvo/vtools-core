@@ -90,6 +90,44 @@ namespace VToolsV4.CopyParameter.Infrastructure
             });
         }
 
+        public Task<ExecutorResult<IReadOnlyDictionary<CopyParameterPair, int>>> CheckWritableTargetsAsync(
+            IReadOnlyList<string> elementUniqueIds,
+            IReadOnlyList<CopyParameterPair> parameterPairs
+        )
+        {
+            return context.Executor.RunAsync(app =>
+            {
+                Document? document = app.ActiveUIDocument?.Document;
+                if (document is null)
+                {
+                    return ExecutorResult<IReadOnlyDictionary<CopyParameterPair, int>>.Failure(
+                        Translate("Common_NoActiveDocument"));
+                }
+
+                Dictionary<CopyParameterPair, int> writableTargets = parameterPairs.ToDictionary(pair => pair, _ => 0);
+                foreach (string uniqueId in elementUniqueIds)
+                {
+                    Element? element = document.GetElement(uniqueId);
+                    if (element is null)
+                    {
+                        continue;
+                    }
+
+                    foreach (CopyParameterPair pair in parameterPairs)
+                    {
+                        Parameter? source = ResolveParameter(element, pair.SourceParameter);
+                        Parameter? destination = ResolveParameter(element, pair.DestinationParameter);
+                        if (source is not null && destination is not null && CanWriteDestination(source, destination))
+                        {
+                            writableTargets[pair]++;
+                        }
+                    }
+                }
+
+                return ExecutorResult<IReadOnlyDictionary<CopyParameterPair, int>>.Success(writableTargets);
+            });
+        }
+
         public Task<ExecutorResult<CopyParameterRunResult>> CopyParametersAsync(
             IReadOnlyList<string> elementUniqueIds,
             IReadOnlyList<CopyParameterPair> parameterPairs
@@ -163,7 +201,6 @@ namespace VToolsV4.CopyParameter.Infrastructure
                                     TotalElements = uniqueIds.Count,
                                     TotalParameterPairs = appliedPairs.Count,
                                     ProcessedElements = processedElements,
-                                    CopiedParameters = copiedParameters,
                                     MissingSourceParameters = missingSource,
                                     MissingDestinationParameters = missingDestination,
                                     ReadOnlyDestinationParameters = readOnlyDestination,
@@ -203,7 +240,8 @@ namespace VToolsV4.CopyParameter.Infrastructure
                                 continue;
                             }
 
-                            if (TryCopyParameterValue(destinationParameter, sourceParameter))
+                            if (CanWriteDestination(sourceParameter, destinationParameter)
+                                && TryCopyParameterValue(destinationParameter, sourceParameter))
                             {
                                 copiedParameters++;
                             }
@@ -271,12 +309,20 @@ namespace VToolsV4.CopyParameter.Infrastructure
                 }
 
                 long categoryId = element.Category.Id.ToLong();
+                Level? level = doc.GetElement(element.LevelId) as Level;
+                if (level is null && element.get_Parameter(BuiltInParameter.INSTANCE_REFERENCE_LEVEL_PARAM)
+                    is { StorageType: StorageType.ElementId } referenceLevel)
+                {
+                    level = doc.GetElement(referenceLevel.AsElementId()) as Level;
+                }
+
                 elements.Add(new CopyParameterElementItem(
                     element.UniqueId,
                     element.Id.ToLong(),
                     element.Name ?? "Unnamed",
                     categoryId,
-                    element.Category.Name ?? "Unknown"
+                    element.Category.Name ?? "Unknown",
+                    level?.Name
                 ));
 
                 if (!categoriesWithParameters.Add(categoryId))
@@ -391,13 +437,15 @@ namespace VToolsV4.CopyParameter.Infrastructure
             return element.LookupParameter(descriptor.Name);
         }
 
+        private static bool CanWriteDestination(Parameter source, Parameter destination)
+        {
+            return !destination.IsReadOnly
+                && destination.StorageType != StorageType.None
+                && source.Id.ToLong() != destination.Id.ToLong();
+        }
+
         private static bool TryCopyParameterValue(Parameter destination, Parameter source)
         {
-            if (destination.IsReadOnly)
-            {
-                return false;
-            }
-
             if (destination.StorageType == source.StorageType
                 && destination.StorageType != StorageType.None
                 && HasCompatibleDoubleUnit(destination, source))

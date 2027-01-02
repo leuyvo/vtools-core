@@ -8,7 +8,7 @@ In Revit, go to **VTools Core → Parameters → Copy Parameter**.
 
 ## Usage
 
-Use the current selection or select elements directly in the model. Specify one or more pairs of source and target parameters, then run the command.
+Use the current selection or select elements directly in the model. Add the source and target parameter pairs, then click **Check targets**. Review the number of writable targets out of the total selected elements for each pair before clicking **Copy**.
 
 ## Results
 

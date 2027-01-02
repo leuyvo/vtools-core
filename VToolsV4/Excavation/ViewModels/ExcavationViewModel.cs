@@ -14,6 +14,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using VToolsV4.Core._Class;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using VToolsV4.Excavation.Models;
 using VToolsV4.Excavation.Ports;
 using static VToolsV4.Core.LocalizationManager;
@@ -87,6 +88,27 @@ namespace VToolsV4.Excavation.ViewModels
         public ObservableCollection<ExcavationElementItem> Zones { get; }
         public ObservableCollection<ExcavationReportItem> Reports { get; }
         public ObservableCollection<ColorOption> ColorOptions { get; }
+        private readonly HashSet<long> _evaluatedZones = [];
+
+        public IReadOnlyList<ExcavationZoneSummary> ZoneSummaries
+        {
+            get
+            {
+                var reportsByZone = Reports.ToLookup(report => report.ZoneId ?? report.MainElementId);
+                return Zones.Select(zone =>
+                {
+                    var reports = reportsByZone[zone.ElementId];
+                    var cut = reports.Where(report => report.ExcavationCubicMeters.HasValue).Select(report => report.ExcavationCubicMeters).ToList();
+                    var fill = reports.Where(report => report.BackfillCubicMeters.HasValue).Select(report => report.BackfillCubicMeters).ToList();
+                    bool hasVolume = cut.Count > 0 || fill.Count > 0;
+                    string status = reports.Any(report => report.IsIssue)
+                        ? Translate(hasVolume ? "Excavation_ZonePartial" : "Excavation_ZoneIssues")
+                        : hasVolume ? Translate("Common_Created")
+                        : Translate(_evaluatedZones.Contains(zone.ElementId) ? "Excavation_ZoneNoOutput" : "Excavation_ZonePending");
+                    return new ExcavationZoneSummary(zone, cut.Count > 0 ? cut.Sum() : null, fill.Count > 0 ? fill.Sum() : null, status);
+                }).ToList();
+            }
+        }
 
         public bool IsBusy
         {
@@ -214,7 +236,7 @@ namespace VToolsV4.Excavation.ViewModels
 
         private async Task PickToposAsync(object? parameter)
         {
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 await RunBusyAsync(async () =>
                 {
@@ -225,7 +247,7 @@ namespace VToolsV4.Excavation.ViewModels
 
         private async Task PickZonesAsync(object? parameter)
         {
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 await RunBusyAsync(async () =>
                 {
@@ -250,12 +272,14 @@ namespace VToolsV4.Excavation.ViewModels
             {
                 SaveSettings();
                 Reports.Clear();
+                _evaluatedZones.Clear();
                 IssueCount = 0;
                 CreatedVolumeCount = 0;
                 ExcavationVolume = 0;
                 BackfillVolume = 0;
 
-                ExecutorResult<ExcavationResult> result = await _gateway.CreateVolumesAsync([.. Topos], [.. Zones], CurrentSettings());
+                List<ExcavationElementItem> zones = [.. Zones];
+                ExecutorResult<ExcavationResult> result = await _gateway.CreateVolumesAsync([.. Topos], zones, CurrentSettings());
                 if (!result.IsSuccess)
                 {
                     StatusMessage = result.ErrorMessage ?? result.Exception?.Message ?? Translate("Excavation_RunFailed");
@@ -266,6 +290,7 @@ namespace VToolsV4.Excavation.ViewModels
                     return;
                 }
 
+                _evaluatedZones.UnionWith(zones.Select(zone => zone.ElementId));
                 AddReports(result.Result.Reports);
                 CreatedVolumeCount = result.Result.CreatedVolumes;
                 IssueCount = Reports.Count(x => x.IsIssue);
@@ -280,6 +305,7 @@ namespace VToolsV4.Excavation.ViewModels
             Topos.Clear();
             Zones.Clear();
             Reports.Clear();
+            _evaluatedZones.Clear();
             SelectedTopo = null;
             SelectedZone = null;
             SelectedReport = null;
@@ -321,8 +347,13 @@ namespace VToolsV4.Excavation.ViewModels
                 ids.Add(SelectedReport.MainElementId);
             }
 
-            ids.AddRange(SelectedReport.RelatedElementIds.Where(x => x > 0));
-            await _gateway.ShowElementsAsync(ids);
+            if (SelectedReport.ZoneId is long zoneId)
+            {
+                ids.Add(zoneId);
+            }
+
+            ids.AddRange(SelectedReport.TerrainIds);
+            await _gateway.ShowElementsAsync(ids.Distinct().ToList());
         }
 
         private void AddTopoItems(ExecutorResult<IReadOnlyList<ExcavationElementItem>> result)
@@ -423,28 +454,10 @@ namespace VToolsV4.Excavation.ViewModels
             }
         }
 
-        private static async Task WithHiddenWindowAsync(object? parameter, Func<Task> action)
-        {
-            if (parameter is not Window window)
-            {
-                await action();
-                return;
-            }
-
-            window.Hide();
-            try
-            {
-                await action();
-            }
-            finally
-            {
-                window.Show();
-                window.Activate();
-            }
-        }
 
         private void UpdateCounts()
         {
+            OnPropertyChanged(nameof(ZoneSummaries));
             OnPropertyChanged(nameof(TopoCount));
             OnPropertyChanged(nameof(ZoneCount));
         }

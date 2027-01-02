@@ -18,6 +18,7 @@ using System.Windows.Input;
 using VToolsV4.Core;
 using VToolsV4.Core.Logging;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using VToolsV4.ExportToExcel.Infrastructure;
 using VToolsV4.ExportToExcel.Models;
 using VToolsV4.ExportToExcel.Ports;
@@ -197,8 +198,15 @@ namespace VToolsV4.ExportToExcel.ViewModels
         public int SelectedElementCount
         {
             get => selectedElementCount;
-            private set => SetProperty(ref selectedElementCount, value);
+            private set
+            {
+                SetProperty(ref selectedElementCount, value);
+                OnPropertyChanged(nameof(ElementCategories));
+            }
         }
+
+        public string ElementCategories => string.Join(", ", SelectedElements.Select(element => element.CategoryName)
+            .Where(category => !string.IsNullOrWhiteSpace(category)).Distinct().OrderBy(category => category));
 
         public int SelectedParameterCount
         {
@@ -245,6 +253,7 @@ namespace VToolsV4.ExportToExcel.ViewModels
 
                 settings.IncludeElementId = value;
                 OnPropertyChanged();
+                NormalizeSelectedParameterOrder();
                 CommandManager.InvalidateRequerySuggested();
             }
         }
@@ -370,6 +379,9 @@ namespace VToolsV4.ExportToExcel.ViewModels
 
         private async Task ExportSchedulesAsync()
         {
+            string outputPath = ScheduleSaveFilePath;
+            bool combineIntoOneFile = CombineIntoOneFile;
+            bool hasExport = false;
             await RunBusyAsync(async () =>
             {
                 IReadOnlyList<long> selectedScheduleIds = ScheduleItems
@@ -391,20 +403,25 @@ namespace VToolsV4.ExportToExcel.ViewModels
                     return;
                 }
 
-                int exportedCount = await ExportPreparedSchedulesAsync(result.Result, ScheduleSaveFilePath, CombineIntoOneFile);
-                StatusMessage = Translate("ExportToExcel_SchedulesExported", exportedCount);
-                Report.Info(Translate("ExportToExcel_LogPath", StatusMessage, ScheduleSaveFilePath));
-                OfferOpenFile(ScheduleSaveFilePath, CombineIntoOneFile);
+                int exportedCount = await ExportPreparedSchedulesAsync(result.Result, outputPath, combineIntoOneFile);
+                int skipped = selectedScheduleIds.Count - exportedCount;
+                StatusMessage = skipped > 0
+                    ? Translate("ExportToExcel_SchedulesPartial", exportedCount, skipped)
+                    : Translate("ExportToExcel_SchedulesExported", exportedCount);
+                Report.Info(Translate("ExportToExcel_LogPath", StatusMessage, outputPath));
+                hasExport = exportedCount > 0;
             });
+
+            if (hasExport)
+            {
+                OfferOpenFile(outputPath, combineIntoOneFile);
+            }
         }
 
         private async Task PickElementsAsync(object? parameter)
         {
-            Window? owner = parameter as Window;
-            try
+            await RevitSelectionWindow.RunAsync(parameter, () => RunBusyAsync(async () =>
             {
-                IsBusy = true;
-                owner?.Hide();
                 IReadOnlyList<long> currentIds = SelectedElements.Select(x => x.ElementId).ToList();
                 var result = await gateway.PickElementsAsync(currentIds);
                 if (!result.IsSuccess)
@@ -413,18 +430,7 @@ namespace VToolsV4.ExportToExcel.ViewModels
                 }
 
                 MergeElementSelection(result.Result);
-            }
-            catch (Exception ex)
-            {
-                StatusMessage = Translate("Common_ErrorDetail", ex.Message);
-                Report.Error(StatusMessage, ex);
-            }
-            finally
-            {
-                owner?.Show();
-                owner?.Activate();
-                IsBusy = false;
-            }
+            }));
         }
 
         private async Task GetSelectedElementsAsync()
@@ -443,6 +449,8 @@ namespace VToolsV4.ExportToExcel.ViewModels
 
         private async Task ExportElementsAsync()
         {
+            string outputPath = ElementSaveFilePath;
+            bool hasExport = false;
             await RunBusyAsync(async () =>
             {
                 IReadOnlyList<string> uniqueIds = SelectedElements
@@ -461,13 +469,26 @@ namespace VToolsV4.ExportToExcel.ViewModels
                     throw new InvalidOperationException(result.ErrorMessage ?? Translate("ExportToExcel_PrepareElementsFailed"));
                 }
 
-                int exportedCount = await Task.Run(() => excelExportService.Export(result.Result, ElementSaveFilePath, settings));
-                StatusMessage = exportedCount > 0
-                    ? Translate("ExportToExcel_ElementsExported", SelectedElements.Count)
-                    : Translate("ExportToExcel_NoElementsExported");
-                Report.Info(Translate("ExportToExcel_LogPath", StatusMessage, ElementSaveFilePath));
-                OfferOpenFile(ElementSaveFilePath, true);
+                int rows = result.Result.Sum(sheet => sheet.Rows.Count);
+                if (rows == 0 || await Task.Run(() => excelExportService.Export(result.Result, outputPath, settings)) == 0)
+                {
+                    StatusMessage = Translate("ExportToExcel_NoElementsExported");
+                    Report.Info(StatusMessage);
+                    return;
+                }
+
+                int skipped = uniqueIds.Count - rows;
+                StatusMessage = skipped > 0
+                    ? Translate("ExportToExcel_ElementsPartial", rows, skipped)
+                    : Translate("ExportToExcel_ElementsExported", rows);
+                Report.Info(Translate("ExportToExcel_LogPath", StatusMessage, outputPath));
+                hasExport = true;
             });
+
+            if (hasExport)
+            {
+                OfferOpenFile(outputPath, true);
+            }
         }
 
         private async Task<int> ExportPreparedSchedulesAsync(
@@ -484,13 +505,19 @@ namespace VToolsV4.ExportToExcel.ViewModels
             string directory = Path.GetDirectoryName(saveFilePath) ?? string.Empty;
             string fileName = Path.GetFileNameWithoutExtension(saveFilePath);
             int exportedCount = 0;
-            int index = 1;
-            foreach (ExportSchedule schedule in exportSchedules)
+            for (int i = 0; i < exportSchedules.Count; i++)
             {
-                string currentPath = Path.Combine(directory, $"{fileName}_{index}.xlsx");
-                exportedCount += await Task.Run(() => excelExportService.Export([schedule], currentPath, settings));
-                Report.Info(Translate("ExportToExcel_SheetExported", schedule.Title, currentPath));
-                index++;
+                ExportSchedule schedule = exportSchedules[i];
+                string currentPath = Path.Combine(directory, $"{fileName}_{i + 1}.xlsx");
+                try
+                {
+                    exportedCount += await Task.Run(() => excelExportService.Export([schedule], currentPath, settings));
+                    Report.Info(Translate("ExportToExcel_SheetExported", schedule.Title, currentPath));
+                }
+                catch (Exception ex)
+                {
+                    Report.Error(Translate("ExportToExcel_SheetWriteFailed", schedule.Title, currentPath, ex.Message), ex);
+                }
             }
 
             return exportedCount;
@@ -658,7 +685,22 @@ namespace VToolsV4.ExportToExcel.ViewModels
             for (int i = 0; i < selected.Count; i++)
             {
                 selected[i].Order = i;
+                int column = ExcelExportService.ContentStartColumnIndex + i + (IncludeElementId ? 1 : 0);
+                selected[i].ColumnLetter = GetColumnLetter(column);
             }
+        }
+
+        private static string GetColumnLetter(int column)
+        {
+            string label = string.Empty;
+            while (column > 0)
+            {
+                column--;
+                label = (char)('A' + column % 26) + label;
+                column /= 26;
+            }
+
+            return label;
         }
 
         private void MoveSelectedParameter(int direction)
@@ -668,22 +710,18 @@ namespace VToolsV4.ExportToExcel.ViewModels
                 return;
             }
 
-            List<ParameterExportItem> selected = AvailableParameters
-                .Where(x => x.IsSelected)
-                .OrderBy(x => x.Order)
-                .ThenBy(x => x.Name, StringComparer.CurrentCultureIgnoreCase)
-                .ToList();
-
-            int currentIndex = selected.IndexOf(SelectedParameter);
+            int currentIndex = SelectedParameters.IndexOf(SelectedParameter);
             int targetIndex = currentIndex + direction;
-            if (currentIndex < 0 || targetIndex < 0 || targetIndex >= selected.Count)
+            if (currentIndex < 0 || targetIndex < 0 || targetIndex >= SelectedParameters.Count)
             {
                 return;
             }
 
-            (selected[currentIndex].Order, selected[targetIndex].Order) =
-                (selected[targetIndex].Order, selected[currentIndex].Order);
-            RefreshSelectedParameters();
+            (SelectedParameters[currentIndex].Order, SelectedParameters[targetIndex].Order) =
+                (SelectedParameters[targetIndex].Order, SelectedParameters[currentIndex].Order);
+            SelectedParameters.Move(currentIndex, targetIndex);
+            NormalizeSelectedParameterOrder();
+            CommandManager.InvalidateRequerySuggested();
         }
 
         private bool CanMoveSelectedParameter(int direction)
@@ -808,6 +846,7 @@ namespace VToolsV4.ExportToExcel.ViewModels
             OnPropertyChanged(nameof(BorderColor));
             OnPropertyChanged(nameof(CombineIntoOneFile));
             OnPropertyChanged(nameof(IncludeElementId));
+            NormalizeSelectedParameterOrder();
             CommandManager.InvalidateRequerySuggested();
         }
 

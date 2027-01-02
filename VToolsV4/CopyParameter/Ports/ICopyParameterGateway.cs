@@ -28,6 +28,11 @@ namespace VToolsV4.CopyParameter.Ports
             IReadOnlyCollection<long> currentElementIds
         );
 
+        Task<ExecutorResult<IReadOnlyDictionary<CopyParameterPair, int>>> CheckWritableTargetsAsync(
+            IReadOnlyList<string> elementUniqueIds,
+            IReadOnlyList<CopyParameterPair> parameterPairs
+        );
+
         Task<ExecutorResult<CopyParameterRunResult>> CopyParametersAsync(
             IReadOnlyList<string> elementUniqueIds,
             IReadOnlyList<CopyParameterPair> parameterPairs

@@ -280,7 +280,7 @@
     <value>Đã tính toán xong.</value>
   </data>
   <data name="Formwork_SaveToParameters" xml:space="preserve">
-    <value>Lưu Vào Parameter</value>
+    <value>Lưu vào tham số</value>
   </data>
   <data name="Formwork_ParameterLabel" xml:space="preserve">
     <value>Parameter</value>
@@ -838,7 +838,7 @@
     <value>Khoảng cách đến trục</value>
   </data>
   <data name="GridGet_GridLocation" xml:space="preserve">
-    <value>Vị trí theo trục</value>
+    <value>Vị trí</value>
   </data>
   <data name="GridGet_Grids" xml:space="preserve">
     <value>Trục</value>
@@ -847,7 +847,7 @@
     <value>Hướng thứ hai</value>
   </data>
   <data name="GridGet_Title" xml:space="preserve">
-    <value>Xác định vị trí theo lưới trục</value>
+    <value>Định vị theo trục</value>
   </data>
   <data name="MassByZone_AllCategories" xml:space="preserve">
     <value>Tất cả danh mục</value>
@@ -967,7 +967,7 @@
     <value>Chế độ</value>
   </data>
   <data name="OffsetWall_PickWalls" xml:space="preserve">
-    <value>Chọn tường trong mô hình</value>
+    <value>Chọn tường</value>
   </data>
   <data name="OffsetWall_ProcessedLabel" xml:space="preserve">
     <value>Đã xử lý: </value>
@@ -985,7 +985,7 @@
     <value>Nguồn</value>
   </data>
   <data name="OffsetWall_Title" xml:space="preserve">
-    <value>Điều chỉnh độ lệch tường</value>
+    <value>Điều chỉnh đỉnh tường</value>
   </data>
   <data name="OffsetWall_TopOffset" xml:space="preserve">
     <value>Độ lệch đỉnh</value>
@@ -1099,7 +1099,7 @@
     <value>Kiểu tường kết cấu</value>
   </data>
   <data name="WallFinishingByRoom_Title" xml:space="preserve">
-    <value>Hoàn thiện tường theo phòng</value>
+    <value>Tạo tường hoàn thiện</value>
   </data>
   <data name="WallFinishingByRoom_WallBehavior" xml:space="preserve">
     <value>Xử lý tường</value>
@@ -2962,7 +2962,7 @@ Dấu vết ngăn xếp:
     <value>Tạo chi tiết thép trong view hiện tại.</value>
   </data>
   <data name="Ribbon_RebarShapeOptions" xml:space="preserve">
-    <value>Tùy chọn Shape</value>
+    <value>Tùy chọn hình dạng thép</value>
   </data>
   <data name="Ribbon_RebarShapeOptionsTooltip" xml:space="preserve">
     <value>Thiết lập hình dạng và chế độ 1 Click.</value>
@@ -3226,4 +3226,674 @@ Dấu vết ngăn xếp:
   <data name="Rebar_ColumnsCancel" xml:space="preserve"><value>Hủy</value></data>
   <data name="Rebar_HidePngPreview" xml:space="preserve"><value>Ẩn xem trước PNG</value></data>
   <data name="Rebar_ShowPngPreview" xml:space="preserve"><value>Hiện xem trước PNG</value></data>
+  <data name="BatchTool_RevitSelection" xml:space="preserve">
+    <value>Lựa chọn trong Revit</value>
+  </data>
+  <data name="CopyParameter_ParameterMapping" xml:space="preserve">
+    <value>Ánh xạ tham số</value>
+  </data>
+  <data name="CopyParameter_CheckTargets" xml:space="preserve">
+    <value>Kiểm tra đích</value>
+  </data>
+  <data name="CopyParameter_Copy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="CopyParameter_WritableTargets" xml:space="preserve">
+    <value>Đích ghi được</value>
+  </data>
+  <data name="CopyParameter_CheckingTargets" xml:space="preserve">
+    <value>Đang kiểm tra tham số đích trong Revit…</value>
+  </data>
+  <data name="CopyParameter_CheckTargetsFailed" xml:space="preserve">
+    <value>Không thể kiểm tra các tham số đích.</value>
+  </data>
+  <data name="CopyParameter_TargetsChecked" xml:space="preserve">
+    <value>Xem số đích ghi được trước khi sao chép. Revit kiểm tra việc chuyển đổi giá trị khi sao chép.</value>
+  </data>
+  <data name="CopyParameter_NoWritableTargets" xml:space="preserve">
+    <value>Các cặp đã chọn đều không có đích ghi được. Kiểm tra lại ánh xạ hoặc chọn phần tử khác.</value>
+  </data>
+  <data name="CopyParameter_TargetsNeedCheck" xml:space="preserve">
+    <value>Kiểm tra đích của các cặp đã chọn trước khi sao chép.</value>
+  </data>
+  <data name="Formwork_AnalysisResults" xml:space="preserve">
+    <value>Kết quả phân tích</value>
+  </data>
+  <data name="Formwork_AnalysisRequired" xml:space="preserve">
+    <value>Cấu hình đã thay đổi. Phân tích lại lựa chọn trước khi lưu.</value>
+  </data>
+  <data name="Formwork_NameParameter" xml:space="preserve">
+    <value>Tham số tên cấu kiện</value>
+  </data>
+  <data name="Formwork_NameParameterHint" xml:space="preserve">
+    <value>Chọn tham số dùng làm tên cấu kiện trong kết quả.</value>
+  </data>
+  <data name="Formwork_MaterialHint" xml:space="preserve">
+    <value>Chọn vật liệu dùng để tính diện tích cốp pha ban đầu.</value>
+  </data>
+  <data name="Formwork_WriteDestination" xml:space="preserve">
+    <value>Lưu diện tích và các tham số dùng chung LUV.FM.* liên quan.</value>
+  </data>
+  <data name="BatchTool_GetSelection" xml:space="preserve">
+    <value>Lấy lựa chọn</value>
+  </data>
+  <data name="BatchTool_Settings" xml:space="preserve">
+    <value>Thiết lập</value>
+  </data>
+  <data name="CopyParameter_Scope" xml:space="preserve">
+    <value>Phạm vi</value>
+  </data>
+  <data name="CopyParameter_Level" xml:space="preserve">
+    <value>Tầng</value>
+  </data>
+  <data name="CopyParameter_SelectedElementCount" xml:space="preserve">
+    <value>{0} phần tử</value>
+  </data>
+  <data name="CopyParameter_MultipleLevels" xml:space="preserve">
+    <value>Nhiều tầng</value>
+  </data>
+  <data name="CopyParameter_ApplySelectedPair" xml:space="preserve">
+    <value>Áp dụng cặp đã chọn</value>
+  </data>
+  <data name="CopyParameter_ElementCount" xml:space="preserve">
+    <value>Số phần tử</value>
+  </data>
+  <data name="CopyParameter_TypeHeading" xml:space="preserve">
+    <value>Kiểu</value>
+  </data>
+  <data name="CopyParameter_TargetParameter" xml:space="preserve">
+    <value>Tham số đích</value>
+  </data>
+  <data name="Formwork_DesignTitle" xml:space="preserve">
+    <value>Tính diện tích cốp pha</value>
+  </data>
+  <data name="Formwork_AllCategories" xml:space="preserve">
+    <value>Tất cả danh mục đã chọn</value>
+  </data>
+  <data name="Formwork_DefaultMaterial" xml:space="preserve">
+    <value>Theo hình học cấu kiện</value>
+  </data>
+  <data name="Formwork_ShowErrors" xml:space="preserve">
+    <value>Xem lỗi</value>
+  </data>
+  <data name="Formwork_OriginalAreaHeading" xml:space="preserve">
+    <value>Gốc (m²)</value>
+  </data>
+  <data name="Formwork_ContactAreaHeading" xml:space="preserve">
+    <value>Tiếp xúc (m²)</value>
+  </data>
+  <data name="Formwork_RemainingAreaHeading" xml:space="preserve">
+    <value>Còn lại (m²)</value>
+  </data>
+  <data name="BatchTool_NoReports" xml:space="preserve">
+    <value>Chạy công cụ để xem báo cáo.</value>
+  </data>
+  <data name="BatchTool_ShowInRevit" xml:space="preserve">
+    <value>Định vị trong Revit</value>
+  </data>
+  <data name="GridGet_NeedTwoDirections" xml:space="preserve">
+    <value>Đã nạp {0} trục thẳng. Công cụ cần trục theo hai hướng.</value>
+  </data>
+  <data name="GridGet_GridsLoaded" xml:space="preserve">
+    <value>Đã nạp {0} trục thẳng theo hai hướng.</value>
+  </data>
+  <data name="PropertySelection_ChooseParameter" xml:space="preserve">
+    <value>Chọn một tham số để tải các giá trị.</value>
+  </data>
+  <data name="PropertySelection_EmptyValues" xml:space="preserve">
+    <value>Tham số này không có giá trị trong nguồn hiện tại.</value>
+  </data>
+  <data name="PropertySelection_LoadValues" xml:space="preserve">
+    <value>Tải giá trị</value>
+  </data>
+  <data name="PropertySelection_Matches" xml:space="preserve">
+    <value>Phần tử khớp</value>
+  </data>
+  <data name="PropertySelection_NoParameters" xml:space="preserve">
+    <value>Làm mới để tải tham số từ lựa chọn hiện tại hoặc view đang mở trong Revit.</value>
+  </data>
+  <data name="PropertySelection_Parameters" xml:space="preserve">
+    <value>Tham số</value>
+  </data>
+  <data name="PropertySelection_UseValue" xml:space="preserve">
+    <value>Chọn</value>
+  </data>
+  <data name="PropertySelection_Values" xml:space="preserve">
+    <value>Giá trị</value>
+  </data>
+  <data name="GridGet_EmptyElements" xml:space="preserve">
+    <value>Chọn phần tử trong mô hình hoặc lấy lựa chọn hiện tại.</value>
+  </data>
+  <data name="GridGet_MaxDistanceMm" xml:space="preserve">
+    <value>Khoảng cách lớn nhất (mm)</value>
+  </data>
+  <data name="GridGet_PickElements" xml:space="preserve">
+    <value>Chọn phần tử</value>
+  </data>
+  <data name="GridGet_RefreshGrids" xml:space="preserve">
+    <value>Làm mới trục</value>
+  </data>
+  <data name="GridGet_ReportRecovery" xml:space="preserve">
+    <value>Định vị phần tử gặp lỗi trong Revit. Nếu không ghi được giá trị, kiểm tra quyền ghi tham số LUV.Grid_Location trên phần tử đó.</value>
+  </data>
+  <data name="GridGet_ThresholdHint" xml:space="preserve">
+    <value>Khoảng cách vượt ngưỡng được ghi kèm trong giá trị vị trí của phần tử.</value>
+  </data>
+  <data name="GridGet_ThresholdMm" xml:space="preserve">
+    <value>Ngưỡng khoảng cách (mm)</value>
+  </data>
+  <data name="GridGet_WriteLocation" xml:space="preserve">
+    <value>Ghi vị trí</value>
+  </data>
+  <data name="GridGet_BeyondThreshold" xml:space="preserve">
+    <value>Vượt ngưỡng</value>
+  </data>
+  <data name="OffsetWall_BaseOffsetMm" xml:space="preserve">
+    <value>Offset chân tường (mm)</value>
+  </data>
+  <data name="OffsetWall_CurrentTopMm" xml:space="preserve">
+    <value>Offset đỉnh hiện tại (mm)</value>
+  </data>
+  <data name="OffsetWall_EmptyWalls" xml:space="preserve">
+    <value>Chọn tường trong mô hình hoặc lấy lựa chọn hiện tại.</value>
+  </data>
+  <data name="OffsetWall_RefreshLinks" xml:space="preserve">
+    <value>Làm mới liên kết</value>
+  </data>
+  <data name="OffsetWall_ReportRecovery" xml:space="preserve">
+    <value>Định vị tường gặp lỗi. Nếu không có giao cắt, kiểm tra nguồn kết cấu và chế độ áp dụng trước khi chạy lại.</value>
+  </data>
+  <data name="OffsetWall_SelectedLinks" xml:space="preserve">
+    <value>Liên kết đã chọn</value>
+  </data>
+  <data name="OffsetWall_TopAdditionMm" xml:space="preserve">
+    <value>Bù thêm ở đỉnh (mm)</value>
+  </data>
+  <data name="OffsetWall_UpdateWalls" xml:space="preserve">
+    <value>Cập nhật tường</value>
+  </data>
+  <data name="WallFinishing_CreateWalls" xml:space="preserve">
+    <value>Tạo tường</value>
+  </data>
+  <data name="WallFinishing_CustomHeightMm" xml:space="preserve">
+    <value>Chiều cao tùy chỉnh (mm)</value>
+  </data>
+  <data name="WallFinishing_EmptyRooms" xml:space="preserve">
+    <value>Chọn phòng trong mô hình hoặc lấy lựa chọn hiện tại.</value>
+  </data>
+  <data name="WallFinishing_ReportRecovery" xml:space="preserve">
+    <value>Định vị phòng hoặc tường gặp lỗi. Kiểm tra các tường đã tạo trước khi chạy lại cho những phòng đó.</value>
+  </data>
+  <data name="WallFinishing_RoomRecovery" xml:space="preserve">
+    <value>Định vị phòng trong Revit và kiểm tra tường bao, đường phân cách phòng. Để cập nhật trạng thái biên, xóa danh sách rồi lấy lại phòng.</value>
+  </data>
+  <data name="WallFinishingByRoom_PickRooms" xml:space="preserve">
+    <value>Chọn phòng</value>
+  </data>
+  <data name="PropertySelection_ClearFilters" xml:space="preserve">
+    <value>Xóa bộ lọc</value>
+  </data>
+  <data name="PropertySelection_Parameter" xml:space="preserve">
+    <value>Tham số</value>
+  </data>
+  <data name="PropertySelection_ValueGroups" xml:space="preserve">
+    <value>Giá trị trong phạm vi</value>
+  </data>
+  <data name="PropertySelection_ValueCount" xml:space="preserve">
+    <value>Số lượng</value>
+  </data>
+  <data name="PropertySelection_ShowCountPrefix" xml:space="preserve">
+    <value>Hiện</value>
+  </data>
+  <data name="PropertySelection_ShowCountSuffix" xml:space="preserve">
+    <value>phần tử</value>
+  </data>
+  <data name="PropertySelection_FilterResult" xml:space="preserve">
+    <value>Đã chọn {0} phần tử khớp với {1} giá trị trong Revit.</value>
+  </data>
+  <data name="GridGet_ElementColumn" xml:space="preserve">
+    <value>Cấu kiện</value>
+  </data>
+  <data name="OffsetWall_ApplyModeLabel" xml:space="preserve">
+    <value>Chế độ áp dụng</value>
+  </data>
+  <data name="OffsetWall_SelectedWalls" xml:space="preserve">
+    <value>Tường đã chọn</value>
+  </data>
+  <data name="WallFinishing_ConfigurePairs" xml:space="preserve">
+    <value>Thêm cặp tham số</value>
+  </data>
+  <data name="WallFinishing_HostHeight" xml:space="preserve">
+    <value>Theo cấu kiện</value>
+  </data>
+  <data name="WallFinishing_RoomHeight" xml:space="preserve">
+    <value>Theo phòng</value>
+  </data>
+  <data name="WallFinishing_NoParameterPairs" xml:space="preserve">
+    <value>Chưa có cặp tham số</value>
+  </data>
+  <data name="WallFinishing_RoomBoundaries" xml:space="preserve">
+    <value>Biên phòng</value>
+  </data>
+  <data name="BeamViewSection_PreviewNames" xml:space="preserve">
+    <value>Xem trước tên</value>
+  </data>
+  <data name="BeamViewSection_NamePreviewHint" xml:space="preserve">
+    <value>Chọn dầm và cấu hình hướng cắt để xem tên trước khi tạo view. Revit thêm hậu tố nếu tên đã được dùng.</value>
+  </data>
+  <data name="BeamViewSection_NameConflict" xml:space="preserve">
+    <value>Trùng tên</value>
+  </data>
+  <data name="Rebar_KeepExistingHint" xml:space="preserve">
+    <value>Giữ lại hình dạng đã đặt trong view này.</value>
+  </data>
+  <data name="Rebar_ReplaceExistingHint" xml:space="preserve">
+    <value>Đặt lại cùng thanh thép sẽ thay hình dạng trước đó trong view này.</value>
+  </data>
+  <data name="Rebar_OneClickHint" xml:space="preserve">
+    <value>Khi cấu hình hợp lệ, Rebar Shape bắt đầu chọn thép trực tiếp trong view đang mở.</value>
+  </data>
+  <data name="Rebar_ShapePickBar" xml:space="preserve">
+    <value>Chọn thanh thép để vẽ. Nhấn Esc để kết thúc.</value>
+  </data>
+  <data name="Rebar_ShapePickPoint" xml:space="preserve">
+    <value>Chọn điểm đặt hình dạng. Nhấn Esc để kết thúc.</value>
+  </data>
+  <data name="Rebar_ShapePickReplacePoint" xml:space="preserve">
+    <value>Chọn điểm đặt để thay hình dạng trước đó của thanh thép này trong view. Nhấn Esc để kết thúc.</value>
+  </data>
+  <data name="Common_HostElementId" xml:space="preserve">
+    <value>ID mô hình chính</value>
+  </data>
+  <data name="CreateTiles_StarterExists" xml:space="preserve">
+    <value>Đã có viên định vị trong mô hình.</value>
+  </data>
+  <data name="CreateTiles_StarterStatusHint" xml:space="preserve">
+    <value>Chọn phòng hoặc sàn để kiểm tra viên định vị. Đặt các viên còn thiếu và thêm vào nguồn lát hàng loạt.</value>
+  </data>
+  <data name="CreateTiles_RunBatch" xml:space="preserve">
+    <value>Lát từ nguồn đã chọn</value>
+  </data>
+  <data name="Excavation_ZoneId" xml:space="preserve">
+    <value>ID vùng</value>
+  </data>
+  <data name="Excavation_TerrainIds" xml:space="preserve">
+    <value>ID địa hình</value>
+  </data>
+  <data name="Excavation_CutCubicMeters" xml:space="preserve">
+    <value>Đào (m³)</value>
+  </data>
+  <data name="Excavation_FillCubicMeters" xml:space="preserve">
+    <value>Đắp (m³)</value>
+  </data>
+  <data name="ShadedOnPlane_PlaneElevation" xml:space="preserve">
+    <value>Cao độ {0:N2} m</value>
+  </data>
+  <data name="ShadedOnPlane_RefreshView" xml:space="preserve">
+    <value>Cập nhật view</value>
+  </data>
+  <data name="ShadedOnPlane_ViewWarning" xml:space="preserve">
+    <value>{0} · Mở view 3D trong Revit và cập nhật trước khi chạy.</value>
+  </data>
+  <data name="ShadedOnPlane_ViewSunContext" xml:space="preserve">
+    <value>{0} · Góc cao mặt trời {1:N1}° · Góc phương vị {2:N1}°</value>
+  </data>
+  <data name="ShadedOnPlane_ViewChanged" xml:space="preserve">
+    <value>View 3D hoặc thiết lập mặt trời đã đổi. Cập nhật view trước khi chạy.</value>
+  </data>
+  <data name="ShadedOnPlane_ModelChanged" xml:space="preserve">
+    <value>Mở lại mô hình đã dùng khi mở cửa sổ này, hoặc mở lại công cụ từ mô hình hiện tại.</value>
+  </data>
+  <data name="ShadedOnPlane_PickModel" xml:space="preserve">
+    <value>Chọn phần tử mô hình</value>
+  </data>
+  <data name="ModellingFormwork_WorkspaceTitle" xml:space="preserve">
+    <value>Dựng cốp pha</value>
+  </data>
+  <data name="ModellingFormwork_SourceTab" xml:space="preserve">
+    <value>Nguồn dựng hình</value>
+  </data>
+  <data name="ModellingFormwork_PickFromLink" xml:space="preserve">
+    <value>Chọn từ liên kết</value>
+  </data>
+  <data name="ModellingFormwork_ClearSelection" xml:space="preserve">
+    <value>Xóa lựa chọn</value>
+  </data>
+  <data name="ModellingFormwork_ExportReport" xml:space="preserve">
+    <value>Xuất báo cáo</value>
+  </data>
+  <data name="ModellingFormwork_ChooseSources" xml:space="preserve">
+    <value>Chọn cấu kiện từ mô hình liên kết.</value>
+  </data>
+  <data name="ModellingFormwork_ThicknessMm" xml:space="preserve">
+    <value>Chiều dày (mm)</value>
+  </data>
+  <data name="ModellingFormwork_SplitOffsetMm" xml:space="preserve">
+    <value>Bù tách cột (mm)</value>
+  </data>
+  <data name="ModellingFormwork_PanelDiagram" xml:space="preserve">
+    <value>Minh họa cốp pha dầm</value>
+  </data>
+  <data name="ModellingFormwork_DiagramSide" xml:space="preserve">
+    <value>Tấm thành</value>
+  </data>
+  <data name="ModellingFormwork_DiagramBottom" xml:space="preserve">
+    <value>Tấm đáy</value>
+  </data>
+  <data name="CreateTiles_WorkspaceTitle" xml:space="preserve">
+    <value>Lát gạch</value>
+  </data>
+  <data name="CreateTiles_PickRoomsAction" xml:space="preserve">
+    <value>Chọn phòng hoặc sàn</value>
+  </data>
+  <data name="CreateTiles_PlaceStarterAction" xml:space="preserve">
+    <value>Đặt viên gốc</value>
+  </data>
+  <data name="CreateTiles_PickTilesAction" xml:space="preserve">
+    <value>Chọn viên định vị</value>
+  </data>
+  <data name="CreateTiles_StarterTile" xml:space="preserve">
+    <value>Viên gốc</value>
+  </data>
+  <data name="CreateTiles_StarterTileId" xml:space="preserve">
+    <value>ID viên gốc</value>
+  </data>
+  <data name="CreateTiles_TilingDiagram" xml:space="preserve">
+    <value>Minh họa mặt bằng lát</value>
+  </data>
+  <data name="CreateTiles_AppliedTiles" xml:space="preserve">
+    <value>Viên định vị đã chọn</value>
+  </data>
+  <data name="CreateTiles_ChooseSources" xml:space="preserve">
+    <value>Chọn viên định vị hoặc đặt viên gốc để thêm nguồn lát.</value>
+  </data>
+  <data name="CreateTiles_SourcesTab" xml:space="preserve">
+    <value>Gạch nguồn</value>
+  </data>
+  <data name="CreateTiles_Host" xml:space="preserve">
+    <value>Mặt / phần tử chủ</value>
+  </data>
+  <data name="CreateTiles_Room" xml:space="preserve">
+    <value>Phòng</value>
+  </data>
+  <data name="CreateTiles_JointWidth" xml:space="preserve">
+    <value>Mạch (mm)</value>
+  </data>
+  <data name="Excavation_WorkspaceTitle" xml:space="preserve">
+    <value>Đào đắp đất</value>
+  </data>
+  <data name="Excavation_ChooseTerrainAction" xml:space="preserve">
+    <value>Chọn địa hình</value>
+  </data>
+  <data name="Excavation_ChooseZonesAction" xml:space="preserve">
+    <value>Chọn vùng</value>
+  </data>
+  <data name="Excavation_GetSelectedZones" xml:space="preserve">
+    <value>Lấy vùng đang chọn</value>
+  </data>
+  <data name="Excavation_ByZone" xml:space="preserve">
+    <value>Báo cáo theo vùng</value>
+  </data>
+  <data name="Excavation_ChooseZones" xml:space="preserve">
+    <value>Chọn địa hình và vùng để bắt đầu. Thể tích hiển thị sau khi tính.</value>
+  </data>
+  <data name="Excavation_CalculateVolumes" xml:space="preserve">
+    <value>Tính và tạo khối</value>
+  </data>
+  <data name="Excavation_ZonePending" xml:space="preserve">
+    <value>Chưa tính</value>
+  </data>
+  <data name="Excavation_ZonePartial" xml:space="preserve">
+    <value>Đã tạo, có vấn đề</value>
+  </data>
+  <data name="Excavation_ZoneIssues" xml:space="preserve">
+    <value>Xem báo cáo</value>
+  </data>
+  <data name="Excavation_ZoneNoOutput" xml:space="preserve">
+    <value>Chưa tạo được khối</value>
+  </data>
+  <data name="MassByZone_WorkspaceTitle" xml:space="preserve">
+    <value>Chia khối theo vùng</value>
+  </data>
+  <data name="MassByZone_DivideAction" xml:space="preserve">
+    <value>Chia khối</value>
+  </data>
+  <data name="MassByZone_ZoneColumn" xml:space="preserve">
+    <value>Mass</value>
+  </data>
+  <data name="MassByZone_LinkColumn" xml:space="preserve">
+    <value>Liên kết</value>
+  </data>
+  <data name="MassByZone_SourcesTab" xml:space="preserve">
+    <value>Vùng và phần tử nguồn</value>
+  </data>
+  <data name="MassByZone_ChooseSources" xml:space="preserve">
+    <value>Chọn Mass và đánh dấu các mô hình liên kết cần xử lý.</value>
+  </data>
+  <data name="MassByZone_Selected" xml:space="preserve">
+    <value>Danh mục đã chọn</value>
+  </data>
+  <data name="ShadedOnPlane_SourcesTab" xml:space="preserve">
+    <value>Nguồn chiếu bóng</value>
+  </data>
+  <data name="ShadedOnPlane_ProjectionPlane" xml:space="preserve">
+    <value>Mặt phẳng nhận bóng</value>
+  </data>
+  <data name="ShadedOnPlane_ActiveView" xml:space="preserve">
+    <value>View đang mở</value>
+  </data>
+  <data name="ShadedOnPlane_SunPosition" xml:space="preserve">
+    <value>Vị trí mặt trời</value>
+  </data>
+  <data name="ShadedOnPlane_SunAngles" xml:space="preserve">
+    <value>Góc cao {0:N1}° · Phương vị {1:N1}°</value>
+  </data>
+  <data name="ShadedOnPlane_Context" xml:space="preserve">
+    <value>Ngữ cảnh chiếu bóng</value>
+  </data>
+  <data name="ShadedOnPlane_ProjectAction" xml:space="preserve">
+    <value>Chiếu bóng</value>
+  </data>
+  <data name="ShadedOnPlane_SourceArea" xml:space="preserve">
+    <value>Diện tích (m²)</value>
+  </data>
+  <data name="ShadedOnPlane_TotalArea" xml:space="preserve">
+    <value>Diện tích hợp nhất (m²)</value>
+  </data>
+  <data name="ShadedOnPlane_SourceAreaHint" xml:space="preserve">
+    <value>Diện tích từng nguồn hiển thị sau khi chiếu bóng và có thể chồng lấn.</value>
+  </data>
+  <data name="ShadedOnPlane_ChooseSources" xml:space="preserve">
+    <value>Chọn phần tử trong mô hình hoặc từ liên kết để đưa vào danh sách chiếu bóng.</value>
+  </data>
+  <data name="ShadedOnPlane_ClearHost" xml:space="preserve">
+    <value>Xóa phần tử mô hình</value>
+  </data>
+  <data name="ShadedOnPlane_ClearLinks" xml:space="preserve">
+    <value>Xóa phần tử liên kết</value>
+  </data>
+  <data name="ShadedOnPlane_PickSourceModel" xml:space="preserve">
+    <value>Chọn trong mô hình</value>
+  </data>
+  <data name="ShadedOnPlane_PickSourceLink" xml:space="preserve">
+    <value>Chọn từ liên kết</value>
+  </data>
+  <data name="CatchChanges_ChooseBaseline" xml:space="preserve">
+    <value>Chọn tệp mốc</value>
+  </data>
+  <data name="CatchChanges_ComparedModels" xml:space="preserve">
+    <value>Mốc: {0} ({1}) · Mô hình hiện tại: {2} ({3})</value>
+  </data>
+  <data name="CatchChanges_EmptyReport" xml:space="preserve">
+    <value>Chọn tệp mốc và so sánh để xem các thay đổi.</value>
+  </data>
+  <data name="CatchChanges_NoChanges" xml:space="preserve">
+    <value>Không phát hiện thay đổi trong các phần tử đã đối chiếu.</value>
+  </data>
+  <data name="CatchChanges_AddedCount" xml:space="preserve">
+    <value>Thêm:&#160;</value>
+  </data>
+  <data name="CatchChanges_DeletedCount" xml:space="preserve">
+    <value>Xóa:&#160;</value>
+  </data>
+  <data name="CatchChanges_SizeCount" xml:space="preserve">
+    <value>Kích thước:&#160;</value>
+  </data>
+  <data name="CatchChanges_LocationCount" xml:space="preserve">
+    <value>Vị trí:&#160;</value>
+  </data>
+  <data name="CatchChanges_ParameterCount" xml:space="preserve">
+    <value>Tham số:&#160;</value>
+  </data>
+  <data name="CatchChanges_Before" xml:space="preserve">
+    <value>Trước</value>
+  </data>
+  <data name="CatchChanges_After" xml:space="preserve">
+    <value>Sau</value>
+  </data>
+  <data name="CatchChanges_Locate" xml:space="preserve">
+    <value>Định vị trong Revit</value>
+  </data>
+  <data name="CatchChanges_LocateOldPosition" xml:space="preserve">
+    <value>Định vị vị trí cũ</value>
+  </data>
+  <data name="CatchChanges_NoSavedPosition" xml:space="preserve">
+    <value>Tệp mốc không lưu vị trí của phần tử này.</value>
+  </data>
+  <data name="CatchChanges_ActivateComparedModel" xml:space="preserve">
+    <value>Chuyển sang mô hình đã so sánh trong Revit rồi thử lại.</value>
+  </data>
+  <data name="CatchChanges_OpenModelView" xml:space="preserve">
+    <value>Mở một khung nhìn mô hình rồi thử định vị lại.</value>
+  </data>
+  <data name="CatchChanges_ElementUnavailable" xml:space="preserve">
+    <value>Không tìm thấy phần tử {0}. So sánh lại mô hình để cập nhật báo cáo.</value>
+  </data>
+  <data name="CatchChanges_OldPositionShown" xml:space="preserve">
+    <value>Đang hiển thị vị trí cũ của phần tử {0}.</value>
+  </data>
+  <data name="CatchChanges_ElementShown" xml:space="preserve">
+    <value>Đã định vị phần tử {0} trong Revit.</value>
+  </data>
+  <data name="CatchChanges_ExportingReport" xml:space="preserve">
+    <value>Đang xuất báo cáo thay đổi…</value>
+  </data>
+  <data name="ExportToExcel_TargetPath" xml:space="preserve">
+    <value>Tệp đích</value>
+  </data>
+  <data name="ExportToExcel_FilterSchedules" xml:space="preserve">
+    <value>Lọc bảng thống kê theo tên</value>
+  </data>
+  <data name="ExportToExcel_FilterParameters" xml:space="preserve">
+    <value>Lọc tham số theo tên</value>
+  </data>
+  <data name="ExportToExcel_ColumnOrder" xml:space="preserve">
+    <value>Thứ tự cột</value>
+  </data>
+  <data name="ExportToExcel_ScheduleCount" xml:space="preserve">
+    <value>Bảng thống kê đã chọn:&#160;</value>
+  </data>
+  <data name="ExportToExcel_ElementCount" xml:space="preserve">
+    <value>Phần tử đã chọn:&#160;</value>
+  </data>
+  <data name="ExportToExcel_ColumnCount" xml:space="preserve">
+    <value>Cột tham số:&#160;</value>
+  </data>
+  <data name="ExportToExcel_SchedulesPartial" xml:space="preserve">
+    <value>Đã xuất {0} bảng thống kê. Không xuất được {1} bảng. Xem chi tiết trong báo cáo.</value>
+  </data>
+  <data name="ExportToExcel_ElementsPartial" xml:space="preserve">
+    <value>Đã xuất {0} phần tử. Không tìm thấy {1} phần tử trong mô hình hiện tại.</value>
+  </data>
+  <data name="ExportToExcel_SheetWriteFailed" xml:space="preserve">
+    <value>Không xuất được {0} vào {1}. {2}</value>
+  </data>
+  <data name="Tool1_ScoringTitle" xml:space="preserve">
+    <value>Tool 1 · Chấm điểm công việc</value>
+  </data>
+  <data name="Tool1_WorkItems" xml:space="preserve">
+    <value>Mỗi mục công việc trên một dòng</value>
+  </data>
+  <data name="Tool1_InputSyntax" xml:space="preserve">
+    <value>Tên mục | priority=high | risk=low | effort=2</value>
+  </data>
+  <data name="Tool1_LoadSample" xml:space="preserve">
+    <value>Điền dữ liệu mẫu</value>
+  </data>
+  <data name="Tool1_RunSample" xml:space="preserve">
+    <value>Chạy mẫu</value>
+  </data>
+  <data name="Tool1_WorkItem" xml:space="preserve">
+    <value>Mục</value>
+  </data>
+  <data name="Tool1_Priority" xml:space="preserve">
+    <value>Ưu tiên</value>
+  </data>
+  <data name="Tool1_Risk" xml:space="preserve">
+    <value>Rủi ro</value>
+  </data>
+  <data name="Tool1_Effort" xml:space="preserve">
+    <value>Công sức</value>
+  </data>
+  <data name="Tool1_Score" xml:space="preserve">
+    <value>Điểm</value>
+  </data>
+  <data name="Tool1_Decision" xml:space="preserve">
+    <value>Quyết định</value>
+  </data>
+  <data name="Tool1_RevitInfo" xml:space="preserve">
+    <value>Mô hình: {0} · Revit {1}</value>
+  </data>
+  <data name="LanguageSwitcher_Changed" xml:space="preserve">
+    <value>Đã chuyển sang tiếng Việt</value>
+  </data>
+  <data name="LanguageSwitcher_SessionScope" xml:space="preserve">
+    <value>Ribbon và các cửa sổ VTools Core hỗ trợ đổi ngôn ngữ sẽ dùng tiếng Việt trong phiên Revit này. Chọn Ngôn ngữ lần nữa để chuyển sang tiếng Anh.</value>
+  </data>
+  <data name="BeamViewSection_CreateSections" xml:space="preserve">
+    <value>Tạo mặt cắt</value>
+  </data>
+  <data name="Rebar_AnnotationTypes" xml:space="preserve">
+    <value>Kiểu ghi chú</value>
+  </data>
+  <data name="Rebar_ShapeIllustration" xml:space="preserve">
+    <value>Minh họa hình dạng</value>
+  </data>
+  <data name="ExportToExcel_ColumnLetter" xml:space="preserve">
+    <value>Cột</value>
+  </data>
+  <data name="ExportToExcel_SampleValue" xml:space="preserve">
+    <value>Ví dụ</value>
+  </data>
+  <data name="BatchTool_Help" xml:space="preserve">
+    <value>Hướng dẫn</value>
+  </data>
+  <data name="BatchTool_HelpMissing" xml:space="preserve">
+    <value>Không tìm thấy tài liệu hướng dẫn trong thư mục add-in. Đường dẫn dự kiến là {0}</value>
+  </data>
+  <data name="BatchTool_HelpOpenFailed" xml:space="preserve">
+    <value>Không mở được tài liệu hướng dẫn tại {0}. {1}</value>
+  </data>
+  <data name="Tool1_StitchHelp" xml:space="preserve">
+    <value>Nạp mẫu hoặc nhập các mục công việc, sau đó chạy để xem điểm và quyết định cho từng mục.</value>
+  </data>
+  <data name="CatchChanges_CurrentModel" xml:space="preserve"><value>Mô hình hiện tại</value></data>
+  <data name="CatchChanges_ChangeDetails" xml:space="preserve"><value>Chi tiết thay đổi</value></data>
+  <data name="Tool1_SelectTemplate" xml:space="preserve"><value>Chọn mẫu</value></data>
+  <data name="BatchTool_FileFormat" xml:space="preserve"><value>Định dạng tệp</value></data>
+  <data name="OffsetWall_References" xml:space="preserve"><value>Kết cấu tham chiếu</value></data>
+  <data name="ModellingFormwork_SplitType" xml:space="preserve"><value>Kiểu tách</value></data>
+  <data name="ModellingFormwork_Unsplit" xml:space="preserve"><value>Liền khối</value></data>
+  <data name="ModellingFormwork_FormworkSchematic" xml:space="preserve"><value>Sơ đồ ván khuôn</value></data>
+  <data name="MassByZone_LinkedSources" xml:space="preserve"><value>Phần tử liên kết</value></data>
+  <data name="MassByZone_SourceRelationship" xml:space="preserve"><value>Xem vùng của từng phần tử trong báo cáo sau khi chia.</value></data>
+  <data name="Excavation_ReportOnly" xml:space="preserve"><value>Chỉ lập báo cáo</value></data>
+  <data name="Excavation_BothVolumes" xml:space="preserve"><value>Khối đào và khối đắp</value></data>
+  <data name="Rebar_Annotation" xml:space="preserve"><value>Ghi chú</value></data>
+  <data name="Rebar_PlacementBars" xml:space="preserve"><value>Danh sách thanh thép</value></data>
+  <data name="Rebar_PlacementPoint" xml:space="preserve"><value>Chọn điểm đặt</value></data>
+  <data name="BeamViewSection_InsertParameter" xml:space="preserve"><value>Chèn tham số</value></data>
+  <data name="Rebar_PlacementBar" xml:space="preserve"><value>Thanh</value></data>
+  <data name="Rebar_PlacementStep" xml:space="preserve"><value>Bước</value></data>
+  <data name="Rebar_DistanceFactor" xml:space="preserve"><value>Hệ số khoảng cách ghi kích thước</value></data>
 </root>

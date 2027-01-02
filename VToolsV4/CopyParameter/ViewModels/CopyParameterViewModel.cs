@@ -30,7 +30,11 @@ namespace VToolsV4.CopyParameter.ViewModels
         private bool isBusy;
         private bool isAllPairsApplied;
         private bool isRefreshingAllPairsApplied;
+        private bool hasWritableTargets;
+        private bool isPairEditorOpen;
         private string statusMessage = Translate("CopyParameter_InitialStatus");
+        private string selectionScope = "—";
+        private string selectionLevel = "—";
         private CopyParameterDescriptor? selectedSourceParameter;
         private CopyParameterDescriptor? selectedDestinationParameter;
         private CopyParameterPair? selectedParameterPair;
@@ -48,8 +52,13 @@ namespace VToolsV4.CopyParameter.ViewModels
             PickElementsCommand = new RelayCommand(async parameter => await PickElementsAsync(parameter), _ => CanUseDocument());
             GetSelectedElementsCommand = new RelayCommand(async _ => await GetSelectedElementsAsync(), _ => CanUseDocument());
             ClearElementsCommand = new RelayCommand(_ => ClearElements(), _ => CanClearElements());
+            OpenPairEditorCommand = new RelayCommand(
+                _ => IsPairEditorOpen = !IsPairEditorOpen,
+                _ => !IsBusy && AvailableParameters.Count > 0
+            );
             AddParameterPairCommand = new RelayCommand(_ => AddParameterPair(), _ => CanAddParameterPair());
             RemoveParameterPairCommand = new RelayCommand(_ => RemoveSelectedParameterPair(), _ => SelectedParameterPair is not null && !IsBusy);
+            CheckTargetsCommand = new RelayCommand(async _ => await CheckTargetsAsync(), _ => CanCheckTargets());
             RunCommand = new RelayCommand(async parameter => await RunAsync(parameter), _ => CanRun());
             CloseCommand = new RelayCommand(parameter =>
             {
@@ -57,7 +66,7 @@ namespace VToolsV4.CopyParameter.ViewModels
                 {
                     window.Close();
                 }
-            });
+            }, _ => !IsBusy);
         }
 
         public ObservableCollection<CopyParameterElementItem> Elements { get; }
@@ -68,8 +77,10 @@ namespace VToolsV4.CopyParameter.ViewModels
         public ICommand PickElementsCommand { get; }
         public ICommand GetSelectedElementsCommand { get; }
         public ICommand ClearElementsCommand { get; }
+        public ICommand OpenPairEditorCommand { get; }
         public ICommand AddParameterPairCommand { get; }
         public ICommand RemoveParameterPairCommand { get; }
+        public ICommand CheckTargetsCommand { get; }
         public ICommand RunCommand { get; }
         public ICommand CloseCommand { get; }
 
@@ -90,6 +101,26 @@ namespace VToolsV4.CopyParameter.ViewModels
             get => statusMessage;
             private set => SetProperty(ref statusMessage, value);
         }
+
+        public bool IsPairEditorOpen
+        {
+            get => isPairEditorOpen;
+            set => SetProperty(ref isPairEditorOpen, value);
+        }
+
+        public string SelectionScope
+        {
+            get => selectionScope;
+            private set => SetProperty(ref selectionScope, value);
+        }
+
+        public string SelectionLevel
+        {
+            get => selectionLevel;
+            private set => SetProperty(ref selectionLevel, value);
+        }
+
+        public bool NeedsTargetCheck => !hasWritableTargets && AppliedParameterPairsCount > 0;
 
         public CopyParameterDescriptor? SelectedSourceParameter
         {
@@ -138,11 +169,15 @@ namespace VToolsV4.CopyParameter.ViewModels
                     return;
                 }
 
+                isRefreshingAllPairsApplied = true;
                 foreach (CopyParameterPair pair in ParameterPairs)
                 {
                     pair.IsApplied = value;
                 }
 
+                isRefreshingAllPairsApplied = false;
+                InvalidateTargetCheck();
+                StatusMessage = Translate("CopyParameter_TargetsNeedCheck");
                 RefreshPairState();
             }
         }
@@ -197,6 +232,8 @@ namespace VToolsV4.CopyParameter.ViewModels
             AvailableParameters.Clear();
             DestinationParameters.Clear();
             ParameterPairs.Clear();
+            InvalidateTargetCheck();
+            IsPairEditorOpen = false;
             elementUniqueIds.Clear();
             knownCategoryIds.Clear();
             parameterKeys.Clear();
@@ -205,6 +242,7 @@ namespace VToolsV4.CopyParameter.ViewModels
             SelectedParameterPair = null;
             CopiedParameters = 0;
             StatusMessage = Translate("CopyParameter_Cleared");
+            RefreshSelectionSummary();
             RefreshCounts();
             RefreshPairState();
         }
@@ -229,6 +267,8 @@ namespace VToolsV4.CopyParameter.ViewModels
             SelectedDestinationParameter = null;
             RefreshDestinationParameters();
             RefreshPairState();
+            InvalidateTargetCheck();
+            IsPairEditorOpen = false;
             StatusMessage = Translate("CopyParameter_PairAdded", pair.SourceParameter.Name, pair.DestinationParameter.Name);
         }
 
@@ -245,7 +285,48 @@ namespace VToolsV4.CopyParameter.ViewModels
             SelectedParameterPair = null;
             RefreshDestinationParameters();
             RefreshPairState();
+            InvalidateTargetCheck();
             StatusMessage = Translate("Common_ParameterPairRemoved");
+        }
+
+        private async Task CheckTargetsAsync()
+        {
+            await RunBusyAsync(async () =>
+            {
+                InvalidateTargetCheck();
+                StatusMessage = Translate("CopyParameter_CheckingTargets");
+                IReadOnlyList<string> uniqueIds = CurrentUniqueIds();
+                List<CopyParameterPair> pairs = [.. ParameterPairs.Where(pair => pair.IsApplied)];
+                ExecutorResult<IReadOnlyDictionary<CopyParameterPair, int>> result =
+                    await gateway.CheckWritableTargetsAsync(uniqueIds, pairs);
+
+                if (!result.IsSuccess)
+                {
+                    StatusMessage = result.ErrorMessage ?? Translate("CopyParameter_CheckTargetsFailed");
+                    return;
+                }
+
+                foreach (KeyValuePair<CopyParameterPair, int> target in result.Result)
+                {
+                    target.Key.TargetCheck = (target.Value, uniqueIds.Count);
+                }
+
+                hasWritableTargets = result.Result.Values.Any(count => count > 0);
+                OnPropertyChanged(nameof(NeedsTargetCheck));
+                StatusMessage = Translate(hasWritableTargets
+                    ? "CopyParameter_TargetsChecked"
+                    : "CopyParameter_NoWritableTargets");
+            });
+        }
+
+        private void InvalidateTargetCheck()
+        {
+            hasWritableTargets = false;
+            foreach (CopyParameterPair pair in ParameterPairs)
+            {
+                pair.TargetCheck = null;
+            }
+            OnPropertyChanged(nameof(NeedsTargetCheck));
         }
 
         private async Task RunAsync(object? parameter)
@@ -328,7 +409,31 @@ namespace VToolsV4.CopyParameter.ViewModels
             StatusMessage = addedElements == 0
                 ? Translate("Common_NoNewElements")
                 : Translate("CopyParameter_SelectionSummary", actionName, addedElements, addedParameters);
+            if (addedElements > 0)
+            {
+                InvalidateTargetCheck();
+                RefreshSelectionSummary();
+            }
             RefreshCounts();
+        }
+
+        private void RefreshSelectionSummary()
+        {
+            var categories = Elements.Select(element => element.CategoryName).Distinct().Take(2).ToList();
+            SelectionScope = categories.Count switch
+            {
+                0 => "—",
+                1 => $"{ElementCount} {categories[0]}",
+                _ => Translate("CopyParameter_SelectedElementCount", ElementCount)
+            };
+
+            var levels = Elements.Select(element => element.LevelName).Distinct().Take(2).ToList();
+            SelectionLevel = levels.Count switch
+            {
+                0 => "—",
+                1 => levels[0] ?? "—",
+                _ => Translate("CopyParameter_MultipleLevels")
+            };
         }
 
         private void SortParameters()
@@ -405,9 +510,14 @@ namespace VToolsV4.CopyParameter.ViewModels
                 && !PairExists(SelectedSourceParameter, SelectedDestinationParameter);
         }
 
+        private bool CanCheckTargets()
+        {
+            return CanUseDocument() && Elements.Count > 0 && AppliedParameterPairsCount > 0;
+        }
+
         private bool CanRun()
         {
-            return !IsBusy && Elements.Count > 0 && ParameterPairs.Any(x => x.IsApplied);
+            return hasWritableTargets && CanCheckTargets();
         }
 
         private async Task RunBusyAsync(Func<Task> action)
@@ -456,8 +566,10 @@ namespace VToolsV4.CopyParameter.ViewModels
 
         private void OnParameterPairPropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(CopyParameterPair.IsApplied))
+            if (e.PropertyName == nameof(CopyParameterPair.IsApplied) && !isRefreshingAllPairsApplied)
             {
+                InvalidateTargetCheck();
+                StatusMessage = Translate("CopyParameter_TargetsNeedCheck");
                 RefreshPairState();
             }
         }

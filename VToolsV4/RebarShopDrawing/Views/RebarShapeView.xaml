@@ -1,27 +1,185 @@
 <Window x:Class="VToolsV4.RebarShopDrawing.Views.RebarShapeView"
- xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
- xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:VToolsV4.Core"
- Background="{DynamicResource BackgroundBrush}" Title="{core:Localize Ribbon_RebarShape}" Width="460" SizeToContent="Height" WindowStartupLocation="CenterScreen">
- <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
-   <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
- </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
- <StackPanel Margin="16" IsEnabled="{Binding Ready}">
-   <TextBlock Style="{StaticResource WindowHeaderText}" Text="{core:Localize Ribbon_RebarShape}"/>
-   <TextBlock Text="{core:Localize Rebar_LineStyle}" Margin="0,8,0,2"/>
-   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Options.Lines}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.LineStyle}"/>
-   <CheckBox Content="{core:Localize Rebar_AutoDimension}" IsChecked="{Binding Settings.AutoDimension}" Margin="0,12,0,2"/>
-   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Options.Texts}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.TextType}" IsEnabled="{Binding Settings.AutoDimension}"/>
-   <TextBlock Text="{core:Localize Rebar_Distance}" Margin="0,8,0,2"/>
-   <TextBox Style="{StaticResource PrimaryTextBox}" Text="{Binding Settings.Distance, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Settings.AutoDimension}"/>
-   <CheckBox Content="{core:Localize Rebar_AutoTag}" IsChecked="{Binding Settings.AutoTag}" Margin="0,12,0,2"/>
-   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Options.Tags}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.TagType}" IsEnabled="{Binding Settings.AutoTag}"/>
-   <TextBlock Text="{core:Localize Rebar_Unit}" Margin="0,8,0,2"/>
-   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Units}" SelectedItem="{Binding Settings.Unit}"/>
-   <CheckBox Content="{core:Localize Rebar_Group}" IsChecked="{Binding Settings.Group}" Margin="0,12,0,2"/>
-   <CheckBox Content="{core:Localize Rebar_Replace}" IsChecked="{Binding Settings.Replace}" Margin="0,4"/>
-   <CheckBox Content="{core:Localize Rebar_OneClick}" IsChecked="{Binding Settings.OneClick}" Margin="0,4"/>
-   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_Refresh}" Click="ReloadOptions" Margin="0,8,0,0"/>
-   <Button Style="{StaticResource PrimaryButton}" Content="{core:Localize Rebar_Place}" Click="Place" Margin="0,12,0,0" Padding="12,8"/>
-   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Formwork_ReportOpenLog}" Command="{Binding Report.OpenLogFileCommand}" Margin="0,6,0,0"/>
- </StackPanel>
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize Ribbon_RebarShapeOptions}" Width="1120" Height="650" MinWidth="640" MinHeight="320"
+        WindowStartupLocation="CenterOwner" Style="{DynamicResource BatchToolWindow}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" Click="CloseWindow"
+                            AutomationProperties.Name="{core:Localize Close}" Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="RebarShape"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE72D;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize Ribbon_RebarShapeOptions}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource BatchToolToolbar}">
+                <WrapPanel>
+                    <Button Style="{StaticResource BatchToolAction}" Content="{core:Localize Rebar_Refresh}"
+                            Click="ReloadOptions" IsEnabled="{Binding Ready}"/>
+                    <Button Style="{StaticResource BatchToolAction}" Content="{core:Localize Formwork_ReportOpenLog}"
+                            Command="{Binding Report.OpenLogFileCommand}"/>
+                </WrapPanel>
+            </Border>
+            <Grid Grid.Row="2" IsEnabled="{Binding Ready}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28*" MinWidth="215"/>
+                    <ColumnDefinition Width="72*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource BatchToolSettingsPane}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{core:Localize BatchTool_Settings}" Style="{StaticResource BatchToolSectionTitle}"/>
+                            <Label Style="{StaticResource BatchToolFieldLabel}" Content="{core:Localize Rebar_LineStyle}"
+                                   Target="{Binding ElementName=LineStyleBox}"/>
+                            <ComboBox x:Name="LineStyleBox" Style="{StaticResource BatchToolComboBox}" Margin="0,0,0,12"
+                                      ItemsSource="{Binding Options.Lines}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.LineStyle}"/>
+                            <Label Style="{StaticResource BatchToolFieldLabel}" Content="{core:Localize Rebar_DistanceFactor}"
+                                   ToolTip="{core:Localize Rebar_Distance}"
+                                   Target="{Binding ElementName=DistanceBox}"/>
+                            <TextBox x:Name="DistanceBox" Style="{StaticResource BatchToolTextBox}" Margin="0,0,0,12"
+                                      Text="{Binding Settings.Distance, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsChecked, ElementName=DimensionCheckBox}"/>
+                            <Label Style="{StaticResource BatchToolFieldLabel}" Content="{core:Localize Rebar_Unit}"
+                                   Target="{Binding ElementName=UnitBox}"/>
+                            <ComboBox x:Name="UnitBox" Style="{StaticResource BatchToolComboBox}" Margin="0,0,0,12"
+                                      ItemsSource="{Binding Units}" SelectedItem="{Binding Settings.Unit}"/>
+                            <CheckBox Style="{StaticResource BatchToolCheckBox}" AutomationProperties.Name="{core:Localize Rebar_Group}"
+                                      IsChecked="{Binding Settings.Group}" Margin="0,16,0,4">
+                                <TextBlock Text="{core:Localize Rebar_Group}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="ReplaceCheckBox" Style="{StaticResource BatchToolCheckBox}" AutomationProperties.Name="{core:Localize Rebar_Replace}"
+                                      IsChecked="{Binding Settings.Replace}" Margin="0,0,0,4">
+                                <TextBlock Text="{core:Localize Rebar_Replace}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox Style="{StaticResource BatchToolCheckBox}" AutomationProperties.Name="{core:Localize Rebar_OneClick}"
+                                      IsChecked="{Binding Settings.OneClick}" Margin="0,0,0,4">
+                                <TextBlock Text="{core:Localize Rebar_OneClick}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <TextBlock Style="{StaticResource BatchToolStatus}" Margin="20,0,0,0"
+                                       Text="{core:Localize Rebar_OneClickHint}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource BatchToolDataPane}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{core:Localize Rebar_AnnotationTypes}" Style="{StaticResource BatchToolSectionTitle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.1*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.ColumnSpan="2" Background="{StaticResource BatchToolTableHeader}"/>
+                                <TextBlock Text="{core:Localize Rebar_Annotation}" FontWeight="SemiBold" Margin="8,4"/>
+                                <TextBlock Grid.Column="1" Text="{core:Localize Common_Type}" FontWeight="SemiBold" Margin="8,4"/>
+                                <Border Grid.Row="1" Grid.ColumnSpan="2">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsChecked, ElementName=DimensionCheckBox}" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
+                                <Border Grid.Row="2" Grid.ColumnSpan="2">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsChecked, ElementName=TagCheckBox}" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
+                                <CheckBox x:Name="DimensionCheckBox" Grid.Row="1" IsChecked="{Binding Settings.AutoDimension}"
+                                          Style="{StaticResource BatchToolCheckBox}" VerticalAlignment="Center" Margin="8,4">
+                                    <TextBlock Text="{core:Localize Rebar_AutoDimension}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <ComboBox Grid.Row="1" Grid.Column="1" Margin="4" Style="{StaticResource BatchToolComboBox}"
+                                          AutomationProperties.Name="{core:Localize Rebar_AutoDimension}" ItemsSource="{Binding Options.Texts}"
+                                          DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.TextType}"
+                                          IsEnabled="{Binding IsChecked, ElementName=DimensionCheckBox}"/>
+                                <CheckBox x:Name="TagCheckBox" Grid.Row="2" IsChecked="{Binding Settings.AutoTag}"
+                                          Style="{StaticResource BatchToolCheckBox}" VerticalAlignment="Center" Margin="8,4">
+                                    <TextBlock Text="{core:Localize Rebar_AutoTag}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <ComboBox Grid.Row="2" Grid.Column="1" Margin="4" Style="{StaticResource BatchToolComboBox}"
+                                          AutomationProperties.Name="{core:Localize Rebar_AutoTag}" ItemsSource="{Binding Options.Tags}"
+                                          DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.TagType}"
+                                          IsEnabled="{Binding IsChecked, ElementName=TagCheckBox}"/>
+                            </Grid>
+                            <Border BorderBrush="{StaticResource BatchToolDivider}" BorderThickness="1" Margin="0,12,0,0"
+                                    Background="{StaticResource BatchToolDiagramGrid}">
+                                <DockPanel Margin="12">
+                                    <TextBlock DockPanel.Dock="Top" Text="{core:Localize Rebar_ShapeIllustration}"
+                                               Style="{StaticResource BatchToolStatus}" FontWeight="SemiBold"/>
+                                    <Viewbox Stretch="Uniform" MaxHeight="265" Margin="0,12">
+                                        <Canvas Width="370" Height="186" IsHitTestVisible="False">
+                                            <Path Data="M 78,25 V 119 Q 78,138 97,138 H 243 Q 262,138 262,119 V 25"
+                                                  Stroke="{StaticResource PrimaryTextBrush}" StrokeThickness="4"/>
+                                            <Path Data="M 78,142 V 164 M 262,142 V 164 M 78,155 H 262
+                                                        M 71,25 H 48 M 71,138 H 48 M 57,25 V 138
+                                                        M 269,25 H 292 M 269,138 H 292 M 283,25 V 138
+                                                        M 74,159 L 82,151 M 258,159 L 266,151
+                                                        M 53,29 L 61,21 M 53,142 L 61,134 M 279,29 L 287,21 M 279,142 L 287,134"
+                                                  Stroke="{StaticResource BatchToolLabelText}" StrokeThickness="1"/>
+                                            <Path Data="M 160,102 H 130 L 86,129" Stroke="{StaticResource BatchToolLabelText}" StrokeThickness="1"/>
+                                            <TextBlock Canvas.Left="142" Canvas.Top="160" Text="800 mm" Typography.NumeralAlignment="Tabular"/>
+                                            <TextBlock Canvas.Left="0" Canvas.Top="71" Text="350 mm" Typography.NumeralAlignment="Tabular"/>
+                                            <TextBlock Canvas.Left="290" Canvas.Top="71" Text="350 mm" Typography.NumeralAlignment="Tabular"/>
+                                            <TextBlock Canvas.Left="163" Canvas.Top="93" Text="R = 4d" Typography.NumeralAlignment="Tabular"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+            <Border Grid.Row="3" Style="{StaticResource BatchToolFooter}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolPrimaryButton}" Content="{core:Localize Rebar_Place}"
+                            Click="Place" IsEnabled="{Binding Ready}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolButton}" Content="{core:Localize Close}"
+                            Click="CloseWindow" Margin="8,0"/>
+                    <TextBlock MaxHeight="62">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                <Setter Property="Text" Value="{core:Localize Rebar_KeepExistingHint}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=ReplaceCheckBox}" Value="True">
+                                        <Setter Property="Text" Value="{core:Localize Rebar_ReplaceExistingHint}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
 </Window>

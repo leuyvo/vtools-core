@@ -115,13 +115,18 @@ namespace VToolsV4.MassByZone.Infrastructure
             });
         }
 
-        public Task<Core._Class.ExecutorResult<IReadOnlyList<long>>> PickLinkedElementsAsync(long linkInstanceId)
+        public Task<Core._Class.ExecutorResult<IReadOnlyList<PickedLinkedElement>>> PickLinkedElementsAsync(long linkInstanceId)
         {
             return _context.Executor.RunAsync(app =>
             {
                 var uidoc = app.ActiveUIDocument;
                 if (uidoc == null)
-                    return Core._Class.ExecutorResult<IReadOnlyList<long>>.Failure(Translate("Common_NoActiveDocument"));
+                    return Core._Class.ExecutorResult<IReadOnlyList<PickedLinkedElement>>.Failure(Translate("Common_NoActiveDocument"));
+
+                var link = uidoc.Document.GetElement(RevitElementId.Create(linkInstanceId)) as RevitLinkInstance;
+                var linkDocument = link?.GetLinkDocument();
+                if (linkDocument is null)
+                    return Core._Class.ExecutorResult<IReadOnlyList<PickedLinkedElement>>.Failure(Translate("Common_NoLoadedLinks"));
 
                 try
                 {
@@ -131,14 +136,17 @@ namespace VToolsV4.MassByZone.Infrastructure
                         Translate("MassByZone_PickLinkedPrompt"));
 
                     var result = refs
-                        .Select(r => PackLinkRef(r.ElementId.ToLong(), r.LinkedElementId.ToLong()))
+                        .Select(r => new PickedLinkedElement(
+                            new LinkedElementKey(r.ElementId.ToLong(), r.LinkedElementId.ToLong()),
+                            linkDocument.Title,
+                            linkDocument.GetElement(r.LinkedElementId)?.Name ?? string.Empty))
                         .ToList();
 
-                    return Core._Class.ExecutorResult<IReadOnlyList<long>>.Success(result);
+                    return Core._Class.ExecutorResult<IReadOnlyList<PickedLinkedElement>>.Success(result);
                 }
                 catch (Autodesk.Revit.Exceptions.OperationCanceledException)
                 {
-                    return Core._Class.ExecutorResult<IReadOnlyList<long>>.Success([]);
+                    return Core._Class.ExecutorResult<IReadOnlyList<PickedLinkedElement>>.Success([]);
                 }
             });
         }
@@ -176,7 +184,7 @@ namespace VToolsV4.MassByZone.Infrastructure
 
         public Task<Core._Class.ExecutorResult<IReadOnlyList<MassByZoneParameterInfo>>> GetElementParametersAsync(
             IReadOnlyList<long> linkInstanceIds,
-            IReadOnlyList<long> pickedLinkedElementIds)
+            IReadOnlyList<LinkedElementKey> pickedLinkedElements)
         {
             return _context.Executor.RunAsync(app =>
             {
@@ -195,9 +203,8 @@ namespace VToolsV4.MassByZone.Infrastructure
                     var linkDoc = linkInstance.GetLinkDocument();
                     if (linkDoc == null) continue;
 
-                    foreach (var packed in pickedLinkedElementIds)
+                    foreach (var (storedLinkId, linkedElemId) in pickedLinkedElements)
                     {
-                        var (storedLinkId, linkedElemId) = UnpackLinkRef(packed);
                         if (storedLinkId != linkId) continue;
 
                         var elem = linkDoc.GetElement(RevitElementId.Create(linkedElemId));
@@ -226,7 +233,7 @@ namespace VToolsV4.MassByZone.Infrastructure
             IReadOnlyList<CategoryInfo> selectedCategories,
             IReadOnlyList<MassByZoneParameterInfo> zoneParametersToCopy,
             IReadOnlyList<MassByZoneParameterInfo> elementParametersToCopy,
-            IReadOnlyList<long> pickedLinkedElementIds,
+            IReadOnlyList<LinkedElementKey> pickedLinkedElements,
             MassByZoneSettings settings,
             IProgress<int>? progress = null,
             CancellationToken cancellationToken = default)
@@ -301,7 +308,7 @@ namespace VToolsV4.MassByZone.Infrastructure
                         zoneParametersToCopy, elementParametersToCopy);
 
                     var selectedLinkInfos = selectedLinks.Where(l => l.IsSelected).ToList();
-                    var pickedElementIdsByLink = BuildPickedElementMap(pickedLinkedElementIds);
+                    var pickedElementIdsByLink = BuildPickedElementMap(pickedLinkedElements);
 
                     // First pass: count total
                     int totalElementsCount = 0;
@@ -355,7 +362,7 @@ namespace VToolsV4.MassByZone.Infrastructure
 
                         foreach (var linkInfo in selectedLinkInfos)
                         {
-                            if (progressVm.IsCancelled) break;
+                            if (cancellationToken.IsCancellationRequested || progressVm.IsCancelled) break;
 
                             var li = doc.GetElement(RevitElementId.Create(linkInfo.LinkInstanceId)) as RevitLinkInstance;
                             if (li == null) continue;
@@ -379,7 +386,7 @@ namespace VToolsV4.MassByZone.Infrastructure
 
                             foreach (var element in intersectElements)
                             {
-                                if (progressVm.IsCancelled) break;
+                                if (cancellationToken.IsCancellationRequested || progressVm.IsCancelled) break;
                                 processedElementsCount++;
 
                                 try
@@ -395,7 +402,13 @@ namespace VToolsV4.MassByZone.Infrastructure
                                         element.Id.ToLong(),
                                         element.Category?.Name ?? "Unknown",
                                         Translate("Common_ErrorDetail", ex.Message),
-                                        ReportEntryType.Error));
+                                        ReportEntryType.Error)
+                                    {
+                                        SourceDocument = linkDoc.Title,
+                                        SourceElementName = element.Name ?? string.Empty,
+                                        ZoneName = zone.ZoneName,
+                                        SourceElement = new LinkedElementKey(linkInfo.LinkInstanceId, element.Id.ToLong())
+                                    });
                                 }
 
                                 if (totalElementsCount > 0 && processedElementsCount % 10 == 0)
@@ -414,6 +427,13 @@ namespace VToolsV4.MassByZone.Infrastructure
 
                     result.TotalElements = totalElementsCount;
                     result.ProcessedElements = processedElementsCount;
+
+                    if (cancellationToken.IsCancellationRequested || progressVm.IsCancelled)
+                    {
+                        t.RollBack();
+                        tg.RollBack();
+                        return Core._Class.ExecutorResult<DivisionResult>.Success(new DivisionResult { IsCancelled = true });
+                    }
 
                     t.Commit();
                     tg.Assimilate();
@@ -502,12 +522,11 @@ namespace VToolsV4.MassByZone.Infrastructure
         }
 
         private static Dictionary<long, List<ElementId>> BuildPickedElementMap(
-            IReadOnlyList<long> pickedLinkedElementIds)
+            IReadOnlyList<LinkedElementKey> pickedLinkedElements)
         {
             var map = new Dictionary<long, List<ElementId>>();
-            foreach (var packed in pickedLinkedElementIds)
+            foreach (var (linkInstanceId, linkedElementId) in pickedLinkedElements)
             {
-                var (linkInstanceId, linkedElementId) = UnpackLinkRef(packed);
                 if (!map.TryGetValue(linkInstanceId, out var ids))
                 {
                     ids = [];
@@ -653,7 +672,13 @@ namespace VToolsV4.MassByZone.Infrastructure
                 ds.Id.ToLong(),
                 element.Category?.Name ?? "Unknown",
                 Translate("MassByZone_ElementCreated"),
-                ReportEntryType.Success));
+                ReportEntryType.Success)
+            {
+                SourceDocument = element.Document.Title,
+                SourceElementName = element.Name ?? string.Empty,
+                ZoneName = zone.ZoneName,
+                SourceElement = new LinkedElementKey(linkInstanceId, element.Id.ToLong())
+            });
         }
 
         private static bool SpansBeyondZoneHeight(Solid elementSolid, Solid zoneSolid)
@@ -875,16 +900,6 @@ namespace VToolsV4.MassByZone.Infrastructure
                 parameters.Add(param);
             }
             return parameters;
-        }
-
-        private static long PackLinkRef(long linkInstanceId, long linkedElementId)
-        {
-            return (long)((ulong)linkInstanceId << 32) | (uint)linkedElementId;
-        }
-
-        private static (long linkInstanceId, long linkedElementId) UnpackLinkRef(long packed)
-        {
-            return ((long)((ulong)packed >> 32), (long)((uint)packed));
         }
 
         private sealed class MassSelectionFilter : ISelectionFilter
