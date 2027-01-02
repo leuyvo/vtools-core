@@ -234,7 +234,7 @@ namespace VToolsV4.Excavation.Infrastructure
             ExcavationResult result = new();
             progress.UpdateProgress(0, Translate("Excavation_ProcessingTopos"));
 
-            List<Mesh> topoMeshes = [];
+            List<(long TerrainId, Mesh Mesh)> topoMeshes = [];
             for (int i = 0; i < topos.Count; i++)
             {
                 if (progress.IsCancelled)
@@ -256,7 +256,7 @@ namespace VToolsV4.Excavation.Infrastructure
                     result.Reports.Add(Fail(12, topo.Id.ToLong(), CategoryName(topo), Translate("Excavation_NoTopoGeometry")));
                 }
 
-                topoMeshes.AddRange(elementMeshes);
+                topoMeshes.AddRange(elementMeshes.Select(mesh => (topoItem.ElementId, mesh)));
                 result.ProcessedTopos++;
                 progress.UpdateProgress((i + 1) * 20 / Math.Max(1, topos.Count), Translate("Excavation_TopoProgress", i + 1, topos.Count));
             }
@@ -317,7 +317,7 @@ namespace VToolsV4.Excavation.Infrastructure
                 }
 
                 ZoneWorkItem workItem = new(zone, zoneSolid);
-                foreach (Mesh mesh in topoMeshes)
+                foreach (var (terrainId, mesh) in topoMeshes)
                 {
                     for (int triIndex = 0; triIndex < mesh.NumTriangles; triIndex++)
                     {
@@ -342,19 +342,20 @@ namespace VToolsV4.Excavation.Infrastructure
                         int createdForTriangle = 0;
                         if (excavation is not null)
                         {
-                            workItem.ExcavationSolids.Add(excavation);
+                            workItem.ExcavationSolids.Add((terrainId, excavation));
                             createdForTriangle++;
                         }
 
                         if (backfill is not null)
                         {
-                            workItem.BackfillSolids.Add(backfill);
+                            workItem.BackfillSolids.Add((terrainId, backfill));
                             createdForTriangle++;
                         }
 
                         if (createdForTriangle == 0)
                         {
-                            result.Reports.Add(Fail(3, zone.Id.ToLong(), CategoryName(zone), Translate("Excavation_ZoneIncomplete")));
+                            result.Reports.Add(Fail(3, zone.Id.ToLong(), CategoryName(zone),
+                                Translate("Excavation_ZoneIncomplete"), zone.Id.ToLong(), [terrainId]));
                             result.MissingParts++;
                         }
                         else
@@ -466,7 +467,7 @@ namespace VToolsV4.Excavation.Infrastructure
         private static void CreateDirectShapeForSolids(
             Document doc,
             ZoneWorkItem zone,
-            IReadOnlyList<Solid> solids,
+            IReadOnlyList<(long TerrainId, Solid Solid)> solids,
             string name,
             Definition volumeDefinition,
             OverrideGraphicSettings overrides,
@@ -479,6 +480,8 @@ namespace VToolsV4.Excavation.Infrastructure
             directShape.SetName(name);
 
             double volume = 0;
+            long zoneId = zone.Element.Id.ToLong();
+            HashSet<long> contributingTerrainIds = [];
             int missingCode = isExcavation ? 4 : 6;
             int parameterCode = isExcavation ? 5 : 7;
             string missingMessage = isExcavation
@@ -488,7 +491,7 @@ namespace VToolsV4.Excavation.Infrastructure
                 ? Translate("Excavation_CutOverrideFailed")
                 : Translate("Excavation_FillOverrideFailed");
 
-            foreach (Solid solid in solids)
+            foreach (var (terrainId, solid) in solids)
             {
                 Solid? clipped = IntersectSolids(zone.Solid, solid);
                 if (clipped is not null && clipped.Volume > ExcavationConstants.MinimumVolume)
@@ -497,17 +500,18 @@ namespace VToolsV4.Excavation.Infrastructure
                     {
                         directShape.AppendShape([clipped]);
                         volume += clipped.Volume;
+                        contributingTerrainIds.Add(terrainId);
                     }
                     catch
                     {
                         result.MissingParts++;
-                        result.Reports.Add(Fail(missingCode, zone.Element.Id.ToLong(), CategoryName(zone.Element), missingMessage));
+                        result.Reports.Add(Fail(missingCode, zoneId, CategoryName(zone.Element), missingMessage, zoneId, [terrainId]));
                     }
                 }
                 else
                 {
                     result.MissingParts++;
-                    result.Reports.Add(Fail(missingCode, zone.Element.Id.ToLong(), CategoryName(zone.Element), missingMessage));
+                    result.Reports.Add(Fail(missingCode, zoneId, CategoryName(zone.Element), missingMessage, zoneId, [terrainId]));
                 }
             }
 
@@ -518,15 +522,17 @@ namespace VToolsV4.Excavation.Infrastructure
                     ? Translate("Excavation_NoCut")
                     : Translate("Excavation_NoFill");
                 int noVolumeCode = isExcavation ? 9 : 10;
-                result.Reports.Add(Fail(noVolumeCode, zone.Element.Id.ToLong(), CategoryName(zone.Element), noVolumeMessage));
+                result.Reports.Add(Fail(noVolumeCode, zoneId, CategoryName(zone.Element), noVolumeMessage, zoneId,
+                    solids.Select(part => part.TerrainId).Distinct().OrderBy(id => id).ToList()));
                 return;
             }
 
             bool parameterSet = SetVolumeParameter(directShape, volumeDefinition, volume);
             bool graphicsSet = TrySetActiveViewOverrides(doc, directShape.Id, overrides);
+            List<long> terrainIds = contributingTerrainIds.OrderBy(id => id).ToList();
             if (!parameterSet || !graphicsSet)
             {
-                result.Reports.Add(Fail(parameterCode, directShape.Id.ToLong(), CategoryName(directShape), parameterMessage));
+                result.Reports.Add(Fail(parameterCode, directShape.Id.ToLong(), CategoryName(directShape), parameterMessage, zoneId, terrainIds));
             }
 
             result.CreatedVolumes++;
@@ -542,7 +548,14 @@ namespace VToolsV4.Excavation.Infrastructure
             string successMessage = isExcavation
                 ? Translate("Excavation_CutCreated")
                 : Translate("Excavation_FillCreated");
-            result.Reports.Add(Success(8, directShape.Id.ToLong(), CategoryName(directShape), successMessage, [zone.Element.Id.ToLong()]));
+            double cubicMeters = UnitUtils.ConvertFromInternalUnits(volume, UnitTypeId.CubicMeters);
+            result.Reports.Add(new ExcavationReportItem(8, directShape.Id.ToLong(), "Success", CategoryName(directShape), successMessage)
+            {
+                ZoneId = zoneId,
+                TerrainIds = terrainIds,
+                ExcavationCubicMeters = isExcavation ? cubicMeters : null,
+                BackfillCubicMeters = isExcavation ? null : cubicMeters
+            });
         }
 
         private static bool SetVolumeParameter(Element element, Definition definition, double volume)
@@ -887,19 +900,19 @@ namespace VToolsV4.Excavation.Infrastructure
             return element.Category?.Name ?? "Unknown";
         }
 
-        private static ExcavationReportItem Fail(int code, long elementId, string category, string message)
-        {
-            return new ExcavationReportItem(code, elementId, "Fail", category, message);
-        }
-
-        private static ExcavationReportItem Success(
+        private static ExcavationReportItem Fail(
             int code,
             long elementId,
             string category,
             string message,
-            IReadOnlyList<long>? relatedElementIds = null)
+            long? zoneId = null,
+            IReadOnlyList<long>? terrainIds = null)
         {
-            return new ExcavationReportItem(code, elementId, "Success", category, message, relatedElementIds);
+            return new ExcavationReportItem(code, elementId, "Fail", category, message)
+            {
+                ZoneId = zoneId,
+                TerrainIds = terrainIds ?? []
+            };
         }
 
         private sealed class ZoneWorkItem
@@ -912,8 +925,8 @@ namespace VToolsV4.Excavation.Infrastructure
 
             public Element Element { get; }
             public Solid Solid { get; }
-            public List<Solid> ExcavationSolids { get; } = [];
-            public List<Solid> BackfillSolids { get; } = [];
+            public List<(long TerrainId, Solid Solid)> ExcavationSolids { get; } = [];
+            public List<(long TerrainId, Solid Solid)> BackfillSolids { get; } = [];
         }
 
         private sealed class TopoSelectionFilter : ISelectionFilter

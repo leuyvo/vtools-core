@@ -8,11 +8,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using VToolsV4.Core;
 using VToolsV4.Core.Logging;
 using VToolsV4.RebarShopDrawing.Models;
 using VToolsV4.RebarShopDrawing.Ports;
 using VToolsV4.RebarShopDrawing.Services;
+using VToolsV4.RebarShopDrawing.Views;
 using static VToolsV4.Core.LocalizationManager;
 
 namespace VToolsV4.RebarShopDrawing.Infrastructure;
@@ -35,7 +37,7 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
     {
         if (app.ActiveUIDocument?.Document.Equals(_document) != true)
             return ExecutorResult<bool>.Failure(Translate("Rebar_DocumentChanged"));
-        Place(app.ActiveUIDocument!, settings);
+        Place(app, settings);
         return ExecutorResult<bool>.Success(true);
     });
 
@@ -49,8 +51,9 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
             .Cast<FamilySymbol>().Select(c => new NamedOption(c.Id.ToLong(), c.FamilyName + ": " + c.Name))
             .OrderBy(c => c.Name).ToList());
 
-    public static void Place(UIDocument ui, ShapeSettings settings)
+    public static void Place(UIApplication app, ShapeSettings settings)
     {
+        UIDocument ui = app.ActiveUIDocument;
         Document doc = ui.Document;
         View view = ui.ActiveView;
         if (view.IsTemplate || view is not ViewPlan && view is not ViewSection && view is not ViewDrafting)
@@ -68,26 +71,28 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
         long viewId = view.Id.ToLong();
         int placed = 0;
         int failed = 0;
+        var placedBars = new List<RebarPlacementOverlay.Bar>();
+        using UIView? uiView = ui.GetOpenUIViews().FirstOrDefault(candidate => candidate.ViewId == view.Id);
+        var drawingArea = uiView?.GetWindowRectangle();
+        using var overlay = drawingArea is null ? null : RebarPlacementOverlay.TryCreate(app.MainWindowHandle,
+            new Int32Rect(drawingArea.Left, drawingArea.Top, drawingArea.Right - drawingArea.Left, drawingArea.Bottom - drawingArea.Top),
+            view.Name, lineOption.Name, settings.Unit);
         log.Info(LogFeatures.RebarShopDrawing, $"Rebar Shape: started placement in view {viewId}.");
         while (true)
         {
-            Rebar rebar;
-            XYZ point;
+            Rebar? rebar = null;
             try
             {
-                var reference = ui.Selection.PickObject(ObjectType.Element, new RebarFilter(), Translate("Rebar_Pick"));
+                string pickBarPrompt = Translate("Rebar_ShapePickBar");
+                overlay?.Show(pickBarPrompt, placedBars);
+                var reference = ui.Selection.PickObject(ObjectType.Element, new RebarFilter(), pickBarPrompt);
                 rebar = (Rebar)doc.GetElement(reference);
-                point = PickPoint(ui, view);
-            }
-            catch (Autodesk.Revit.Exceptions.OperationCanceledException)
-            {
-                log.Info(LogFeatures.RebarShopDrawing,
-                    $"Rebar Shape: placement ended by user in view {viewId}. Placed: {placed}, failed: {failed}.");
-                return;
-            }
-            try
-            {
-                var drawing = reader.Read(rebar, settings.AutoDimension);
+                RebarDrawing drawing = reader.Read(rebar, settings.AutoDimension);
+                var bar = DescribeBar(rebar);
+                string prompt = Translate(settings.Replace ? "Rebar_ShapePickReplacePoint" : "Rebar_ShapePickPoint");
+                overlay?.Show(prompt, placedBars, bar, drawing);
+                XYZ point = PickPoint(ui, view, prompt);
+                overlay?.Show(prompt, placedBars);
                 using var tx = new Transaction(doc, Translate("Ribbon_RebarShape"));
                 tx.Start();
                 var failures = RebarTransactionFailures.Configure(tx);
@@ -144,10 +149,22 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
                     throw new InvalidOperationException(string.IsNullOrEmpty(failures.ErrorMessage) ?
                         Translate("Rebar_CommitFailed") : failures.ErrorMessage);
                 placed++;
+                if (settings.Replace)
+                    placedBars.RemoveAll(item => item.Id == bar.Id);
+                placedBars.Insert(0, bar);
+                if (placedBars.Count > 4)
+                    placedBars.RemoveAt(4);
                 log.Info(LogFeatures.RebarShopDrawing, $"Rebar Shape: placed rebar {rebar.Id.ToLong()} in view {viewId}.");
             }
-            catch (Exception ex)
+            catch (Autodesk.Revit.Exceptions.OperationCanceledException)
             {
+                log.Info(LogFeatures.RebarShopDrawing,
+                    $"Rebar Shape: placement ended by user in view {viewId}. Placed: {placed}, failed: {failed}.");
+                return;
+            }
+            catch (Exception ex) when (rebar is not null)
+            {
+                overlay?.Show(Translate("Rebar_ShapePickBar"), placedBars);
                 failed++;
                 log.Error(LogFeatures.RebarShopDrawing,
                     $"Rebar Shape: placement failed for rebar {rebar.Id.ToLong()} in view {viewId}.", ex);
@@ -156,16 +173,25 @@ public sealed class RevitRebarShapeGateway(IRevitContext context) : IRebarShapeG
         }
     }
 
-    private static XYZ PickPoint(UIDocument ui, View view)
+    private static RebarPlacementOverlay.Bar DescribeBar(Rebar rebar)
     {
-        if (view.SketchPlane != null) return ui.Selection.PickPoint(Translate("Rebar_PickPoint"));
+        long id = rebar.Id.ToLong();
+        var diameter = rebar.Document.GetElement(rebar.GetTypeId())?.get_Parameter(BuiltInParameter.REBAR_BAR_DIAMETER);
+        string diameterLabel = diameter?.AsValueString() is { Length: > 0 } value ? $"Ø{value}" : "—";
+        string? mark = rebar.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.AsString();
+        return new RebarPlacementOverlay.Bar(id, string.IsNullOrWhiteSpace(mark) ? id.ToString() : mark!, diameterLabel);
+    }
+
+    private static XYZ PickPoint(UIDocument ui, View view, string prompt)
+    {
+        if (view.SketchPlane != null) return ui.Selection.PickPoint(prompt);
         using var tx = new Transaction(ui.Document, Translate("Rebar_PickPoint"));
         tx.Start();
         try
         {
             view.SketchPlane = SketchPlane.Create(ui.Document, Plane.CreateByNormalAndOrigin(view.ViewDirection, view.Origin));
             ui.Document.Regenerate();
-            return ui.Selection.PickPoint(Translate("Rebar_PickPoint"));
+            return ui.Selection.PickPoint(prompt);
         }
         finally { tx.RollBack(); }
     }

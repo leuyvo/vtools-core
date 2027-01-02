@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tool 1 / Công cụ 1 · Hướng dẫn / User guide</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tool 1 / Công cụ 1</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi" lang="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <p>Chạy ví dụ chấm điểm công việc trong bản Debug của VTools Core. Mỗi mục có mức ưu tiên, rủi ro và công sức.</p>
+    <ol>
+      <li>Mở <strong>VTools Core → Tools → Tool 1</strong> trên bản Debug tương ứng với phiên bản Revit đang chạy.</li>
+      <li>Ở <strong>Chọn mẫu</strong>, chọn một mẫu rồi bấm <strong>Điền dữ liệu mẫu</strong>, hoặc tự nhập một mục trên mỗi dòng, ví dụ <code>Item A | priority=high | risk=high | effort=2</code>.</li>
+      <li>Dùng <code>high</code>, <code>medium</code> hoặc <code>low</code> cho <code>priority</code> và <code>risk</code>. Nhập <code>effort</code> là số nguyên từ 1 đến 5. Bấm <strong>Chạy mẫu</strong>.</li>
+    </ol>
+    <h3>Kiểm tra kết quả</h3>
+    <p>Xem điểm và quyết định của từng mục trong bảng kết quả. Mục ví dụ được 8 điểm và cần phê duyệt vì cả ưu tiên và rủi ro đều ở mức cao.</p>
+  </article>
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <p>Run the work-item scoring example in a Debug build of VTools Core. Each item has a priority, a risk, and an effort.</p>
+    <ol>
+      <li>Open <strong>VTools Core → Tools → Tool 1</strong> in a Debug build for your Revit version.</li>
+      <li>Under <strong>Choose a sample</strong>, choose a template and click <strong>Fill in sample items</strong>, or enter one item per line, such as <code>Item A | priority=high | risk=high | effort=2</code>.</li>
+      <li>Use <code>high</code>, <code>medium</code>, or <code>low</code> for <code>priority</code> and <code>risk</code>. Enter <code>effort</code> as an integer from 1 to 5. Click <strong>Run sample</strong>.</li>
+    </ol>
+    <h3>Check the results</h3>
+    <p>Review the score and decision for each item. The example scores 8 and requires approval because both priority and risk are high.</p>
+  </article>
+</main>
+</body>
+</html>

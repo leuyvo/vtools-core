@@ -15,13 +15,36 @@ namespace VToolsV4.CopyParameter.Models
     ) : INotifyPropertyChanged
     {
         private bool isApplied = true;
+        private (int Writable, int Total)? targetCheck;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public CopyParameterDescriptor SourceParameter { get; } = sourceParameter;
         public CopyParameterDescriptor DestinationParameter { get; } = destinationParameter;
-        public string Type => $"{SourceParameter.DisplayStorageType} => {DestinationParameter.DisplayStorageType}";
+        public string Type => IsSameStorageType
+            ? SourceParameter.DisplayStorageType
+            : $"{SourceParameter.DisplayStorageType} → {DestinationParameter.DisplayStorageType}";
         public bool IsSameStorageType => SourceParameter.StorageType == DestinationParameter.StorageType;
+
+        internal (int Writable, int Total)? TargetCheck
+        {
+            get => targetCheck;
+            set
+            {
+                if (SetProperty(ref targetCheck, value))
+                {
+                    OnPropertyChanged(nameof(WritableTargets));
+                    OnPropertyChanged(nameof(HasTargetCheck));
+                    OnPropertyChanged(nameof(ElementCountDisplay));
+                }
+            }
+        }
+
+        public bool HasTargetCheck => TargetCheck.HasValue;
+        public string? WritableTargets => TargetCheck is { } check ? $"{check.Writable}/{check.Total}" : null;
+        public string? ElementCountDisplay => TargetCheck is { } check && check.Writable == check.Total
+            ? check.Total.ToString()
+            : WritableTargets;
 
         public bool IsApplied
         {

@@ -19,6 +19,7 @@ namespace VToolsV4.ExportToExcel.Models
     {
         private bool isSelected;
         private int order = -1;
+        private string columnLetter = string.Empty;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -26,6 +27,13 @@ namespace VToolsV4.ExportToExcel.Models
         public Guid Guid { get; } = guid;
         public string Name { get; } = name;
         public string StorageType { get; } = storageType;
+        public string SampleValue { get; internal set; } = string.Empty;
+
+        public string ColumnLetter
+        {
+            get => columnLetter;
+            internal set => SetProperty(ref columnLetter, value);
+        }
         public string Key => Guid != Guid.Empty
             ? $"guid:{Guid:D}"
             : $"id:{ParameterId}:{Name}";

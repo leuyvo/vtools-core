@@ -1,0 +1,41 @@
+<Window x:Class="VToolsV4.Core.Views.LanguageChangedView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:VToolsV4.Core"
+        Title="{core:Localize Language}" Width="460" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        Style="{DynamicResource BatchToolWindow}">
+    <Window.Resources>
+        <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
+    </Window.Resources>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <DockPanel KeyboardNavigation.TabNavigation="Cycle">
+            <Border DockPanel.Dock="Top" Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" Click="CloseWindow"
+                            AutomationProperties.Name="{core:Localize Close}" Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="LanguageSwitcher"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE774;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize Language}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border DockPanel.Dock="Bottom" Style="{StaticResource BatchToolFooter}">
+                <Button x:Name="Dismiss" Content="{core:Localize Close}" IsDefault="True" IsCancel="True"
+                        Style="{StaticResource BatchToolPrimaryButton}" HorizontalAlignment="Right"/>
+            </Border>
+            <Border Style="{StaticResource BatchToolPanel}" BorderThickness="0">
+                <DockPanel>
+                    <Border DockPanel.Dock="Left" Background="{StaticResource PrimaryLightBrush}"
+                            Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top" Margin="0,0,10,0">
+                        <TextBlock Text="✓" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="{core:Localize LanguageSwitcher_Changed}" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <TextBlock Text="{core:Localize LanguageSwitcher_SessionScope}" Style="{StaticResource BatchToolStatus}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+    </Border>
+</Window>

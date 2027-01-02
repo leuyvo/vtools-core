@@ -30,7 +30,7 @@ namespace VToolsV4.MassByZone.Ports
         Task<ExecutorResult<IReadOnlyList<ZoneInfo>>> PickMassZonesAsync();
 
         /// <summary>Let user pick elements from a Revit link instance.</summary>
-        Task<ExecutorResult<IReadOnlyList<long>>> PickLinkedElementsAsync(long linkInstanceId);
+        Task<ExecutorResult<IReadOnlyList<PickedLinkedElement>>> PickLinkedElementsAsync(long linkInstanceId);
 
         /// <summary>Get available parameters from a mass element for copying.</summary>
         Task<ExecutorResult<IReadOnlyList<MassByZoneParameterInfo>>> GetMassParametersAsync(long massElementId);
@@ -38,7 +38,7 @@ namespace VToolsV4.MassByZone.Ports
         /// <summary>Get available parameters from elements in linked files for copying.</summary>
         Task<ExecutorResult<IReadOnlyList<MassByZoneParameterInfo>>> GetElementParametersAsync(
             IReadOnlyList<long> linkInstanceIds,
-            IReadOnlyList<long> pickedLinkedElementIds);
+            IReadOnlyList<LinkedElementKey> pickedLinkedElements);
 
         /// <summary>
         /// Execute the divide-by-zone operation.
@@ -50,7 +50,7 @@ namespace VToolsV4.MassByZone.Ports
             IReadOnlyList<CategoryInfo> selectedCategories,
             IReadOnlyList<MassByZoneParameterInfo> zoneParametersToCopy,
             IReadOnlyList<MassByZoneParameterInfo> elementParametersToCopy,
-            IReadOnlyList<long> pickedLinkedElementIds,
+            IReadOnlyList<LinkedElementKey> pickedLinkedElements,
             MassByZoneSettings settings,
             System.IProgress<int>? progress = null,
             System.Threading.CancellationToken cancellationToken = default);

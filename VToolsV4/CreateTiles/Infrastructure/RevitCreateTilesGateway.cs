@@ -205,7 +205,11 @@ namespace VToolsV4.CreateTiles.Infrastructure
                             symbol.Family.Id.ToLong(),
                             symbol.Name,
                             BuildDimensionText(symbol)
-                        ));
+                        )
+                        {
+                            Thickness = FormatParameter(symbol.LookupParameter(CreateTilesConstants.TypeThickness)),
+                            JointWidth = FormatParameter(symbol.LookupParameter(CreateTilesConstants.TypeJointWidth))
+                        });
                     }
 
                     TileFamilyCatalog catalog = new(families, types);
@@ -245,6 +249,32 @@ namespace VToolsV4.CreateTiles.Infrastructure
                     );
 
                     List<RoomFloorItem> items = [];
+                    if (references.Count == 0)
+                    {
+                        return ExecutorResult<IReadOnlyList<RoomFloorItem>>.Success(items);
+                    }
+
+                    Dictionary<long, long> roomStarterTiles = [];
+                    Dictionary<long, long> floorStarterTiles = [];
+                    foreach (FamilyInstance tile in new FilteredElementCollector(doc)
+                        .OfClass(typeof(FamilyInstance)).OfCategory(BuiltInCategory.OST_GenericModel)
+                        .Cast<FamilyInstance>().Where(IsValidPositioningTile).OrderBy(tile => tile.Id.ToLong()))
+                    {
+                        if (GetRoom(tile) is Room room)
+                        {
+                            long id = room.Id.ToLong();
+                            if (!roomStarterTiles.ContainsKey(id))
+                                roomStarterTiles.Add(id, tile.Id.ToLong());
+                        }
+
+                        if (tile.Host is Floor floor)
+                        {
+                            long id = floor.Id.ToLong();
+                            if (!floorStarterTiles.ContainsKey(id))
+                                floorStarterTiles.Add(id, tile.Id.ToLong());
+                        }
+                    }
+
                     foreach (Reference reference in references)
                     {
                         Element? element = doc.GetElement(reference);
@@ -253,14 +283,20 @@ namespace VToolsV4.CreateTiles.Infrastructure
                             continue;
                         }
 
+                        long elementId = element.Id.ToLong();
+                        Dictionary<long, long> starterTiles = element is Room ? roomStarterTiles : floorStarterTiles;
+                        bool hasStarterTile = starterTiles.TryGetValue(elementId, out long starterTileId);
                         items.Add(new RoomFloorItem
                         {
-                            ElementId = element.Id.ToLong(),
+                            ElementId = elementId,
                             UniqueId = element.UniqueId,
                             Name = element.Name ?? "Unnamed",
                             Category = element.Category?.Name ?? string.Empty,
                             TileTypeId = tileType.Id.ToLong(),
-                            TileTypeName = tileType.Name
+                            TileTypeName = tileType.Name,
+                            ExistingStarterTileId = hasStarterTile ? starterTileId : null,
+                            PlaceTile = !hasStarterTile,
+                            Message = Translate(hasStarterTile ? "CreateTiles_StarterExists" : "CreateTiles_PositioningMissing")
                         });
                     }
 
@@ -296,8 +332,14 @@ namespace VToolsV4.CreateTiles.Infrastructure
                     using Transaction transaction = new(doc, Translate("Undo_CreateTilesPlacement"));
                     transaction.Start();
 
-                    foreach (RoomFloorItem item in items.Where(x => x.PlaceTile && !x.Placed))
+                    foreach (RoomFloorItem item in items)
                     {
+                        if (!item.PlaceTile || item.Placed)
+                        {
+                            updatedItems.Add(item);
+                            continue;
+                        }
+
                         RoomFloorItem updated = CloneRoomFloorItem(item);
                         Element? host = doc.GetElement(RevitElementId.Create(item.ElementId));
                         FamilySymbol? symbol = doc.GetElement(RevitElementId.Create(item.TileTypeId)) as FamilySymbol;
@@ -651,6 +693,7 @@ namespace VToolsV4.CreateTiles.Infrastructure
                 Category = item.Category,
                 TileTypeId = item.TileTypeId,
                 TileTypeName = item.TileTypeName,
+                ExistingStarterTileId = item.ExistingStarterTileId,
                 PlaceTile = item.PlaceTile,
                 AddToProcess = item.AddToProcess,
                 Placed = item.Placed,

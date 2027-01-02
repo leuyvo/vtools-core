@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excavation · Hướng dẫn / User guide</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Excavation</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi" lang="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <p>Tính thể tích đất đào và đắp theo địa hình và khối giới hạn thi công.</p>
+    <ol>
+      <li>Bấm <strong>Chọn địa hình</strong> để chọn bề mặt nguồn. Bấm <strong>Chọn vùng</strong> để chọn các phần tử có khối xác định phạm vi thi công.</li>
+      <li>Trong <strong>Khối đầu ra</strong>, chọn <strong>Khối đào</strong>, <strong>Khối lấp</strong> hoặc cả hai. Kiểm tra màu hiển thị để phân biệt chúng trong mô hình.</li>
+      <li>Bấm <strong>Tính và tạo khối</strong>.</li>
+      <li>Mở <strong>Báo cáo theo vùng</strong> để đối chiếu <strong>Đào (m³)</strong> và <strong>Đắp (m³)</strong> của từng vùng.</li>
+    </ol>
+    <h3>Kiểm tra kết quả</h3>
+    <p>Các khối kết quả là <code>DirectShape</code> trong mô hình. Chọn một dòng và dùng <strong>Định vị trong Revit</strong> để kiểm tra vị trí. Khi thiếu kết quả, xem <strong>Báo cáo</strong> và kiểm tra phần giao giữa vùng thi công với bề mặt nguồn.</p>
+  </article>
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <p>Calculate cut and fill quantities from terrain and construction zone solids.</p>
+    <ol>
+      <li>Click <strong>Pick terrain</strong> to select the source surface. Click <strong>Pick zones</strong> to choose elements whose solids define the construction limits.</li>
+      <li>Under <strong>Output volumes</strong>, select <strong>Excavation volume</strong>, <strong>Backfill volume</strong>, or both. Review the display colors so the outputs are distinguishable in the model.</li>
+      <li>Click <strong>Calculate and create</strong>.</li>
+      <li>Open <strong>Report by zone</strong> to compare <strong>Cut (m³)</strong> and <strong>Fill (m³)</strong> for each zone.</li>
+    </ol>
+    <h3>Check the results</h3>
+    <p>The outputs are <code>DirectShape</code> elements in the model. Select a row and use <strong>Show in Revit</strong> to inspect its location. If an output is missing, check <strong>Report</strong> and confirm that the zone and source surface overlap.</p>
+  </article>
+</main>
+</body>
+</html>

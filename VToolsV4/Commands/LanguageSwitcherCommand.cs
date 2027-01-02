@@ -7,7 +7,9 @@
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
+using System.Windows.Interop;
 using VToolsV4.Core;
+using VToolsV4.Core.Views;
 
 namespace VToolsV4.Commands
 {
@@ -21,21 +23,18 @@ namespace VToolsV4.Commands
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             var loc = LocalizationManager.Instance;
-            
-            // Toggle between English and Vietnamese
-            if (loc.IsEnglish)
+            if (loc.IsVietnamese)
             {
-                loc.SetVietnamese();
-                TaskDialog.Show(loc.GetString("Language"), 
-                    $"{loc.GetString("Language")}: {loc.GetString("Vietnamese")}");
+                loc.SetEnglish();
             }
             else
             {
-                loc.SetEnglish();
-                TaskDialog.Show(loc.GetString("Language"), 
-                    $"{loc.GetString("Language")}: {loc.GetString("English")}");
+                loc.SetVietnamese();
             }
 
+            var dialog = new LanguageChangedView();
+            new WindowInteropHelper(dialog).Owner = commandData.Application.MainWindowHandle;
+            dialog.ShowDialog();
             return Result.Succeeded;
         }
     }

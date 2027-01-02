@@ -59,6 +59,9 @@
           TargetPath="Help\RebarImage\%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Help\guide.css;Help\*\index.html"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Revit API References - conditional based on RevitVersion -->
   <!-- Prefer local Revit installation if available, otherwise use NuGet packages -->
@@ -308,6 +311,10 @@
   <ItemGroup>
     <!-- XAML files as Page (not ApplicationDefinition) -->
     <Resource Include="VTools_32x32.ico" />
+    <Resource Include="Resources\Images\CopyParameter.png;Resources\Images\FormworkManager.png" />
+    <Resource Include="Resources\Images\PropertySelection.png;Resources\Images\GridGet.png;Resources\Images\OffsetWall.png;Resources\Images\WallFinishingByRoom.png" />
+    <Resource Include="Resources\Images\BeamViewSection.png;Resources\Images\RebarShapeOptions.png;Resources\Images\Tool1.png;Resources\Images\LanguageSwitcher.png;Resources\Images\CatchChanges.png;Resources\Images\ExportToExcel.png" />
+    <Resource Include="Resources\Images\ModellingFormwork.png;Resources\Images\CreateTiles.png;Resources\Images\Excavation.png;Resources\Images\MassByZone.png;Resources\Images\ShadedOnPlane.png" />
     <!-- Add this to treat App.xaml as a Resource, not ApplicationDefinition -->
     <Page Update="Resources\Styles.xaml">
       <Generator>MSBuild:Compile</Generator>

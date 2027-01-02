@@ -8,7 +8,7 @@ Mở **VTools Core → Parameters → Copy Parameter** trong Revit.
 
 ## Cách dùng
 
-Dùng các phần tử đang được chọn hoặc chọn trực tiếp trong mô hình. Chỉ định một hoặc nhiều cặp tham số nguồn và đích rồi chạy lệnh.
+Dùng các phần tử đang được chọn hoặc chọn trực tiếp trong mô hình. Thêm các cặp tham số nguồn và đích, rồi bấm **Kiểm tra đích**. Xem số đích ghi được trên tổng số phần tử cho từng cặp trước khi bấm **Sao chép**.
 
 ## Kết quả
 

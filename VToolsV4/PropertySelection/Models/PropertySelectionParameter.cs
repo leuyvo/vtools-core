@@ -28,7 +28,6 @@ namespace VToolsV4.PropertySelection.Models
             Name = name;
             StorageType = storageType;
             IsCategory = isCategory;
-            Values.Add(PropertySelectionValue.Placeholder());
         }
 
         public string Key { get; }
@@ -72,5 +71,7 @@ namespace VToolsV4.PropertySelection.Models
             IsLoadingValues = false;
             OnPropertyChanged(nameof(LoadedValueCountText));
         }
+
+        public override string ToString() => Name;
     }
 }

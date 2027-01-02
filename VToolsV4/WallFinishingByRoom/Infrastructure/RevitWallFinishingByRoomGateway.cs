@@ -346,9 +346,7 @@ namespace VToolsV4.WallFinishingByRoom.Infrastructure
                     continue;
                 }
 
-                if (doc.GetElement(RevitElementId.Create(roomId)) is Room room
-                    && room.Location is not null
-                    && room.Area > WallFinishingConstants.GeometryTolerance)
+                if (doc.GetElement(RevitElementId.Create(roomId)) is Room { Location: not null } room)
                 {
                     RoomWorkItem workItem = BuildRoomWorkItem(doc, room);
                     items.Add(CreateRoomItem(room, workItem, createdWallCount: 0, isProcessed: false));
@@ -399,6 +397,11 @@ namespace VToolsV4.WallFinishingByRoom.Infrastructure
         private static RoomWorkItem BuildRoomWorkItem(Document doc, Room room)
         {
             RoomWorkItem workItem = new(room);
+            if (room.Area <= WallFinishingConstants.GeometryTolerance)
+            {
+                workItem.Message = Translate("WallFinishing_NoBoundary");
+                return workItem;
+            }
 
             SpatialElementBoundaryOptions boundaryOptions = new()
             {
@@ -1232,7 +1235,6 @@ namespace VToolsV4.WallFinishingByRoom.Infrastructure
             {
                 return elem is Room room
                     && room.Location is not null
-                    && room.Area > WallFinishingConstants.GeometryTolerance
                     && !_excludedIds.Contains(elem.Id.ToLong());
             }
 

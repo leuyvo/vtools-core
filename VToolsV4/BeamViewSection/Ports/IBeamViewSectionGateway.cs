@@ -25,6 +25,10 @@ namespace VToolsV4.BeamViewSection.Ports
             IReadOnlyList<long> currentSelectionIds
         );
 
+        Task<ExecutorResult<IReadOnlyList<BeamSectionNamePreview>>> PreviewSectionNamesAsync(
+            IReadOnlyList<BeamElementItem> beams,
+            BeamViewSectionProfile profile);
+
         Task<ExecutorResult<BeamViewSectionRunResult>> CreateSectionsAsync(
             IReadOnlyList<BeamElementItem> beams,
             BeamViewSectionProfile profile

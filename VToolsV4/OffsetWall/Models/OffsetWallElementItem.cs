@@ -13,14 +13,14 @@ namespace VToolsV4.OffsetWall.Models
             string uniqueId,
             string name,
             string levelName,
-            string topOffset,
+            double? topOffsetMillimeters,
             string categoryName)
         {
             ElementId = elementId;
             UniqueId = uniqueId;
             Name = name;
             LevelName = levelName;
-            TopOffset = topOffset;
+            TopOffsetMillimeters = topOffsetMillimeters;
             CategoryName = categoryName;
         }
 
@@ -28,7 +28,8 @@ namespace VToolsV4.OffsetWall.Models
         public string UniqueId { get; }
         public string Name { get; }
         public string LevelName { get; }
-        public string TopOffset { get; }
+        public double? TopOffsetMillimeters { get; }
         public string CategoryName { get; }
+        public string? StructuralReferences { get; internal set; }
     }
 }

@@ -260,7 +260,10 @@ namespace VToolsV4.ExportToExcel.Infrastructure
                 foreach (Parameter parameter in GetOrderedParameters(element))
                 {
                     ParameterExportItem item = ToParameterExportItem(parameter);
-                    parameterByKey.TryAdd(item.Key, item);
+                    if (parameterByKey.TryAdd(item.Key, item) && parameter.HasValue)
+                    {
+                        item.SampleValue = GetReadableValue(parameter);
+                    }
                 }
             }
 

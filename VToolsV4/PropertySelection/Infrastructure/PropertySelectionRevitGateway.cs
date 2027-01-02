@@ -75,7 +75,7 @@ namespace VToolsV4.PropertySelection.Infrastructure
                         : Translate("PropertySelection_ActiveViewDetail", doc.ActiveView?.Name ?? Translate("PropertySelection_ActiveView"));
 
                     return ExecutorResult<PropertySelectionSnapshot>.Success(
-                        new PropertySelectionSnapshot(parameters, sourceElementIds.Count, scope)
+                        new PropertySelectionSnapshot(parameters, sourceElementIds.Count, scope, BuildCategoryValues(sourceElements))
                     );
                 }
                 catch (Exception ex)
@@ -108,7 +108,7 @@ namespace VToolsV4.PropertySelection.Infrastructure
                 try
                 {
                     IReadOnlyList<PropertySelectionValue> values = descriptor.IsCategory
-                        ? BuildCategoryValues(doc)
+                        ? BuildCategoryValues(sourceElementIds.Select(id => doc.GetElement(RevitElementId.Create(id))).OfType<Element>())
                         : BuildParameterValues(doc, descriptor);
 
                     return ExecutorResult<IReadOnlyList<PropertySelectionValue>>.Success(values);
@@ -283,14 +283,13 @@ namespace VToolsV4.PropertySelection.Infrastructure
             );
         }
 
-        private IReadOnlyList<PropertySelectionValue> BuildCategoryValues(Document doc)
+        private static IReadOnlyList<PropertySelectionValue> BuildCategoryValues(IEnumerable<Element> elements)
         {
             Dictionary<long, CategoryValueBuilder> valuesByCategoryId = [];
 
-            foreach (long elementId in sourceElementIds)
+            foreach (Element element in elements)
             {
-                Element? element = doc.GetElement(RevitElementId.Create(elementId));
-                Category? category = element?.Category;
+                Category? category = element.Category;
                 if (category is null)
                 {
                     continue;
@@ -303,7 +302,7 @@ namespace VToolsV4.PropertySelection.Infrastructure
                     valuesByCategoryId.Add(categoryId, builder);
                 }
 
-                builder.ElementIds.Add(elementId);
+                builder.ElementIds.Add(element.Id.ToLong());
             }
 
             return valuesByCategoryId.Values

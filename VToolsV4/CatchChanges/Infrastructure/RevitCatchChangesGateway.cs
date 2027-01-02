@@ -34,6 +34,7 @@ namespace VToolsV4.CatchChanges.Infrastructure
         ];
 
         private readonly IRevitContext _context;
+        private Document? _comparisonDocument;
 
         public RevitCatchChangesGateway(IRevitContext context)
         {
@@ -50,9 +51,11 @@ namespace VToolsV4.CatchChanges.Infrastructure
             return _context.GetRevitVersion();
         }
 
+        public string GetActiveDocumentTitle() => _context.GetActiveDocumentTitle();
+
         public string GetDefaultSnapshotName()
         {
-            string documentTitle = _context.GetActiveDocumentTitle();
+            string documentTitle = GetActiveDocumentTitle();
             string prefix = string.IsNullOrWhiteSpace(documentTitle)
                 ? "LUV_CatchChanges"
                 : $"{documentTitle}_CatchChanges";
@@ -135,6 +138,7 @@ namespace VToolsV4.CatchChanges.Infrastructure
                     SnapshotComparisonResult result = new()
                     {
                         BaselineName = baseline.Name,
+                        CurrentDocumentTitle = doc.Title,
                         BaselineCreatedTime = baseline.CreatedTime,
                         BaselineVersion = baseline.Version,
                         TotalOldElements = baselineByUniqueId.Count,
@@ -195,6 +199,7 @@ namespace VToolsV4.CatchChanges.Infrastructure
                         }
                     }
 
+                    _comparisonDocument = doc;
                     return ExecutorResult<SnapshotComparisonResult>.Success(result);
                 }
                 catch (Exception ex)
@@ -204,50 +209,31 @@ namespace VToolsV4.CatchChanges.Infrastructure
             });
         }
 
-        public Task ShowElementsAsync(IReadOnlyCollection<long> elementIds)
+        public Task LocateChangeAsync(ReportElementItem item)
         {
             return _context.Executor.RunAsync(app =>
             {
-                UIDocument? uidoc = app.ActiveUIDocument;
-                Document? doc = uidoc?.Document;
-                if (uidoc is null || doc is null || elementIds.Count == 0)
+                UIDocument uidoc = app.ActiveUIDocument
+                    ?? throw new InvalidOperationException(Translate("Common_NoActiveDocument"));
+                if (_comparisonDocument?.Equals(uidoc.Document) != true)
                 {
+                    throw new InvalidOperationException(Translate("CatchChanges_ActivateComparedModel"));
+                }
+
+                if (item.IsDeleted && item.BoundingBoxMinPoint is { } min && item.BoundingBoxMaxPoint is { } max)
+                {
+                    UIView uiView = uidoc.GetOpenUIViews()
+                        .FirstOrDefault(view => view.ViewId == uidoc.ActiveView.Id)
+                        ?? throw new InvalidOperationException(Translate("CatchChanges_OpenModelView"));
+                    uidoc.Selection.SetElementIds(Array.Empty<ElementId>());
+                    uiView.ZoomAndCenterRectangle(ToXyz(min), ToXyz(max));
                     return;
                 }
 
-                List<ElementId> ids = elementIds
-                    .Where(x => x > 0)
-                    .Select(x => RevitElementId.Create(x))
-                    .Where(id => doc.GetElement(id) is not null)
-                    .ToList();
-
-                if (ids.Count == 0)
-                {
-                    return;
-                }
-
-                uidoc.Selection.SetElementIds(ids);
-                uidoc.ShowElements(ids);
-            });
-        }
-
-        public Task ZoomToBoxAsync(Point3d minPoint, Point3d maxPoint)
-        {
-            Guard.ThrowIfNull(minPoint);
-            Guard.ThrowIfNull(maxPoint);
-
-            return _context.Executor.RunAsync(app =>
-            {
-                UIDocument? uidoc = app.ActiveUIDocument;
-                Document? doc = uidoc?.Document;
-                if (uidoc is null || doc is null)
-                {
-                    return;
-                }
-
-                UIView? uiView = uidoc.GetOpenUIViews()
-                    .FirstOrDefault(x => x.ViewId == doc.ActiveView.Id);
-                uiView?.ZoomAndCenterRectangle(ToXyz(minPoint), ToXyz(maxPoint));
+                Element element = uidoc.Document.GetElement(item.UniqueId)
+                    ?? throw new InvalidOperationException(Translate("CatchChanges_ElementUnavailable", item.ElementId));
+                uidoc.Selection.SetElementIds([element.Id]);
+                uidoc.ShowElements([element.Id]);
             });
         }
 
@@ -540,6 +526,7 @@ namespace VToolsV4.CatchChanges.Infrastructure
                 ElementId = currentElement.Id.ToLong(),
                 UniqueId = currentElement.UniqueId,
                 Name = SafeName(currentElement),
+                PreviousName = oldElement.Name,
                 Category = currentElement.Category?.Name ?? oldElement.Category,
                 IsChanged = true,
                 ChangeCodes = codes.Distinct().ToList(),

@@ -28,7 +28,8 @@ namespace VToolsV4.ShadedOnPlane.Ports
         Task<ExecutorResult<ShadedOnPlaneRunResult>> GenerateAsync(
             IReadOnlyList<ShadedOnPlaneElementItem> modelElements,
             IReadOnlyList<ShadedOnPlaneElementItem> linkedElements,
-            long levelId);
+            long levelId,
+            ShadedOnPlaneSunContext sunContext);
 
         Task ShowElementsAsync(IReadOnlyCollection<long> elementIds);
     }

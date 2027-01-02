@@ -29,6 +29,8 @@ namespace VToolsV4.GridGet.ViewModels
         private int _gridCount;
         private int _firstAxisGridCount;
         private int _secondAxisGridCount;
+        private string _firstAxisGridNames = string.Empty;
+        private string _secondAxisGridNames = string.Empty;
         private int _processedCount;
         private int _updatedCount;
         private GridGetElementItem? _selectedElement;
@@ -115,6 +117,18 @@ namespace VToolsV4.GridGet.ViewModels
         {
             get => _secondAxisGridCount;
             private set => SetProperty(ref _secondAxisGridCount, value);
+        }
+
+        public string FirstAxisGridNames
+        {
+            get => _firstAxisGridNames;
+            private set => SetProperty(ref _firstAxisGridNames, value);
+        }
+
+        public string SecondAxisGridNames
+        {
+            get => _secondAxisGridNames;
+            private set => SetProperty(ref _secondAxisGridNames, value);
         }
 
         public int ProcessedCount
@@ -210,6 +224,8 @@ namespace VToolsV4.GridGet.ViewModels
                     GridCount = 0;
                     FirstAxisGridCount = 0;
                     SecondAxisGridCount = 0;
+                    FirstAxisGridNames = string.Empty;
+                    SecondAxisGridNames = string.Empty;
                     StatusMessage = result.ErrorMessage ?? result.Exception?.Message ?? Translate("GridGet_LoadFailed");
                     UpdateCounts();
                     return;
@@ -218,6 +234,8 @@ namespace VToolsV4.GridGet.ViewModels
                 GridCount = result.Result.TotalGridCount;
                 FirstAxisGridCount = result.Result.FirstAxisGridCount;
                 SecondAxisGridCount = result.Result.SecondAxisGridCount;
+                FirstAxisGridNames = result.Result.FirstAxisGridNames;
+                SecondAxisGridNames = result.Result.SecondAxisGridNames;
                 StatusMessage = result.Result.StatusMessage;
                 UpdateCounts();
             });

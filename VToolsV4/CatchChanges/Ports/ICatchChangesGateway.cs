@@ -5,7 +5,6 @@
 // Website: https://leuyvo.com
 
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using VToolsV4.CatchChanges.Models;
 using VToolsV4.Core._Class;
@@ -16,6 +15,7 @@ namespace VToolsV4.CatchChanges.Ports
     {
         bool HasActiveDocument();
         string GetRevitVersion();
+        string GetActiveDocumentTitle();
         string GetDefaultSnapshotName();
 
         Task<ExecutorResult<SnapshotCaptureResult>> CaptureSnapshotAsync(
@@ -29,7 +29,6 @@ namespace VToolsV4.CatchChanges.Ports
             IProgress<string>? progress = null
         );
 
-        Task ShowElementsAsync(IReadOnlyCollection<long> elementIds);
-        Task ZoomToBoxAsync(Point3d minPoint, Point3d maxPoint);
+        Task LocateChangeAsync(ReportElementItem item);
     }
 }

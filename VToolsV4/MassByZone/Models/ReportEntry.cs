@@ -15,6 +15,13 @@ namespace VToolsV4.MassByZone.Models
         public long ElementId { get; } = elementId;
         public string Category { get; } = category;
         public string Message { get; } = message;
+        public string SourceDocument { get; init; } = string.Empty;
+        public string SourceElementName { get; init; } = string.Empty;
+        public string ZoneName { get; init; } = string.Empty;
+        public LinkedElementKey? SourceElement { get; init; }
+        public string SourceLabel => SourceElement is { } source
+            ? $"{SourceDocument} · {source.LinkInstanceId}:{source.LinkedElementId}"
+            : string.Empty;
         public string EntryType => TranslateReportLabel(EntryTypeCode.ToString());
         internal ReportEntryType EntryTypeCode { get; } = entryType;
     }

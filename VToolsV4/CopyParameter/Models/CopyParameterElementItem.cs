@@ -11,7 +11,8 @@ namespace VToolsV4.CopyParameter.Models
         long elementId,
         string name,
         long categoryId,
-        string categoryName
+        string categoryName,
+        string? levelName = null
     )
     {
         public string UniqueId { get; } = uniqueId;
@@ -19,5 +20,6 @@ namespace VToolsV4.CopyParameter.Models
         public string Name { get; } = name;
         public long CategoryId { get; } = categoryId;
         public string CategoryName { get; } = categoryName;
+        public string? LevelName { get; } = levelName;
     }
 }

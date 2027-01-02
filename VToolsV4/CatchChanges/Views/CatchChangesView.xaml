@@ -3,307 +3,223 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:core="clr-namespace:VToolsV4.Core"
         Title="{core:Localize CatchChanges_Title}"
-        Topmost="True"
-        Height="760"
-        Width="1080"
-        MinHeight="680"
-        MinWidth="980"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="{DynamicResource BackgroundBrush}">
+        Style="{DynamicResource BatchToolWindow}"
+        Width="1120" Height="650" MinWidth="630" MinHeight="330"
+        MaxWidth="{Binding Width, Source={x:Static SystemParameters.WorkArea}}"
+        MaxHeight="{Binding Height, Source={x:Static SystemParameters.WorkArea}}"
+        WindowStartupLocation="CenterOwner">
     <Window.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
-
-            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-
-            <Style x:Key="MetricLabelText" TargetType="TextBlock">
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-            </Style>
-
-            <Style x:Key="MetricValueText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="22"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
-                <Setter Property="Margin" Value="0,4,0,0"/>
-            </Style>
-        </ResourceDictionary>
+        <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
     </Window.Resources>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            AutomationProperties.Name="{core:Localize Close}" Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="CatchChanges"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE81C;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize CatchChanges_Title}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Row="1" Style="{StaticResource BatchToolToolbar}">
+                <WrapPanel Style="{StaticResource BatchToolIdlePanel}">
 
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-
-        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <StackPanel>
-                <TextBlock Style="{StaticResource WindowHeaderText}"
-                           Text="{core:Localize CatchChanges_Title}"
-                           Foreground="{StaticResource PrimaryBrush}"/>
-                <TextBlock Text="{core:Localize CatchChanges_Description}"
-                           Foreground="{StaticResource SecondaryTextBrush}"
-                           TextWrapping="Wrap"
-                           Margin="10,0,10,10"/>
-            </StackPanel>
-        </Border>
-
-        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <UniformGrid Columns="6">
-                <StackPanel Margin="0,0,16,0">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Captured}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding CapturedElementCount}"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,16,0">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Old}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding OldElementCount}"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,16,0">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Current}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding CurrentElementCount}"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,16,0">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_New}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding NewElementCount}"/>
-                </StackPanel>
-                <StackPanel Margin="0,0,16,0">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Deleted}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding DeletedElementCount}"/>
-                </StackPanel>
-                <StackPanel>
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_Reports}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding ReportCount}"/>
-                </StackPanel>
-            </UniformGrid>
-        </Border>
-
-        <Border Grid.Row="2" Style="{StaticResource Card}">
-            <TabControl>
-                <TabItem Header="{core:Localize CatchChanges_Snapshot}">
-                    <Grid Margin="0,12,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="160"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{core:Localize CatchChanges_SnapshotName}"
-                                   FontWeight="SemiBold"
-                                   VerticalAlignment="Center"
-                                   Margin="0,0,12,12"/>
-                        <TextBox Grid.Row="0" Grid.Column="1"
-                                 Text="{Binding SnapshotName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 Style="{StaticResource PrimaryTextBox}"
-                                 Margin="0,0,8,12"/>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0"
-                                   Text="{core:Localize CatchChanges_SavePath}"
-                                   FontWeight="SemiBold"
-                                   VerticalAlignment="Center"
-                                   Margin="0,0,12,12"/>
-                        <TextBox Grid.Row="1" Grid.Column="1"
-                                 Text="{Binding SnapshotSaveFilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 Style="{StaticResource PrimaryTextBox}"
-                                 Margin="0,0,8,12"/>
-                        <Button Grid.Row="1" Grid.Column="2"
-                                Command="{Binding BrowseSnapshotPathCommand}"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="104"
-                                Margin="0,0,0,12">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{core:Localize Common_Browse}"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button Grid.Row="2" Grid.Column="2"
-                                Command="{Binding CaptureSnapshotCommand}"
-                                Style="{StaticResource PrimaryButton}"
-                                MinWidth="160"
-                                HorizontalAlignment="Right"
-                                Margin="0">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{core:Localize CatchChanges_SaveSnapshot}"/>
-                            </StackPanel>
-                        </Button>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize CatchChanges_Compare}">
-                    <Grid Margin="0,12,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="160"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0"
-                                   Text="{core:Localize CatchChanges_BaselineFile}"
-                                   FontWeight="SemiBold"
-                                   VerticalAlignment="Center"
-                                   Margin="0,0,12,12"/>
-                        <TextBox Grid.Row="0" Grid.Column="1"
-                                 Text="{Binding BaselineFilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 Style="{StaticResource PrimaryTextBox}"
-                                 Margin="0,0,8,12"/>
-                        <Button Grid.Row="0" Grid.Column="2"
-                                Command="{Binding BrowseBaselineCommand}"
-                                Style="{StaticResource SecondaryButton}"
-                                MinWidth="104"
-                                Margin="0,0,0,12">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{core:Localize Common_Browse}"/>
-                            </StackPanel>
-                        </Button>
-
-                        <CheckBox Grid.Row="1" Grid.Column="1"
-                                  IsChecked="{Binding CreateColoredView, Mode=TwoWay}"
-                                  Content="{core:Localize CatchChanges_CreateColored3DReviewView}"
-                                  Margin="0,0,0,12"/>
-
-                        <Button Grid.Row="2" Grid.Column="2"
-                                Command="{Binding CompareCommand}"
-                                Style="{StaticResource PrimaryButton}"
-                                MinWidth="140"
-                                HorizontalAlignment="Right"
-                                Margin="0">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{core:Localize CatchChanges_Compare}"/>
-                            </StackPanel>
-                        </Button>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize Formwork_TabReport}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <UniformGrid Grid.Row="0" Columns="3" Margin="0,0,0,8">
-                            <StackPanel Margin="0,0,12,0">
-                                <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Size}"/>
-                                <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding SizeChangedCount}"/>
-                            </StackPanel>
-                            <StackPanel Margin="0,0,12,0">
-                                <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Location}"/>
-                                <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding LocationChangedCount}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize CatchChanges_Parameter}"/>
-                                <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding ParameterChangedCount}"/>
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <DataGrid Grid.Row="1"
-                                  ItemsSource="{Binding ReportElements}"
-                                  SelectedItem="{Binding SelectedReportElement, Mode=TwoWay}"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  CanUserDeleteRows="False"
-                                  IsReadOnly="True"
-                                  SelectionMode="Extended">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="80"/>
-                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" Width="*"/>
-                                <DataGridTextColumn Header="{core:Localize Status}" Binding="{Binding Status}" Width="100"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Code}" Binding="{Binding ChangedCodeString}" Width="100"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}" Width="150"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding Message}" Width="2*"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-
-                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-                            <Button Command="{Binding ShowSelectedElementCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="116"
-                                    Margin="0,0,8,0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize Common_Show}"/>
+                    <Button Content="{core:Localize CatchChanges_ChooseBaseline}" Command="{Binding BrowseBaselineCommand}"
+                            Style="{StaticResource BatchToolAction}"/>
+                    <Button Content="{Binding LocateChangeLabel}" Command="{Binding LocateChangeCommand}"
+                            Style="{StaticResource BatchToolAction}"/>
+                    <Button Content="{core:Localize CatchChanges_SaveReport}" Command="{Binding ExportReportCommand}"
+                            Style="{StaticResource BatchToolAction}"/>
+                </WrapPanel>
+            </Border>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28*" MinWidth="215"/>
+                    <ColumnDefinition Width="72*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource BatchToolSettingsPane}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Style="{StaticResource BatchToolIdlePanel}">
+                            <TextBlock Text="{core:Localize CatchChanges_Compare}" Style="{StaticResource BatchToolSectionTitle}"/>
+                            <Label Content="{core:Localize CatchChanges_CurrentModel}" Style="{StaticResource BatchToolFieldLabel}"/>
+                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,8">
+                                <TextBlock Text="{Binding CurrentModel}" TextWrapping="Wrap"/>
+                            </Border>
+                            <Label Content="{core:Localize CatchChanges_BaselineFile}" Target="{Binding ElementName=BaselinePath}"
+                                   Style="{StaticResource BatchToolFieldLabel}"/>
+                            <TextBox x:Name="BaselinePath" Text="{Binding BaselineFilePath, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="{Binding BaselineFilePath}" Style="{StaticResource BatchToolTextBox}"/>
+                            <CheckBox IsChecked="{Binding CreateColoredView}" Style="{StaticResource BatchToolCheckBox}"
+                                      Margin="0,8,0,0" AutomationProperties.Name="{core:Localize CatchChanges_CreateColored3DReviewView}">
+                                <TextBlock Text="{core:Localize CatchChanges_CreateColored3DReviewView}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <Expander Header="{core:Localize CatchChanges_SaveSnapshot}" Margin="0,12,0,0"
+                                      FocusVisualStyle="{StaticResource BatchToolKeyboardFocus}" Padding="0,8,0,0">
+                                <StackPanel>
+                                    <Label Content="{core:Localize CatchChanges_SnapshotName}"
+                                           Target="{Binding ElementName=SnapshotName}" Style="{StaticResource BatchToolFieldLabel}"/>
+                                    <TextBox x:Name="SnapshotName" Text="{Binding SnapshotName, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource BatchToolTextBox}" Margin="0,0,0,8"/>
+                                    <Label Content="{core:Localize CatchChanges_SavePath}"
+                                           Target="{Binding ElementName=SnapshotPath}" Style="{StaticResource BatchToolFieldLabel}"/>
+                                    <TextBox x:Name="SnapshotPath" Text="{Binding SnapshotSaveFilePath, UpdateSourceTrigger=PropertyChanged}"
+                                             ToolTip="{Binding SnapshotSaveFilePath}" Style="{StaticResource BatchToolTextBox}"/>
+                                    <WrapPanel Margin="0,8,0,0">
+                                        <Button Content="{core:Localize Common_Browse}" Command="{Binding BrowseSnapshotPathCommand}"
+                                                Style="{StaticResource BatchToolButton}" Margin="0,0,8,4"/>
+                                        <Button Content="{core:Localize CatchChanges_SaveSnapshot}" Command="{Binding CaptureSnapshotCommand}"
+                                                Style="{StaticResource BatchToolButton}" Margin="0,0,0,4"/>
+                                    </WrapPanel>
                                 </StackPanel>
-                            </Button>
-                            <Button Command="{Binding ZoomToDeletedElementCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="152"
-                                    Margin="0,0,8,0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize CatchChanges_ZoomDeleted}"/>
-                                </StackPanel>
-                            </Button>
-                            <Button Command="{Binding ExportReportCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="116"
-                                    Margin="0,0,8,0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize Common_Export}"/>
-                                </StackPanel>
-                            </Button>
-                            <Button Command="{Binding ClearReportCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="96"
-                                    Margin="0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize Clear}"/>
-                                </StackPanel>
-                            </Button>
+                            </Expander>
                         </StackPanel>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize CatchChanges_Log}">
-                    <ListBox ItemsSource="{Binding LogLines}"
-                             FontFamily="Consolas"
-                             FontSize="12"
-                             Margin="0,8,0,0"/>
-                </TabItem>
-            </TabControl>
-        </Border>
-
-        <Grid Grid.Row="3" Margin="0,8,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <StackPanel Grid.Column="0" Orientation="Vertical" Margin="0,0,16,0">
-                <ProgressBar IsIndeterminate="True"
-                             Height="3"
-                             Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                <TextBlock Text="{Binding StatusMessage}"
-                           Foreground="{StaticResource SecondaryTextBrush}"
-                           TextTrimming="CharacterEllipsis"
-                           VerticalAlignment="Center"
-                           Margin="0,4,0,0"/>
-            </StackPanel>
-
-            <Button Grid.Column="1"
-                    Command="{Binding CloseCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                    Style="{StaticResource SecondaryButton}"
-                    MinWidth="90"
-                    Margin="0">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{core:Localize Close}"/>
-                </StackPanel>
-            </Button>
+                    </ScrollViewer>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource BatchToolDataPane}">
+                    <TabControl Style="{StaticResource BatchToolResults}">
+                        <TabItem Header="{core:Localize Formwork_TabReport}">
+                            <DockPanel LastChildFill="True">
+                                <TextBlock DockPanel.Dock="Top" Text="{Binding ComparedModels}" TextWrapping="Wrap" Margin="0,0,0,4">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ComparedModels}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                    <TextBlock
+                                               Style="{StaticResource BatchToolStatus}" Margin="0,0,12,0">
+                                    <Run Text="{core:Localize CatchChanges_AddedCount}"/><Run Text="{Binding NewElementCount, Mode=OneWay}"/>
+                                </TextBlock>
+                                    <TextBlock
+                                               Style="{StaticResource BatchToolStatus}" Margin="0,0,12,0">
+                                    <Run Text="{core:Localize CatchChanges_DeletedCount}"/><Run Text="{Binding DeletedElementCount, Mode=OneWay}"/>
+                                </TextBlock>
+                                    <TextBlock
+                                               Style="{StaticResource BatchToolStatus}" Margin="0,0,12,0">
+                                    <Run Text="{core:Localize CatchChanges_SizeCount}"/><Run Text="{Binding SizeChangedCount, Mode=OneWay}"/>
+                                </TextBlock>
+                                    <TextBlock
+                                               Style="{StaticResource BatchToolStatus}" Margin="0,0,12,0">
+                                    <Run Text="{core:Localize CatchChanges_LocationCount}"/><Run Text="{Binding LocationChangedCount, Mode=OneWay}"/>
+                                </TextBlock>
+                                    <TextBlock
+                                               Style="{StaticResource BatchToolStatus}">
+                                    <Run Text="{core:Localize CatchChanges_ParameterCount}"/><Run Text="{Binding ParameterChangedCount, Mode=OneWay}"/>
+                                </TextBlock>
+                                </WrapPanel>
+                                <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                                    <Expander Header="{core:Localize CatchChanges_ChangeDetails}" Margin="0,0,0,4">
+                                        <Expander.Style>
+                                            <Style TargetType="Expander">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SelectedReportElement}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Expander.Style>
+                                        <StackPanel Margin="8,4">
+                                            <TextBlock Text="{Binding SelectedReportElement.Message}" Style="{StaticResource BatchToolStatus}"/>
+                                            <TextBlock Text="{Binding SelectedReportElement.ChangedCodeString}" Style="{StaticResource BatchToolStatus}"/>
+                                            <TextBlock Text="{Binding SelectedReportElement.UniqueId, StringFormat='UniqueId: {0}'}" Style="{StaticResource BatchToolStatus}"/>
+                                        </StackPanel>
+                                    </Expander>
+                                    <TextBlock Text="{core:Localize CatchChanges_NoSavedPosition}" Style="{StaticResource BatchToolStatus}"
+                                               Visibility="{Binding SelectedLocationUnavailable, Converter={StaticResource BatchToolVisibility}}"/>
+                                    <WrapPanel>
+                                        <Button Content="{core:Localize Clear}" Command="{Binding ClearReportCommand}"
+                                                Style="{StaticResource BatchToolButton}" Margin="0,0,0,4"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                                <Grid>
+                                    <DataGrid x:Name="ChangesGrid" ItemsSource="{Binding ReportElements}"
+                                              SelectedItem="{Binding SelectedReportElement, Mode=TwoWay}"
+                                              Style="{StaticResource BatchToolScrollableGrid}" IsReadOnly="True" SelectionMode="Single"
+                                              AutomationProperties.Name="{core:Localize Formwork_TabReport}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="92" MinWidth="92"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTemplateColumn Header="{core:Localize Status}" SortMemberPath="Status" Width="Auto" MinWidth="108">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Border>
+                                                            <Border.Style>
+                                                                <Style TargetType="Border" BasedOn="{StaticResource BatchToolBadge}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsDeleted}" Value="True">
+                                                                            <Setter Property="Background" Value="#FCE5E5"/>
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding IsNew}" Value="True">
+                                                                            <Setter Property="Background" Value="#E1F2E5"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <TextBlock Text="{Binding Status}"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTextColumn Header="{core:Localize CatchChanges_Before}" Binding="{Binding BeforeName}"
+                                                                Width="*" MinWidth="165" ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize CatchChanges_After}" Binding="{Binding AfterName}"
+                                                                Width="*" MinWidth="165" ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}"
+                                                                Width="125" MinWidth="105" ElementStyle="{StaticResource BatchToolCellText}"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <TextBlock Text="{Binding EmptyReportMessage}" HorizontalAlignment="Center" Margin="16"
+                                               AutomationProperties.LiveSetting="Polite" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=ChangesGrid}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </DockPanel>
+                        </TabItem>
+                        <TabItem Header="{core:Localize CatchChanges_Log}">
+                            <ListBox ItemsSource="{Binding LogLines}" FontFamily="Consolas" FontSize="12"
+                                     AutomationProperties.Name="{core:Localize CatchChanges_Log}"
+                                     FocusVisualStyle="{StaticResource BatchToolKeyboardFocus}"/>
+                        </TabItem>
+                    </TabControl>
+                </Border>
+            </Grid>
+            <Border Grid.Row="3" Style="{StaticResource BatchToolFooter}">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="{core:Localize CatchChanges_Compare}"
+                            Command="{Binding CompareCommand}" Style="{StaticResource BatchToolPrimaryButton}"/>
+                    <Button DockPanel.Dock="Right" Content="{core:Localize Close}" Margin="12,0,0,0"
+                            Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            IsCancel="True" Style="{StaticResource BatchToolButton}"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,4"
+                                     AutomationProperties.Name="{Binding StatusMessage}"
+                                     Visibility="{Binding IsBusy, Converter={StaticResource BatchToolVisibility}}"/>
+                        <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource BatchToolStatus}" MaxHeight="66"
+                                   ToolTip="{Binding StatusMessage}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
         </Grid>
-    </Grid>
+    </Border>
 </Window>

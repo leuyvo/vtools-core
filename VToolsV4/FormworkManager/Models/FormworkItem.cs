@@ -37,7 +37,20 @@ namespace VToolsV4.FormworkManager.Models
             private set => SetProperty(ref _name, value);
         }
 
-        public FormworkItemUpdate? FormworkItemUpdate { get; set; }
+        private FormworkItemUpdate? formworkItemUpdate;
+        public FormworkItemUpdate? FormworkItemUpdate
+        {
+            get => formworkItemUpdate;
+            set
+            {
+                if (SetProperty(ref formworkItemUpdate, value))
+                {
+                    OnPropertyChanged(nameof(OriginalFormworkAreaDisplay));
+                    OnPropertyChanged(nameof(IntersectionAreaDisplay));
+                    OnPropertyChanged(nameof(FormworkAreaDisplay));
+                }
+            }
+        }
 
         public void SetNameFromParameterValue(string? parameterValue)
         {
@@ -64,9 +77,7 @@ namespace VToolsV4.FormworkManager.Models
                 }
             }
         }
-        public string IntersectionAreaDisplay => IntersectionAreaSquareMeters > 0
-            ? $"{IntersectionAreaSquareMeters:F3} m²"
-            : "N/A";
+        public double? IntersectionAreaDisplay => FormworkItemUpdate is null ? null : IntersectionAreaSquareMeters;
 
         private double OriginalFormworkAreaSquareMeters_ = 0;
         public double OriginalFormworkAreaSquareMeters
@@ -80,9 +91,7 @@ namespace VToolsV4.FormworkManager.Models
                 }
             }
         }
-        public string OriginalFormworkAreaDisplay => OriginalFormworkAreaSquareMeters > 0
-            ? $"{OriginalFormworkAreaSquareMeters:F3} m²"
-            : "N/A";
+        public double? OriginalFormworkAreaDisplay => FormworkItemUpdate is null ? null : OriginalFormworkAreaSquareMeters;
 
         private double FormworkAreaSquareMeters_ = 0;
         public double FormworkAreaSquareMeters
@@ -97,9 +106,7 @@ namespace VToolsV4.FormworkManager.Models
                 }
             }
         }
-        public string FormworkAreaDisplay => FormworkAreaSquareMeters > 0
-            ? $"{FormworkAreaSquareMeters:F3} m²"
-            : "N/A";
+        public double? FormworkAreaDisplay => FormworkItemUpdate is null ? null : FormworkAreaSquareMeters;
 
         private double VolumeCubicMeters_ = 0;
         public double VolumeCubicMeters

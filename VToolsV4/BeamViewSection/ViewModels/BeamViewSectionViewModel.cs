@@ -17,6 +17,7 @@ using VToolsV4.BeamViewSection.Ports;
 using VToolsV4.Core._Class;
 using VToolsV4.Core.Logging;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using static VToolsV4.Core.LocalizationManager;
 
 namespace VToolsV4.BeamViewSection.ViewModels
@@ -34,6 +35,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
         private string _statusMessage = Translate("BeamViewSection_InitialStatus");
         private bool _isBusy;
         private int _createdViewCount;
+        private int _namePreviewRevision;
 
         public BeamViewSectionViewModel(
             IBeamViewSectionGateway gateway,
@@ -50,6 +52,8 @@ namespace VToolsV4.BeamViewSection.ViewModels
             DimensionTypes = [];
             BeamParameterNames = [];
             SelectedBeams = [];
+            SectionNames = [];
+            SelectedBeams.CollectionChanged += (_, _) => InvalidateNamePreview();
             Reports = [];
             Report = new ReportLogViewModel(
                 LogManagerProvider.GetForVersion(_gateway.GetRevitVersion()),
@@ -63,6 +67,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
             GetSelectedBeamsCommand = new RelayCommand(async _ => await GetSelectedBeamsAsync(), _ => CanUseDocument());
             ClearBeamsCommand = new RelayCommand(_ => ClearBeams(), _ => !_isBusy && SelectedBeams.Count > 0);
             RunCommand = new RelayCommand(async _ => await RunAsync(), _ => CanRun());
+            PreviewNamesCommand = new RelayCommand(async _ => await PreviewNamesAsync(), _ => CanRun());
             SaveProfileCommand = new RelayCommand(_ => SaveSettings(), _ => SelectedProfile is not null);
             NewProfileCommand = new RelayCommand(_ => CreateProfile(), _ => !string.IsNullOrWhiteSpace(NewProfileName));
             DeleteProfileCommand = new RelayCommand(_ => DeleteProfile(), _ => SelectedProfile is not null && Profiles.Count > 0);
@@ -82,6 +87,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
         public ObservableCollection<NamedElementOption> DimensionTypes { get; }
         public ObservableCollection<string> BeamParameterNames { get; }
         public ObservableCollection<BeamElementItem> SelectedBeams { get; }
+        public ObservableCollection<BeamSectionNamePreview> SectionNames { get; }
         public ObservableCollection<BeamViewSectionReportItem> Reports { get; }
         public ReportLogViewModel Report { get; }
 
@@ -101,6 +107,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
                 }
 
                 _selectedProfile = value;
+                InvalidateNamePreview();
                 OnPropertyChanged();
 
                 if (_selectedProfile is not null)
@@ -114,7 +121,17 @@ namespace VToolsV4.BeamViewSection.ViewModels
 
         private void OnSelectedProfilePropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
+            InvalidateNamePreview();
             CommandManager.InvalidateRequerySuggested();
+        }
+
+        private void InvalidateNamePreview()
+        {
+            _namePreviewRevision++;
+            if (SectionNames.Count > 0)
+            {
+                SectionNames.Clear();
+            }
         }
 
         public BeamElementItem? SelectedBeam
@@ -191,6 +208,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
         public ICommand GetSelectedBeamsCommand { get; }
         public ICommand ClearBeamsCommand { get; }
         public ICommand RunCommand { get; }
+        public ICommand PreviewNamesCommand { get; }
         public ICommand SaveProfileCommand { get; }
         public ICommand NewProfileCommand { get; }
         public ICommand DeleteProfileCommand { get; }
@@ -249,7 +267,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
 
         private async Task PickBeamsAsync(object? parameter)
         {
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 try
                 {
@@ -299,6 +317,40 @@ namespace VToolsV4.BeamViewSection.ViewModels
             }
         }
 
+        private async Task PreviewNamesAsync()
+        {
+            if (SelectedProfile is null)
+            {
+                return;
+            }
+
+            InvalidateNamePreview();
+            int revision = _namePreviewRevision;
+            try
+            {
+                IsBusy = true;
+                var result = await _gateway.PreviewSectionNamesAsync(SelectedBeams.ToList(), SelectedProfile.Clone());
+                if (!result.IsSuccess)
+                {
+                    throw result.Exception ?? new InvalidOperationException(result.ErrorMessage);
+                }
+
+                if (revision == _namePreviewRevision)
+                {
+                    ReplaceCollection(SectionNames, result.Result);
+                }
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = Translate("Common_ErrorDetail", ex.Message);
+                Report.Error(StatusMessage, ex);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
         private async Task RunAsync()
         {
             if (SelectedProfile is null)
@@ -322,6 +374,7 @@ namespace VToolsV4.BeamViewSection.ViewModels
                 }
 
                 CreatedViewCount = result.Result.CreatedViews;
+                InvalidateNamePreview();
                 foreach (BeamViewSectionReportItem report in result.Result.Reports)
                 {
                     Reports.Add(report);
@@ -554,24 +607,5 @@ namespace VToolsV4.BeamViewSection.ViewModels
             }
         }
 
-        private static async Task WithHiddenWindowAsync(object? parameter, Func<Task> action)
-        {
-            if (parameter is not Window window)
-            {
-                await action();
-                return;
-            }
-
-            window.Hide();
-            try
-            {
-                await action();
-            }
-            finally
-            {
-                window.Show();
-                window.Activate();
-            }
-        }
     }
 }

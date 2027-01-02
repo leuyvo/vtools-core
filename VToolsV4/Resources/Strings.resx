@@ -3226,4 +3226,674 @@ Stack Trace:
   <data name="Rebar_ColumnsCancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Rebar_HidePngPreview" xml:space="preserve"><value>Hide PNG preview</value></data>
   <data name="Rebar_ShowPngPreview" xml:space="preserve"><value>Show PNG preview</value></data>
+  <data name="BatchTool_RevitSelection" xml:space="preserve">
+    <value>Revit selection</value>
+  </data>
+  <data name="CopyParameter_ParameterMapping" xml:space="preserve">
+    <value>Parameter mapping</value>
+  </data>
+  <data name="CopyParameter_CheckTargets" xml:space="preserve">
+    <value>Check targets</value>
+  </data>
+  <data name="CopyParameter_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopyParameter_WritableTargets" xml:space="preserve">
+    <value>Writable targets</value>
+  </data>
+  <data name="CopyParameter_CheckingTargets" xml:space="preserve">
+    <value>Checking target parameters in Revit…</value>
+  </data>
+  <data name="CopyParameter_CheckTargetsFailed" xml:space="preserve">
+    <value>Could not check the target parameters.</value>
+  </data>
+  <data name="CopyParameter_TargetsChecked" xml:space="preserve">
+    <value>Review the writable target counts before copying. Revit checks value conversion when copying.</value>
+  </data>
+  <data name="CopyParameter_NoWritableTargets" xml:space="preserve">
+    <value>No selected pair has writable targets. Review the mappings or select different elements.</value>
+  </data>
+  <data name="CopyParameter_TargetsNeedCheck" xml:space="preserve">
+    <value>Check the targets for the selected pairs before copying.</value>
+  </data>
+  <data name="Formwork_AnalysisResults" xml:space="preserve">
+    <value>Analysis results</value>
+  </data>
+  <data name="Formwork_AnalysisRequired" xml:space="preserve">
+    <value>Analysis settings changed. Analyze the selection again before saving.</value>
+  </data>
+  <data name="Formwork_NameParameter" xml:space="preserve">
+    <value>Element name parameter</value>
+  </data>
+  <data name="Formwork_NameParameterHint" xml:space="preserve">
+    <value>Choose a parameter to use as the element name in the results.</value>
+  </data>
+  <data name="Formwork_MaterialHint" xml:space="preserve">
+    <value>Choose the material used to calculate the original formwork area.</value>
+  </data>
+  <data name="Formwork_WriteDestination" xml:space="preserve">
+    <value>Save the area and its related LUV.FM.* shared parameters.</value>
+  </data>
+  <data name="BatchTool_GetSelection" xml:space="preserve">
+    <value>Get Selection</value>
+  </data>
+  <data name="BatchTool_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="CopyParameter_Scope" xml:space="preserve">
+    <value>Scope</value>
+  </data>
+  <data name="CopyParameter_Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="CopyParameter_SelectedElementCount" xml:space="preserve">
+    <value>{0} elements</value>
+  </data>
+  <data name="CopyParameter_MultipleLevels" xml:space="preserve">
+    <value>Multiple levels</value>
+  </data>
+  <data name="CopyParameter_ApplySelectedPair" xml:space="preserve">
+    <value>Apply selected pair</value>
+  </data>
+  <data name="CopyParameter_ElementCount" xml:space="preserve">
+    <value>Element Count</value>
+  </data>
+  <data name="CopyParameter_TypeHeading" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="CopyParameter_TargetParameter" xml:space="preserve">
+    <value>Target parameter</value>
+  </data>
+  <data name="Formwork_DesignTitle" xml:space="preserve">
+    <value>Calculate Formwork</value>
+  </data>
+  <data name="Formwork_AllCategories" xml:space="preserve">
+    <value>All selected categories</value>
+  </data>
+  <data name="Formwork_DefaultMaterial" xml:space="preserve">
+    <value>Use element geometry</value>
+  </data>
+  <data name="Formwork_ShowErrors" xml:space="preserve">
+    <value>View Errors</value>
+  </data>
+  <data name="Formwork_OriginalAreaHeading" xml:space="preserve">
+    <value>Original (m²)</value>
+  </data>
+  <data name="Formwork_ContactAreaHeading" xml:space="preserve">
+    <value>Contact (m²)</value>
+  </data>
+  <data name="Formwork_RemainingAreaHeading" xml:space="preserve">
+    <value>Remaining (m²)</value>
+  </data>
+  <data name="BatchTool_NoReports" xml:space="preserve">
+    <value>Run the tool to see its report.</value>
+  </data>
+  <data name="BatchTool_ShowInRevit" xml:space="preserve">
+    <value>Show in Revit</value>
+  </data>
+  <data name="GridGet_NeedTwoDirections" xml:space="preserve">
+    <value>Loaded {0} straight grids. Grid Get requires two grid directions.</value>
+  </data>
+  <data name="GridGet_GridsLoaded" xml:space="preserve">
+    <value>Loaded {0} straight grids across two directions.</value>
+  </data>
+  <data name="PropertySelection_ChooseParameter" xml:space="preserve">
+    <value>Select a parameter to load its values.</value>
+  </data>
+  <data name="PropertySelection_EmptyValues" xml:space="preserve">
+    <value>This parameter has no values in the current source.</value>
+  </data>
+  <data name="PropertySelection_LoadValues" xml:space="preserve">
+    <value>Load values</value>
+  </data>
+  <data name="PropertySelection_Matches" xml:space="preserve">
+    <value>Matching elements</value>
+  </data>
+  <data name="PropertySelection_NoParameters" xml:space="preserve">
+    <value>Refresh to load parameters from the current Revit selection or active view.</value>
+  </data>
+  <data name="PropertySelection_Parameters" xml:space="preserve">
+    <value>Parameters</value>
+  </data>
+  <data name="PropertySelection_UseValue" xml:space="preserve">
+    <value>Include</value>
+  </data>
+  <data name="PropertySelection_Values" xml:space="preserve">
+    <value>Values</value>
+  </data>
+  <data name="GridGet_EmptyElements" xml:space="preserve">
+    <value>Pick model elements or use the current selection.</value>
+  </data>
+  <data name="GridGet_MaxDistanceMm" xml:space="preserve">
+    <value>Max. distance (mm)</value>
+  </data>
+  <data name="GridGet_PickElements" xml:space="preserve">
+    <value>Pick elements</value>
+  </data>
+  <data name="GridGet_RefreshGrids" xml:space="preserve">
+    <value>Refresh grids</value>
+  </data>
+  <data name="GridGet_ReportRecovery" xml:space="preserve">
+    <value>Show the affected element in Revit. If the value could not be written, check that LUV.Grid_Location is writable on the element.</value>
+  </data>
+  <data name="GridGet_ThresholdHint" xml:space="preserve">
+    <value>Distances above this threshold are included in the location written to the element.</value>
+  </data>
+  <data name="GridGet_ThresholdMm" xml:space="preserve">
+    <value>Distance threshold (mm)</value>
+  </data>
+  <data name="GridGet_WriteLocation" xml:space="preserve">
+    <value>Write location</value>
+  </data>
+  <data name="GridGet_BeyondThreshold" xml:space="preserve">
+    <value>Above threshold</value>
+  </data>
+  <data name="OffsetWall_BaseOffsetMm" xml:space="preserve">
+    <value>Base offset (mm)</value>
+  </data>
+  <data name="OffsetWall_CurrentTopMm" xml:space="preserve">
+    <value>Current top offset (mm)</value>
+  </data>
+  <data name="OffsetWall_EmptyWalls" xml:space="preserve">
+    <value>Pick walls in the model or use the current selection.</value>
+  </data>
+  <data name="OffsetWall_RefreshLinks" xml:space="preserve">
+    <value>Refresh links</value>
+  </data>
+  <data name="OffsetWall_ReportRecovery" xml:space="preserve">
+    <value>Show the affected wall. For a missing intersection, check the structure sources and apply mode before running again.</value>
+  </data>
+  <data name="OffsetWall_SelectedLinks" xml:space="preserve">
+    <value>Selected links</value>
+  </data>
+  <data name="OffsetWall_TopAdditionMm" xml:space="preserve">
+    <value>Top offset addition (mm)</value>
+  </data>
+  <data name="OffsetWall_UpdateWalls" xml:space="preserve">
+    <value>Update walls</value>
+  </data>
+  <data name="WallFinishing_CreateWalls" xml:space="preserve">
+    <value>Create finish walls</value>
+  </data>
+  <data name="WallFinishing_CustomHeightMm" xml:space="preserve">
+    <value>Custom height (mm)</value>
+  </data>
+  <data name="WallFinishing_EmptyRooms" xml:space="preserve">
+    <value>Pick rooms in the model or use the current selection.</value>
+  </data>
+  <data name="WallFinishing_ReportRecovery" xml:space="preserve">
+    <value>Show the affected room or wall. Check which walls were already created before rerunning any rooms.</value>
+  </data>
+  <data name="WallFinishing_RoomRecovery" xml:space="preserve">
+    <value>Show the room in Revit and check its enclosing walls and room separators. To refresh the boundary status, clear the list and add the room again.</value>
+  </data>
+  <data name="WallFinishingByRoom_PickRooms" xml:space="preserve">
+    <value>Pick rooms</value>
+  </data>
+  <data name="PropertySelection_ClearFilters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="PropertySelection_Parameter" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="PropertySelection_ValueGroups" xml:space="preserve">
+    <value>Values in scope</value>
+  </data>
+  <data name="PropertySelection_ValueCount" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="PropertySelection_ShowCountPrefix" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="PropertySelection_ShowCountSuffix" xml:space="preserve">
+    <value>in Revit</value>
+  </data>
+  <data name="PropertySelection_FilterResult" xml:space="preserve">
+    <value>Selected {0} matching elements in Revit using {1} values.</value>
+  </data>
+  <data name="GridGet_ElementColumn" xml:space="preserve">
+    <value>Element</value>
+  </data>
+  <data name="OffsetWall_ApplyModeLabel" xml:space="preserve">
+    <value>Apply mode</value>
+  </data>
+  <data name="OffsetWall_SelectedWalls" xml:space="preserve">
+    <value>Selected walls</value>
+  </data>
+  <data name="WallFinishing_ConfigurePairs" xml:space="preserve">
+    <value>Add parameter pair</value>
+  </data>
+  <data name="WallFinishing_HostHeight" xml:space="preserve">
+    <value>By host</value>
+  </data>
+  <data name="WallFinishing_RoomHeight" xml:space="preserve">
+    <value>By room</value>
+  </data>
+  <data name="WallFinishing_NoParameterPairs" xml:space="preserve">
+    <value>No parameter pairs</value>
+  </data>
+  <data name="WallFinishing_RoomBoundaries" xml:space="preserve">
+    <value>Room boundaries</value>
+  </data>
+  <data name="BeamViewSection_PreviewNames" xml:space="preserve">
+    <value>Preview names</value>
+  </data>
+  <data name="BeamViewSection_NamePreviewHint" xml:space="preserve">
+    <value>Select beams and configure a direction to preview names before creating views. Revit adds a suffix when a name is already in use.</value>
+  </data>
+  <data name="BeamViewSection_NameConflict" xml:space="preserve">
+    <value>Duplicate name</value>
+  </data>
+  <data name="Rebar_KeepExistingHint" xml:space="preserve">
+    <value>Existing shapes in this view are kept.</value>
+  </data>
+  <data name="Rebar_ReplaceExistingHint" xml:space="preserve">
+    <value>Placing the same bar replaces its previous shape in this view.</value>
+  </data>
+  <data name="Rebar_OneClickHint" xml:space="preserve">
+    <value>With valid settings, Rebar Shape starts selection directly in the active view.</value>
+  </data>
+  <data name="Rebar_ShapePickBar" xml:space="preserve">
+    <value>Select a rebar to draw. Press Esc to finish.</value>
+  </data>
+  <data name="Rebar_ShapePickPoint" xml:space="preserve">
+    <value>Pick the insertion point. Press Esc to finish.</value>
+  </data>
+  <data name="Rebar_ShapePickReplacePoint" xml:space="preserve">
+    <value>Pick the insertion point to replace the previous shape for this bar in this view. Press Esc to finish.</value>
+  </data>
+  <data name="Common_HostElementId" xml:space="preserve">
+    <value>Host ID</value>
+  </data>
+  <data name="CreateTiles_StarterExists" xml:space="preserve">
+    <value>Starter tile already in model.</value>
+  </data>
+  <data name="CreateTiles_StarterStatusHint" xml:space="preserve">
+    <value>Select rooms or floors to check for starter tiles. Place and add missing tiles to the sources for batch tiling.</value>
+  </data>
+  <data name="CreateTiles_RunBatch" xml:space="preserve">
+    <value>Tile selected sources</value>
+  </data>
+  <data name="Excavation_ZoneId" xml:space="preserve">
+    <value>Zone ID</value>
+  </data>
+  <data name="Excavation_TerrainIds" xml:space="preserve">
+    <value>Terrain IDs</value>
+  </data>
+  <data name="Excavation_CutCubicMeters" xml:space="preserve">
+    <value>Cut (m³)</value>
+  </data>
+  <data name="Excavation_FillCubicMeters" xml:space="preserve">
+    <value>Fill (m³)</value>
+  </data>
+  <data name="ShadedOnPlane_PlaneElevation" xml:space="preserve">
+    <value>Elevation {0:N2} m</value>
+  </data>
+  <data name="ShadedOnPlane_RefreshView" xml:space="preserve">
+    <value>Refresh view</value>
+  </data>
+  <data name="ShadedOnPlane_ViewWarning" xml:space="preserve">
+    <value>{0} · Open a 3D view in Revit and refresh before running.</value>
+  </data>
+  <data name="ShadedOnPlane_ViewSunContext" xml:space="preserve">
+    <value>{0} · Sun altitude {1:N1}° · Azimuth {2:N1}°</value>
+  </data>
+  <data name="ShadedOnPlane_ViewChanged" xml:space="preserve">
+    <value>The active 3D view or its sun settings changed. Refresh the view before running.</value>
+  </data>
+  <data name="ShadedOnPlane_ModelChanged" xml:space="preserve">
+    <value>Open the model used when this window was opened, or reopen the tool from the current model.</value>
+  </data>
+  <data name="ShadedOnPlane_PickModel" xml:space="preserve">
+    <value>Pick model elements</value>
+  </data>
+  <data name="ModellingFormwork_WorkspaceTitle" xml:space="preserve">
+    <value>Model formwork</value>
+  </data>
+  <data name="ModellingFormwork_SourceTab" xml:space="preserve">
+    <value>Formwork sources</value>
+  </data>
+  <data name="ModellingFormwork_PickFromLink" xml:space="preserve">
+    <value>Pick from links</value>
+  </data>
+  <data name="ModellingFormwork_ClearSelection" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="ModellingFormwork_ExportReport" xml:space="preserve">
+    <value>Export report</value>
+  </data>
+  <data name="ModellingFormwork_ChooseSources" xml:space="preserve">
+    <value>Pick structural elements from the linked model.</value>
+  </data>
+  <data name="ModellingFormwork_ThicknessMm" xml:space="preserve">
+    <value>Thickness (mm)</value>
+  </data>
+  <data name="ModellingFormwork_SplitOffsetMm" xml:space="preserve">
+    <value>Column split offset (mm)</value>
+  </data>
+  <data name="ModellingFormwork_PanelDiagram" xml:space="preserve">
+    <value>Beam formwork schematic</value>
+  </data>
+  <data name="ModellingFormwork_DiagramSide" xml:space="preserve">
+    <value>Side panels</value>
+  </data>
+  <data name="ModellingFormwork_DiagramBottom" xml:space="preserve">
+    <value>Bottom panel</value>
+  </data>
+  <data name="CreateTiles_WorkspaceTitle" xml:space="preserve">
+    <value>Tile surfaces</value>
+  </data>
+  <data name="CreateTiles_PickRoomsAction" xml:space="preserve">
+    <value>Pick room or floor</value>
+  </data>
+  <data name="CreateTiles_PlaceStarterAction" xml:space="preserve">
+    <value>Place starter tiles</value>
+  </data>
+  <data name="CreateTiles_PickTilesAction" xml:space="preserve">
+    <value>Pick positioning tiles</value>
+  </data>
+  <data name="CreateTiles_StarterTile" xml:space="preserve">
+    <value>Starter tile</value>
+  </data>
+  <data name="CreateTiles_StarterTileId" xml:space="preserve">
+    <value>Starter tile ID</value>
+  </data>
+  <data name="CreateTiles_TilingDiagram" xml:space="preserve">
+    <value>Tile layout schematic</value>
+  </data>
+  <data name="CreateTiles_AppliedTiles" xml:space="preserve">
+    <value>Source tiles enabled</value>
+  </data>
+  <data name="CreateTiles_ChooseSources" xml:space="preserve">
+    <value>Pick positioning tiles or place starter tiles to add sources.</value>
+  </data>
+  <data name="CreateTiles_SourcesTab" xml:space="preserve">
+    <value>Source tiles</value>
+  </data>
+  <data name="CreateTiles_Host" xml:space="preserve">
+    <value>Host</value>
+  </data>
+  <data name="CreateTiles_Room" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="CreateTiles_JointWidth" xml:space="preserve">
+    <value>Joint width (mm)</value>
+  </data>
+  <data name="Excavation_WorkspaceTitle" xml:space="preserve">
+    <value>Cut and fill</value>
+  </data>
+  <data name="Excavation_ChooseTerrainAction" xml:space="preserve">
+    <value>Pick terrain</value>
+  </data>
+  <data name="Excavation_ChooseZonesAction" xml:space="preserve">
+    <value>Pick zones</value>
+  </data>
+  <data name="Excavation_GetSelectedZones" xml:space="preserve">
+    <value>Get selected zones</value>
+  </data>
+  <data name="Excavation_ByZone" xml:space="preserve">
+    <value>Report by zone</value>
+  </data>
+  <data name="Excavation_ChooseZones" xml:space="preserve">
+    <value>Pick terrain and zones to begin. Volumes appear after calculation.</value>
+  </data>
+  <data name="Excavation_CalculateVolumes" xml:space="preserve">
+    <value>Calculate and create</value>
+  </data>
+  <data name="Excavation_ZonePending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Excavation_ZonePartial" xml:space="preserve">
+    <value>Created with issues</value>
+  </data>
+  <data name="Excavation_ZoneIssues" xml:space="preserve">
+    <value>See report</value>
+  </data>
+  <data name="Excavation_ZoneNoOutput" xml:space="preserve">
+    <value>No volume created</value>
+  </data>
+  <data name="MassByZone_WorkspaceTitle" xml:space="preserve">
+    <value>Divide by zone</value>
+  </data>
+  <data name="MassByZone_DivideAction" xml:space="preserve">
+    <value>Divide</value>
+  </data>
+  <data name="MassByZone_ZoneColumn" xml:space="preserve">
+    <value>Mass</value>
+  </data>
+  <data name="MassByZone_LinkColumn" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="MassByZone_SourcesTab" xml:space="preserve">
+    <value>Zones and source elements</value>
+  </data>
+  <data name="MassByZone_ChooseSources" xml:space="preserve">
+    <value>Pick Mass zones and check the linked models to process.</value>
+  </data>
+  <data name="MassByZone_Selected" xml:space="preserve">
+    <value>Selected categories</value>
+  </data>
+  <data name="ShadedOnPlane_SourcesTab" xml:space="preserve">
+    <value>Shadow sources</value>
+  </data>
+  <data name="ShadedOnPlane_ProjectionPlane" xml:space="preserve">
+    <value>Projection plane</value>
+  </data>
+  <data name="ShadedOnPlane_ActiveView" xml:space="preserve">
+    <value>Active view</value>
+  </data>
+  <data name="ShadedOnPlane_SunPosition" xml:space="preserve">
+    <value>Sun position</value>
+  </data>
+  <data name="ShadedOnPlane_SunAngles" xml:space="preserve">
+    <value>Altitude {0:N1}° · Azimuth {1:N1}°</value>
+  </data>
+  <data name="ShadedOnPlane_Context" xml:space="preserve">
+    <value>Projection context</value>
+  </data>
+  <data name="ShadedOnPlane_ProjectAction" xml:space="preserve">
+    <value>Project shadows</value>
+  </data>
+  <data name="ShadedOnPlane_SourceArea" xml:space="preserve">
+    <value>Area (m²)</value>
+  </data>
+  <data name="ShadedOnPlane_TotalArea" xml:space="preserve">
+    <value>Combined area (m²)</value>
+  </data>
+  <data name="ShadedOnPlane_SourceAreaHint" xml:space="preserve">
+    <value>Individual areas appear after projection and may overlap.</value>
+  </data>
+  <data name="ShadedOnPlane_ChooseSources" xml:space="preserve">
+    <value>Pick elements in the model or a linked file to list the shadow sources.</value>
+  </data>
+  <data name="ShadedOnPlane_ClearHost" xml:space="preserve">
+    <value>Clear model elements</value>
+  </data>
+  <data name="ShadedOnPlane_ClearLinks" xml:space="preserve">
+    <value>Clear linked elements</value>
+  </data>
+  <data name="ShadedOnPlane_PickSourceModel" xml:space="preserve">
+    <value>Pick in model</value>
+  </data>
+  <data name="ShadedOnPlane_PickSourceLink" xml:space="preserve">
+    <value>Pick from links</value>
+  </data>
+  <data name="CatchChanges_ChooseBaseline" xml:space="preserve">
+    <value>Choose baseline file</value>
+  </data>
+  <data name="CatchChanges_ComparedModels" xml:space="preserve">
+    <value>Baseline: {0} ({1}) · Current model: {2} ({3})</value>
+  </data>
+  <data name="CatchChanges_EmptyReport" xml:space="preserve">
+    <value>Choose a baseline file and compare to see the changes.</value>
+  </data>
+  <data name="CatchChanges_NoChanges" xml:space="preserve">
+    <value>No changes were found in the compared elements.</value>
+  </data>
+  <data name="CatchChanges_AddedCount" xml:space="preserve">
+    <value>Added:&#160;</value>
+  </data>
+  <data name="CatchChanges_DeletedCount" xml:space="preserve">
+    <value>Deleted:&#160;</value>
+  </data>
+  <data name="CatchChanges_SizeCount" xml:space="preserve">
+    <value>Size:&#160;</value>
+  </data>
+  <data name="CatchChanges_LocationCount" xml:space="preserve">
+    <value>Location:&#160;</value>
+  </data>
+  <data name="CatchChanges_ParameterCount" xml:space="preserve">
+    <value>Parameters:&#160;</value>
+  </data>
+  <data name="CatchChanges_Before" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="CatchChanges_After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="CatchChanges_Locate" xml:space="preserve">
+    <value>Locate in Revit</value>
+  </data>
+  <data name="CatchChanges_LocateOldPosition" xml:space="preserve">
+    <value>Locate old position</value>
+  </data>
+  <data name="CatchChanges_NoSavedPosition" xml:space="preserve">
+    <value>The baseline has no saved position for this element.</value>
+  </data>
+  <data name="CatchChanges_ActivateComparedModel" xml:space="preserve">
+    <value>Activate the compared model in Revit and try again.</value>
+  </data>
+  <data name="CatchChanges_OpenModelView" xml:space="preserve">
+    <value>Open a model view and try locating the old position again.</value>
+  </data>
+  <data name="CatchChanges_ElementUnavailable" xml:space="preserve">
+    <value>Element {0} is no longer available. Compare the model again to update the report.</value>
+  </data>
+  <data name="CatchChanges_OldPositionShown" xml:space="preserve">
+    <value>Showing the old position of element {0}.</value>
+  </data>
+  <data name="CatchChanges_ElementShown" xml:space="preserve">
+    <value>Located element {0} in Revit.</value>
+  </data>
+  <data name="CatchChanges_ExportingReport" xml:space="preserve">
+    <value>Exporting the change report…</value>
+  </data>
+  <data name="ExportToExcel_TargetPath" xml:space="preserve">
+    <value>Output file</value>
+  </data>
+  <data name="ExportToExcel_FilterSchedules" xml:space="preserve">
+    <value>Filter schedules by name</value>
+  </data>
+  <data name="ExportToExcel_FilterParameters" xml:space="preserve">
+    <value>Filter parameters by name</value>
+  </data>
+  <data name="ExportToExcel_ColumnOrder" xml:space="preserve">
+    <value>Column order</value>
+  </data>
+  <data name="ExportToExcel_ScheduleCount" xml:space="preserve">
+    <value>Schedules selected:&#160;</value>
+  </data>
+  <data name="ExportToExcel_ElementCount" xml:space="preserve">
+    <value>Elements selected:&#160;</value>
+  </data>
+  <data name="ExportToExcel_ColumnCount" xml:space="preserve">
+    <value>Parameter columns:&#160;</value>
+  </data>
+  <data name="ExportToExcel_SchedulesPartial" xml:space="preserve">
+    <value>Exported {0} schedules. Could not export {1}. See the report for details.</value>
+  </data>
+  <data name="ExportToExcel_ElementsPartial" xml:space="preserve">
+    <value>Exported {0} elements. Could not find {1} in the active model.</value>
+  </data>
+  <data name="ExportToExcel_SheetWriteFailed" xml:space="preserve">
+    <value>Could not export {0} to {1}. {2}</value>
+  </data>
+  <data name="Tool1_ScoringTitle" xml:space="preserve">
+    <value>Tool 1 · Work item scoring</value>
+  </data>
+  <data name="Tool1_WorkItems" xml:space="preserve">
+    <value>One work item per line</value>
+  </data>
+  <data name="Tool1_InputSyntax" xml:space="preserve">
+    <value>Name | priority=high | risk=low | effort=2</value>
+  </data>
+  <data name="Tool1_LoadSample" xml:space="preserve">
+    <value>Fill in sample items</value>
+  </data>
+  <data name="Tool1_RunSample" xml:space="preserve">
+    <value>Run sample</value>
+  </data>
+  <data name="Tool1_WorkItem" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Tool1_Priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="Tool1_Risk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Tool1_Effort" xml:space="preserve">
+    <value>Effort</value>
+  </data>
+  <data name="Tool1_Score" xml:space="preserve">
+    <value>Score</value>
+  </data>
+  <data name="Tool1_Decision" xml:space="preserve">
+    <value>Decision</value>
+  </data>
+  <data name="Tool1_RevitInfo" xml:space="preserve">
+    <value>Model: {0} · Revit {1}</value>
+  </data>
+  <data name="LanguageSwitcher_Changed" xml:space="preserve">
+    <value>Switched to English</value>
+  </data>
+  <data name="LanguageSwitcher_SessionScope" xml:space="preserve">
+    <value>The VTools Core ribbon and windows that support language switching use English for this Revit session. Select Language again to switch to Vietnamese.</value>
+  </data>
+  <data name="BeamViewSection_CreateSections" xml:space="preserve">
+    <value>Create sections</value>
+  </data>
+  <data name="Rebar_AnnotationTypes" xml:space="preserve">
+    <value>Annotation types</value>
+  </data>
+  <data name="Rebar_ShapeIllustration" xml:space="preserve">
+    <value>Shape illustration</value>
+  </data>
+  <data name="ExportToExcel_ColumnLetter" xml:space="preserve">
+    <value>Column</value>
+  </data>
+  <data name="ExportToExcel_SampleValue" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="BatchTool_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="BatchTool_HelpMissing" xml:space="preserve">
+    <value>The guide is missing from the add-in folder. Expected file {0}</value>
+  </data>
+  <data name="BatchTool_HelpOpenFailed" xml:space="preserve">
+    <value>Could not open the guide at {0}. {1}</value>
+  </data>
+  <data name="Tool1_StitchHelp" xml:space="preserve">
+    <value>Load the sample or enter your own work items, then run the tool to review each item's score and decision.</value>
+  </data>
+  <data name="CatchChanges_CurrentModel" xml:space="preserve"><value>Current model</value></data>
+  <data name="CatchChanges_ChangeDetails" xml:space="preserve"><value>Change details</value></data>
+  <data name="Tool1_SelectTemplate" xml:space="preserve"><value>Choose a sample</value></data>
+  <data name="BatchTool_FileFormat" xml:space="preserve"><value>File format</value></data>
+  <data name="OffsetWall_References" xml:space="preserve"><value>Structural references</value></data>
+  <data name="ModellingFormwork_SplitType" xml:space="preserve"><value>Split type</value></data>
+  <data name="ModellingFormwork_Unsplit" xml:space="preserve"><value>Unsplit</value></data>
+  <data name="ModellingFormwork_FormworkSchematic" xml:space="preserve"><value>Formwork schematic</value></data>
+  <data name="MassByZone_LinkedSources" xml:space="preserve"><value>Linked elements</value></data>
+  <data name="MassByZone_SourceRelationship" xml:space="preserve"><value>Element-to-zone assignments appear in the report after division.</value></data>
+  <data name="Excavation_ReportOnly" xml:space="preserve"><value>Report only</value></data>
+  <data name="Excavation_BothVolumes" xml:space="preserve"><value>Excavation and backfill volumes</value></data>
+  <data name="Rebar_Annotation" xml:space="preserve"><value>Annotation</value></data>
+  <data name="Rebar_PlacementBars" xml:space="preserve"><value>Rebar placement</value></data>
+  <data name="Rebar_PlacementPoint" xml:space="preserve"><value>Pick insertion point</value></data>
+  <data name="BeamViewSection_InsertParameter" xml:space="preserve"><value>Insert parameter</value></data>
+  <data name="Rebar_PlacementBar" xml:space="preserve"><value>Bar</value></data>
+  <data name="Rebar_PlacementStep" xml:space="preserve"><value>Step</value></data>
+  <data name="Rebar_DistanceFactor" xml:space="preserve"><value>Dimension offset factor</value></data>
 </root>

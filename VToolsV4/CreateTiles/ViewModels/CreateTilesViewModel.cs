@@ -13,6 +13,7 @@ using System.Windows;
 using System.Windows.Input;
 using VToolsV4.Core._Class;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using VToolsV4.CreateTiles.Models;
 using VToolsV4.CreateTiles.Ports;
 using static VToolsV4.Core.LocalizationManager;
@@ -228,7 +229,7 @@ namespace VToolsV4.CreateTiles.ViewModels
 
         private async Task PickPositioningTilesAsync(object? parameter)
         {
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 await RunBusyAsync(async () =>
                 {
@@ -269,7 +270,7 @@ namespace VToolsV4.CreateTiles.ViewModels
                 return;
             }
 
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 await RunBusyAsync(async () =>
                 {
@@ -302,11 +303,13 @@ namespace VToolsV4.CreateTiles.ViewModels
                     return;
                 }
 
+                long? selectedHostId = SelectedRoomFloorItem?.ElementId;
                 RoomFloorItems.Clear();
                 foreach (RoomFloorItem item in result.Result.UpdatedItems)
                 {
                     RoomFloorItems.Add(item);
                 }
+                SelectedRoomFloorItem = RoomFloorItems.FirstOrDefault(item => item.ElementId == selectedHostId);
 
                 PlacedTileCount = result.Result.CreatedTileItems.Count;
                 int added = AddDistinctTiles(result.Result.CreatedTileItems);
@@ -565,25 +568,6 @@ namespace VToolsV4.CreateTiles.ViewModels
             }
         }
 
-        private static async Task WithHiddenWindowAsync(object? parameter, Func<Task> action)
-        {
-            if (parameter is not Window window)
-            {
-                await action();
-                return;
-            }
-
-            window.Hide();
-            try
-            {
-                await action();
-            }
-            finally
-            {
-                window.Show();
-                window.Activate();
-            }
-        }
 
         private bool CanUseDocument()
         {

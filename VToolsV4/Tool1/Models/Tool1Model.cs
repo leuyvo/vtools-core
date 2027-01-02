@@ -15,9 +15,18 @@ namespace VToolsV4.Tool1.Models
     public class BusinessRuleResult
     {
         public string Summary { get; set; } = string.Empty;
-        public List<string> Decisions { get; } = [];
+        public List<Tool1Decision> Decisions { get; } = [];
         public List<string> Warnings { get; } = [];
     }
+
+    public sealed record Tool1Decision(
+        string Name,
+        string Priority,
+        string Risk,
+        int Effort,
+        int Score,
+        string Decision
+    );
 
     /// <summary>
     /// Model for Tool 1 - Example data model
@@ -82,7 +91,7 @@ namespace VToolsV4.Tool1.Models
 
                 totalScore += score;
 
-                result.Decisions.Add(Translate("Tool1_Evaluation", name, DisplayRating(priority), priorityScore, DisplayRating(risk), riskScore, effort,
+                result.Decisions.Add(new Tool1Decision(name, DisplayRating(priority), DisplayRating(risk), effort, score,
                     Translate(requiresApproval ? "Tool1_RequiresApproval" : "Tool1_StandardProcessing")));
 
                 if (parts.Length < 3)

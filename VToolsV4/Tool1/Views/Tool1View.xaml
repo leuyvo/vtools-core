@@ -2,89 +2,138 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:core="clr-namespace:VToolsV4.Core"
-        Title="{core:Localize Tool1_Title}" 
-        Height="450" 
-        Width="600"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="{DynamicResource BackgroundBrush}"
-        TextElement.Foreground="{DynamicResource PrimaryTextBrush}"
-        FontFamily="Segoe UI">
-
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-
-        <!-- Header -->
-        <Border Grid.Row="0" Padding="16" Margin="0,0,0,8"
-                Background="{DynamicResource SurfaceBrush}"
-                CornerRadius="4"
-                Effect="{DynamicResource SoftShadow}">
-            <StackPanel>
-                <TextBlock Style="{DynamicResource HeadlineTextBlock}" 
-                          Text="{core:Localize Tool1_Header}"
-                          Foreground="{DynamicResource PrimaryBrush}"/>
-                <TextBlock Text="{core:Localize Tool1_Description}" 
-                          Style="{DynamicResource BodyTextBlock}"
-                          Opacity="0.7"
-                          Margin="0,8,0,0"/>
-            </StackPanel>
-        </Border>
-
-        <!-- Content -->
-        <Border Grid.Row="1" Padding="16" Margin="0,0,0,8"
-                Background="{DynamicResource SurfaceBrush}"
-                CornerRadius="4"
-                Effect="{DynamicResource SoftShadow}">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel>
-                    <TextBlock Text="{core:Localize Input}" 
-                              Style="{DynamicResource SubtitleTextBlock}"
-                              Margin="0,0,0,8"/>
-
-                    <TextBox Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
-                            Style="{DynamicResource OutlinedTextBox}"
-                            Margin="0,0,0,16"/>
-
-                    <Separator Margin="0,0,0,16"/>
-
-                    <TextBlock Text="{core:Localize Result}" 
-                              Style="{DynamicResource SubtitleTextBlock}"
-                              Margin="0,0,0,8"/>
-
-                    <Border BorderBrush="{DynamicResource PrimaryBrush}" 
-                           BorderThickness="1" 
-                           CornerRadius="4"
-                           Padding="12"
-                           MinHeight="100">
-                        <TextBlock Text="{Binding ResultText}" 
-                                  TextWrapping="Wrap"
-                                  Style="{DynamicResource BodyTextBlock}"/>
-                    </Border>
-                </StackPanel>
-            </ScrollViewer>
-        </Border>
-
-        <!-- Buttons -->
-        <Border Grid.Row="2" Padding="16"
-                Background="{DynamicResource SurfaceBrush}"
-                CornerRadius="4"
-                Effect="{DynamicResource SoftShadow}">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="{core:Localize Execute}" 
-                       Command="{Binding ExecuteCommand}"
-                       Style="{DynamicResource RaisedButton}"
-                       Width="100"
-                       Margin="0,0,8,0"/>
-                <Button Content="{core:Localize Close}" 
-                       Command="{Binding CloseCommand}"
-                       CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                       Style="{DynamicResource OutlinedButton}"
-                       Width="100"/>
-            </StackPanel>
-        </Border>
-    </Grid>
+        Title="{core:Localize Tool1_ScoringTitle}"
+        Style="{DynamicResource BatchToolWindow}"
+        Width="1120" Height="650" MinWidth="640" MinHeight="320"
+        MaxWidth="{Binding Width, Source={x:Static SystemParameters.WorkArea}}"
+        MaxHeight="{Binding Height, Source={x:Static SystemParameters.WorkArea}}"
+        WindowStartupLocation="CenterOwner" FocusManager.FocusedElement="{Binding ElementName=WorkItems}">
+    <Window.Resources>
+        <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
+    </Window.Resources>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            AutomationProperties.Name="{core:Localize Close}" Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="Tool1"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xEBE8;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize Tool1_ScoringTitle}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28*" MinWidth="215"/>
+                    <ColumnDefinition Width="72*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource BatchToolSettingsPane}">
+                    <DockPanel LastChildFill="True">
+                        <ComboBox DockPanel.Dock="Top" x:Name="SamplePicker" SelectedIndex="0" Margin="0,0,0,8"
+                                  AutomationProperties.Name="{core:Localize Tool1_SelectTemplate}"
+                                  SelectionChanged="SamplePicker_SelectionChanged">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox" BasedOn="{StaticResource BatchToolComboBox}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.Style>
+                            <ComboBoxItem Content="{core:Localize Tool1_SelectTemplate}"/>
+                            <ComboBoxItem Content="{core:Localize Tool1_LoadSample}"/>
+                        </ComboBox>
+                        <Label DockPanel.Dock="Top" Content="{core:Localize Tool1_WorkItems}"
+                               Target="{Binding ElementName=WorkItems}" Style="{StaticResource BatchToolFieldLabel}"/>
+                        <TextBlock DockPanel.Dock="Top" Text="{core:Localize Tool1_InputSyntax}"
+                                   Style="{StaticResource BatchToolStatus}" Margin="0,0,0,8"/>
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <ProgressBar Value="{Binding Progress, Mode=OneWay}" Height="6" Foreground="{StaticResource PrimaryBrush}" Margin="0,0,0,4"
+                                     AutomationProperties.Name="{core:Localize Progress_Title}"/>
+                            <TextBlock Text="{Binding Progress, StringFormat={}{0}%}" Style="{StaticResource BatchToolStatus}"/>
+                        </StackPanel>
+                        <TextBox x:Name="WorkItems" Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.HelpText="{core:Localize Tool1_InputSyntax}"
+                                 AcceptsReturn="True" TextWrapping="Wrap" IsReadOnly="{Binding IsBusy}"
+                                 VerticalScrollBarVisibility="Auto"
+                                 VerticalContentAlignment="Top" Style="{StaticResource BatchToolTextBox}"/>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource BatchToolDataPane}">
+                    <DockPanel LastChildFill="True">
+                        <TextBlock DockPanel.Dock="Top" Text="{core:Localize Result}" Style="{StaticResource BatchToolSectionTitle}" Margin="0,0,0,4"/>
+                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding RevitInfo}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                    <Setter Property="Margin" Value="0,0,0,8"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding RevitInfo}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding SelectedItem.Decision, ElementName=DecisionGrid}"
+                                   Style="{StaticResource BatchToolStatus}" FontWeight="SemiBold" Margin="0,8,0,0"/>
+                        <ListBox x:Name="Warnings" DockPanel.Dock="Bottom" ItemsSource="{Binding Warnings}"
+                                 AutomationProperties.Name="{core:Localize Tool1_Warnings}" MaxHeight="85">
+                            <ListBox.Style>
+                                <Style TargetType="ListBox">
+                                    <Setter Property="Margin" Value="0,8,0,0"/>
+                                    <Setter Property="FocusVisualStyle" Value="{StaticResource BatchToolKeyboardFocus}"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="HasItems" Value="False">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ListBox.Style>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <DataGrid x:Name="DecisionGrid" ItemsSource="{Binding Decisions}" SelectedIndex="0" Style="{StaticResource BatchToolScrollableGrid}"
+                                  IsReadOnly="True" SelectionMode="Single" AutomationProperties.Name="{core:Localize Result}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="{core:Localize Tool1_WorkItem}" Binding="{Binding Name}" Width="*" MinWidth="85"
+                                                    ElementStyle="{StaticResource BatchToolCellText}"/>
+                                <DataGridTextColumn Header="{core:Localize Tool1_Priority}" Binding="{Binding Priority}" Width="80" MinWidth="80"
+                                                    ElementStyle="{StaticResource BatchToolCellText}"/>
+                                <DataGridTextColumn Header="{core:Localize Tool1_Risk}" Binding="{Binding Risk}" Width="75" MinWidth="75"
+                                                    ElementStyle="{StaticResource BatchToolCellText}"/>
+                                <DataGridTextColumn Header="{core:Localize Tool1_Effort}" Binding="{Binding Effort}" Width="90" MinWidth="90"
+                                                    ElementStyle="{StaticResource BatchToolNumber}"/>
+                                <DataGridTextColumn Header="{core:Localize Tool1_Score}" Binding="{Binding Score}" Width="65" MinWidth="65"
+                                                    ElementStyle="{StaticResource BatchToolNumber}"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+            </Grid>
+            <Border Grid.Row="2" Style="{StaticResource BatchToolFooter}">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="{core:Localize Tool1_RunSample}" Command="{Binding ExecuteCommand}"
+                            Style="{StaticResource BatchToolPrimaryButton}"/>
+                    <Button DockPanel.Dock="Right" Content="{core:Localize Close}" Command="{Binding CloseCommand}"
+                            CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            IsCancel="True" Style="{StaticResource BatchToolButton}" Margin="8,0"/>
+                    <Button DockPanel.Dock="Right" Content="{core:Localize Cancel}" Command="{Binding CancelCommand}"
+                            Style="{StaticResource BatchToolButton}"
+                            Visibility="{Binding IsBusy, Converter={StaticResource BatchToolVisibility}}"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource BatchToolStatus}" MaxHeight="66" ToolTip="{Binding Status}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Border>
 </Window>

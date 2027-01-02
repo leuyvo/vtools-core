@@ -48,6 +48,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
         ];
 
         private readonly IRevitContext _context;
+        private Document? _document;
 
         public RevitShadedOnPlaneGateway(IRevitContext context)
         {
@@ -74,6 +75,13 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                     return ExecutorResult<ShadedOnPlaneStartupData>.Failure(Translate("Common_NoActiveDocument"));
                 }
 
+                if (_document is not null && !_document.Equals(doc))
+                {
+                    return ExecutorResult<ShadedOnPlaneStartupData>.Failure(Translate("ShadedOnPlane_ModelChanged"));
+                }
+
+                _document = doc;
+
                 try
                 {
                     List<Level> revitLevels = new FilteredElementCollector(doc)
@@ -86,15 +94,19 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                         .Select(x => new NamedElementOption
                         {
                             ElementId = x.Id.ToLong(),
-                            Name = x.Name
+                            Name = x.Name,
+                            ElevationMeters = UnitUtils.ConvertFromInternalUnits(x.ProjectElevation, UnitTypeId.Meters)
                         })
                         .ToList();
 
-                    long defaultLevelId = FindDefaultLevelId(doc.ActiveView, revitLevels);
+                    View activeView = doc.ActiveView;
+                    long defaultLevelId = FindDefaultLevelId(activeView, revitLevels);
                     return ExecutorResult<ShadedOnPlaneStartupData>.Success(new ShadedOnPlaneStartupData
                     {
                         Levels = levels,
-                        DefaultLevelId = defaultLevelId
+                        DefaultLevelId = defaultLevelId,
+                        ViewName = activeView.Name,
+                        SunContext = activeView is View3D view3D ? ReadSunContext(view3D) : null
                     });
                 }
                 catch (Exception ex)
@@ -113,6 +125,11 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                 if (uidoc is null || doc is null)
                 {
                     return ExecutorResult<IReadOnlyList<ShadedOnPlaneElementItem>>.Failure(Translate("Common_NoActiveDocument"));
+                }
+
+                if (_document?.Equals(doc) != true)
+                {
+                    return ExecutorResult<IReadOnlyList<ShadedOnPlaneElementItem>>.Failure(Translate("ShadedOnPlane_ModelChanged"));
                 }
 
                 try
@@ -156,6 +173,11 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                     return ExecutorResult<IReadOnlyList<ShadedOnPlaneElementItem>>.Failure(Translate("Common_NoActiveDocument"));
                 }
 
+                if (_document?.Equals(doc) != true)
+                {
+                    return ExecutorResult<IReadOnlyList<ShadedOnPlaneElementItem>>.Failure(Translate("ShadedOnPlane_ModelChanged"));
+                }
+
                 try
                 {
                     IList<Reference> references = uidoc.Selection.PickObjects(
@@ -197,6 +219,11 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                     return ExecutorResult<IReadOnlyList<ShadedOnPlaneElementItem>>.Failure(Translate("Common_NoActiveDocument"));
                 }
 
+                if (_document?.Equals(doc) != true)
+                {
+                    return ExecutorResult<IReadOnlyList<ShadedOnPlaneElementItem>>.Failure(Translate("ShadedOnPlane_ModelChanged"));
+                }
+
                 try
                 {
                     List<ShadedOnPlaneElementItem> items = [];
@@ -221,7 +248,8 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
         public Task<ExecutorResult<ShadedOnPlaneRunResult>> GenerateAsync(
             IReadOnlyList<ShadedOnPlaneElementItem> modelElements,
             IReadOnlyList<ShadedOnPlaneElementItem> linkedElements,
-            long levelId)
+            long levelId,
+            ShadedOnPlaneSunContext sunContext)
         {
             return _context.Executor.RunAsync(app =>
             {
@@ -232,9 +260,19 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                     return ExecutorResult<ShadedOnPlaneRunResult>.Failure(Translate("Common_NoActiveDocument"));
                 }
 
+                if (_document?.Equals(doc) != true)
+                {
+                    return ExecutorResult<ShadedOnPlaneRunResult>.Failure(Translate("ShadedOnPlane_ModelChanged"));
+                }
+
                 if (doc.ActiveView is not View3D activeView)
                 {
                     return ExecutorResult<ShadedOnPlaneRunResult>.Failure(Translate("ShadedOnPlane_Only3D"));
+                }
+
+                if (ReadSunContext(activeView) != sunContext)
+                {
+                    return ExecutorResult<ShadedOnPlaneRunResult>.Failure(Translate("ShadedOnPlane_ViewChanged"));
                 }
 
                 if (doc.GetElement(RevitElementId.Create(levelId)) is not Level level)
@@ -274,9 +312,10 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                     Plane groundPlane = Plane.CreateByNormalAndOrigin(
                         XYZ.BasisZ,
                         new XYZ(0, 0, levelElevation));
-                    XYZ sunDirection = GetSunDirection(activeView);
+                    XYZ sunDirection = GetSunDirection(activeView, sunContext);
 
                     Solid? joinedShadingSolid = null;
+                    Dictionary<string, double> sourceAreas = [];
                     int processedElements = 0;
                     int geometryWarnings = 0;
 
@@ -290,7 +329,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                         }
 
                         Element? element = doc.GetElement(RevitElementId.Create(item.ElementId));
-                        ProcessElement(
+                        double? area = ProcessElement(
                             element,
                             Transform.Identity,
                             groundPlane,
@@ -299,6 +338,8 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                             reports,
                             ref geometryWarnings,
                             item.DisplayElementId);
+                        if (area.HasValue)
+                            sourceAreas[item.Key] = _context.ConvertSquareFeetToSquareMeters(area.Value);
                         UpdateProgress(progressViewModel, processedElements, totalElements, reports.Count, Translate("ShadedOnPlane_AnalyzingModel"));
                     }
 
@@ -314,7 +355,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                         RevitLinkInstance? linkInstance = doc.GetElement(RevitElementId.Create(item.LinkInstanceId)) as RevitLinkInstance;
                         Document? linkDocument = linkInstance?.GetLinkDocument();
                         Element? linkedElement = linkDocument?.GetElement(RevitElementId.Create(item.LinkedElementId));
-                        ProcessElement(
+                        double? area = ProcessElement(
                             linkedElement,
                             linkInstance?.GetTotalTransform() ?? Transform.Identity,
                             groundPlane,
@@ -323,6 +364,8 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                             reports,
                             ref geometryWarnings,
                             item.DisplayElementId);
+                        if (area.HasValue)
+                            sourceAreas[item.Key] = _context.ConvertSquareFeetToSquareMeters(area.Value);
                         UpdateProgress(progressViewModel, processedElements, totalElements, reports.Count, Translate("ShadedOnPlane_AnalyzingLinks"));
                     }
 
@@ -386,6 +429,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                         GeometryWarnings = geometryWarnings,
                         ShadingAreaInternal = shadingArea,
                         ShadingAreaSquareMeters = _context.ConvertSquareFeetToSquareMeters(shadingArea),
+                        SourceAreas = sourceAreas,
                         Reports = reports,
                         StatusMessage = Translate("ShadedOnPlane_Result", levelName)
                     });
@@ -419,7 +463,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
             {
                 UIDocument? uidoc = app.ActiveUIDocument;
                 Document? doc = uidoc?.Document;
-                if (uidoc is null || doc is null)
+                if (uidoc is null || doc is null || _document?.Equals(doc) != true)
                 {
                     return;
                 }
@@ -467,7 +511,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
             return definition;
         }
 
-        private static void ProcessElement(
+        private static double? ProcessElement(
             Element? element,
             Transform transform,
             Plane groundPlane,
@@ -480,14 +524,14 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
             if (element is null || !IsAllowedElement(element))
             {
                 reports.Add(Fail(2, reportElementId, "Unknown", Translate("ShadedOnPlane_ElementMissing")));
-                return;
+                return null;
             }
 
             Solid? elementSolid = GetElementSolid(element);
             if (elementSolid is null)
             {
                 reports.Add(Fail(5, reportElementId, CategoryName(element), Translate("ShadedOnPlane_NoSolid")));
-                return;
+                return null;
             }
 
             if (!transform.IsIdentity)
@@ -496,7 +540,7 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
                 if (elementSolid is null)
                 {
                     reports.Add(Fail(6, reportElementId, CategoryName(element), Translate("ShadedOnPlane_TransformFailed")));
-                    return;
+                    return null;
                 }
             }
 
@@ -511,17 +555,18 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
             if (shadingSolid is null)
             {
                 reports.Add(Fail(7, reportElementId, CategoryName(element), Translate("ShadedOnPlane_CalculationFailed")));
-                return;
+                return null;
             }
 
             Solid? joined = ShadedOnPlaneGeometry.JoinSolids(joinedShadingSolid, shadingSolid);
             if (joined is null)
             {
                 reports.Add(Fail(8, reportElementId, CategoryName(element), Translate("ShadedOnPlane_SolidJoinFailed")));
-                return;
+                return null;
             }
 
             joinedShadingSolid = joined;
+            return ShadedOnPlaneGeometry.CalculateTopFaceArea(shadingSolid);
         }
 
         private static Solid? GetElementSolid(Element element)
@@ -549,17 +594,21 @@ namespace VToolsV4.ShadedOnPlane.Infrastructure
             return result;
         }
 
-        private static XYZ GetSunDirection(View view)
+        private static ShadedOnPlaneSunContext ReadSunContext(View3D view)
         {
             SunAndShadowSettings sunSettings = view.SunAndShadowSettings;
+            double frame = sunSettings.ActiveFrame;
+            return new ShadedOnPlaneSunContext(view.UniqueId, sunSettings.GetFrameAltitude(frame), sunSettings.GetFrameAzimuth(frame));
+        }
+
+        private static XYZ GetSunDirection(View view, ShadedOnPlaneSunContext sunContext)
+        {
             XYZ initialDirection = XYZ.BasisY;
 
-            double altitude = sunSettings.GetFrameAltitude(sunSettings.ActiveFrame);
-            Transform altitudeRotation = Transform.CreateRotation(XYZ.BasisX, altitude);
+            Transform altitudeRotation = Transform.CreateRotation(XYZ.BasisX, sunContext.Altitude);
             XYZ altitudeDirection = altitudeRotation.OfVector(initialDirection);
 
-            double azimuth = sunSettings.GetFrameAzimuth(sunSettings.ActiveFrame);
-            double actualAzimuth = 2 * Math.PI - azimuth;
+            double actualAzimuth = 2 * Math.PI - sunContext.Azimuth;
             Transform azimuthRotation = Transform.CreateRotation(XYZ.BasisZ, actualAzimuth);
             XYZ sunDirection = azimuthRotation.OfVector(altitudeDirection);
 

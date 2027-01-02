@@ -1,6 +1,6 @@
 // Project: vtools-core
 // Component: Property Selection
-// Purpose: Binds the selection window and requests parameter values as tree items expand.
+// Purpose: Binds the selection window and requests values when a parameter is selected.
 // Original author: Lê Uy Võ
 // Website: https://leuyvo.com
 
@@ -32,9 +32,9 @@ namespace VToolsV4.PropertySelection.Views
             await viewModel.InitializeAsync();
         }
 
-        private async void ParametersTreeViewItem_Expanded(object sender, RoutedEventArgs e)
+        private async void ParameterPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (e.OriginalSource is TreeViewItem { DataContext: PropertySelectionParameter parameter })
+            if (e.AddedItems.Count > 0 && e.AddedItems[0] is PropertySelectionParameter parameter)
             {
                 await viewModel.LoadValuesAsync(parameter);
             }

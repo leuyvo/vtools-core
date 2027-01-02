@@ -10,6 +10,7 @@ namespace VToolsV4.ShadedOnPlane.Models
     {
         public long ElementId { get; set; }
         public string Name { get; set; } = string.Empty;
+        public double ElevationMeters { get; init; }
 
         public override string ToString() => Name;
     }

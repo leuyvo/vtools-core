@@ -5,13 +5,14 @@
 // Website: https://leuyvo.com
 
 #if DEBUG
-using System.Text;
+using System;
+using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using VToolsV4.Core;
 using VToolsV4.Core.ViewModels;
-using VToolsV4.Core.Views;
 using VToolsV4.Tool1.Models;
 using VToolsV4.Tool1.Services;
 using VToolsV4.Tool1.UseCases;
@@ -19,98 +20,120 @@ using static VToolsV4.Core.LocalizationManager;
 
 namespace VToolsV4.Tool1.ViewModels
 {
-    /// <summary>
-    /// ViewModel for Tool 1
-    /// </summary>
     public class Tool1ViewModel : ViewModelBase
     {
-        private readonly Tool1Model _model;
-        private readonly ITool1Service _service;
-        private readonly ProcessBusinessLogicUseCase _processUseCase;
-        private string _inputText;
-        private string _resultText;
-        private readonly IRevitContext _revitContext;
-
-        // Progress step delay for demonstration purposes
         private const int ProgressStepDelayMs = 500;
+        private readonly ProcessBusinessLogicUseCase _processUseCase;
+        private readonly IRevitContext _revitContext;
+        private CancellationTokenSource? _run;
+        private string _inputText = string.Empty;
+        private string _status = Translate("Tool1_ResultsPlaceholder");
+        private string _revitInfo = string.Empty;
+        private int _progress;
+        private bool _isBusy;
+        private IReadOnlyList<Tool1Decision> _decisions = [];
+        private IReadOnlyList<string> _warnings = [];
 
         public Tool1ViewModel(IRevitContext revitContext)
-            : this(revitContext, new Tool1Model(), null!, null!)
+            : this(revitContext, new Tool1Model(), null, null)
         {
         }
 
-        public Tool1ViewModel(IRevitContext revitContext, Tool1Model model, ITool1Service service, ProcessBusinessLogicUseCase processUseCase)
+        public Tool1ViewModel(IRevitContext revitContext, Tool1Model model, ITool1Service? service, ProcessBusinessLogicUseCase? processUseCase)
         {
             _revitContext = revitContext;
-            _model = model;
-            _service = service ?? new Tool1Service(_model);
-            _processUseCase = processUseCase ?? new ProcessBusinessLogicUseCase(_service);
-            _inputText = "";
-            _resultText = LocalizationManager.Instance.GetString("Tool1_ResultsPlaceholder");
+            _processUseCase = processUseCase ?? new ProcessBusinessLogicUseCase(service ?? new Tool1Service(model));
 
-            // Initialize commands
-            ExecuteCommand = new RelayCommand(OnExecute, CanExecute);
-            CloseCommand = new RelayCommand(OnClose);
+            ExecuteCommand = new RelayCommand(async _ => await ExecuteAsync(),
+                _ => !IsBusy && !string.IsNullOrWhiteSpace(InputText));
+            LoadSampleCommand = new RelayCommand(_ => InputText =
+                "Item A | priority=high | risk=high | effort=2" + Environment.NewLine +
+                "Item B | priority=low | risk=low | effort=1", _ => !IsBusy);
+            CancelCommand = new RelayCommand(_ => CancelRun(), _ => _run?.IsCancellationRequested == false);
+            CloseCommand = new RelayCommand(parameter => (parameter as Window)?.Close());
         }
 
         public string InputText
         {
             get => _inputText;
-            set => SetProperty(ref _inputText, value);
+            set
+            {
+                if (SetProperty(ref _inputText, value))
+                {
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }
         }
 
-        public string ResultText
+        public string Status
         {
-            get => _resultText;
-            set => SetProperty(ref _resultText, value);
+            get => _status;
+            private set => SetProperty(ref _status, value);
+        }
+
+        public string RevitInfo
+        {
+            get => _revitInfo;
+            private set => SetProperty(ref _revitInfo, value);
+        }
+
+        public int Progress
+        {
+            get => _progress;
+            private set => SetProperty(ref _progress, value);
+        }
+
+        public bool IsBusy
+        {
+            get => _isBusy;
+            private set
+            {
+                if (SetProperty(ref _isBusy, value))
+                {
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }
+        }
+
+        public IReadOnlyList<Tool1Decision> Decisions
+        {
+            get => _decisions;
+            private set => SetProperty(ref _decisions, value);
+        }
+
+        public IReadOnlyList<string> Warnings
+        {
+            get => _warnings;
+            private set => SetProperty(ref _warnings, value);
         }
 
         public ICommand ExecuteCommand { get; }
+        public ICommand LoadSampleCommand { get; }
+        public ICommand CancelCommand { get; }
         public ICommand CloseCommand { get; }
 
-        private bool CanExecute(object? parameter)
+        public void CancelRun()
         {
-            return !string.IsNullOrWhiteSpace(InputText);
+            _run?.Cancel();
+            CommandManager.InvalidateRequerySuggested();
         }
 
-        private async void OnExecute(object? parameter)
+        private async Task ExecuteAsync()
         {
-            // Create and show progress dialog
-            var progressViewModel = new ProgressViewModel
-            {
-                Title = LocalizationManager.Instance.GetString("Progress_Title"),
-                Message = LocalizationManager.Instance.GetString("Tool1_Description"),
-                CanCancel = true,
-                IsIndeterminate = false
-            };
-
-            var progressView = new ProgressView(progressViewModel);
-            progressView.Show();
+            using var run = new CancellationTokenSource();
+            _run = run;
+            IsBusy = true;
+            Decisions = [];
+            Warnings = [];
+            RevitInfo = string.Empty;
+            string input = InputText;
 
             try
             {
-                // Step 1: Process business logic
-                progressViewModel.UpdateProgress(25, LocalizationManager.Instance.GetString("Tool1_BusinessLogicScenario"));
-                await Task.Delay(ProgressStepDelayMs); // Simulate some work
+                await ShowStepAsync(25, "Tool1_BusinessLogicScenario", run.Token);
+                BusinessRuleResult evaluation = _processUseCase.Execute(input);
 
-                var evaluation = _processUseCase.Execute(InputText);
-
-                if (progressViewModel.IsCancelled)
-                {
-                    ResultText = LocalizationManager.Instance.GetString("Progress_Cancelling");
-                    return;
-                }
-
-                // Step 2: Get Revit context
-                progressViewModel.UpdateProgress(50, LocalizationManager.Instance.GetString("Tool1_Progress_GettingRevitInfo"));
-                await Task.Delay(ProgressStepDelayMs); // Simulate some work
-
-                if (progressViewModel.IsCancelled)
-                {
-                    ResultText = LocalizationManager.Instance.GetString("Progress_Cancelling");
-                    return;
-                }
-
+                await ShowStepAsync(50, "Tool1_Progress_GettingRevitInfo", run.Token);
                 var (documentName, revitVersion) = await _revitContext.Executor.RunAsync(app =>
                 {
                     var document = app.ActiveUIDocument?.Document;
@@ -121,81 +144,37 @@ namespace VToolsV4.Tool1.ViewModels
                         : string.Empty;
                     return (title, adapter.RevitVersion);
                 });
+                run.Token.ThrowIfCancellationRequested();
 
-                if (progressViewModel.IsCancelled)
-                {
-                    ResultText = LocalizationManager.Instance.GetString("Progress_Cancelling");
-                    return;
-                }
-
-                // Step 3: Process with adapter (on UI thread)
-                progressViewModel.UpdateProgress(75, LocalizationManager.Instance.GetString("Tool1_Progress_ProcessingAdapter"));
-                await Task.Delay(ProgressStepDelayMs); // Simulate some work
-
-                if (progressViewModel.IsCancelled)
-                {
-                    ResultText = LocalizationManager.Instance.GetString("Progress_Cancelling");
-                    return;
-                }
-
-                ResultText = BuildResultText(documentName, revitVersion, evaluation);
-
-                // Step 4: Complete
-                progressViewModel.UpdateProgress(100, LocalizationManager.Instance.GetString("Tool1_Progress_Complete"));
-                await Task.Delay(ProgressStepDelayMs); // Show completion briefly
+                await ShowStepAsync(75, "Tool1_Progress_ProcessingAdapter", run.Token);
+                RevitInfo = string.IsNullOrWhiteSpace(documentName)
+                    ? Translate("Tool1_RevitVersionDetail", revitVersion)
+                    : Translate("Tool1_RevitInfo", documentName, revitVersion);
+                Decisions = evaluation.Decisions;
+                Warnings = evaluation.Warnings;
+                Progress = 100;
+                Status = evaluation.Summary;
             }
-            catch (System.Exception ex)
+            catch (OperationCanceledException) when (run.IsCancellationRequested)
             {
-                ResultText = $"{LocalizationManager.Instance.GetString("Error")}: {ex.Message}";
+                Status = Translate("Common_CanceledByUser");
+            }
+            catch (Exception ex)
+            {
+                Status = Translate("Common_ErrorDetail", ex.Message);
             }
             finally
             {
-                progressView.Close();
+                _run = null;
+                IsBusy = false;
             }
         }
 
-        private void OnClose(object? parameter)
+        private Task ShowStepAsync(int progress, string statusKey, CancellationToken cancellationToken)
         {
-            if (parameter is Window window)
-            {
-                window.Close();
-            }
-        }
-
-        private string BuildResultText(string documentName, string revitVersion, BusinessRuleResult evaluation)
-        {
-            var loc = LocalizationManager.Instance;
-            var builder = new StringBuilder();
-            builder.AppendLine(loc.GetString("Tool1_BusinessLogicScenario"));
-
-            if (!string.IsNullOrWhiteSpace(documentName))
-            {
-                builder.AppendLine(Translate("Tool1_DocumentDetail", documentName));
-            }
-            
-            builder.AppendLine(Translate("Tool1_RevitVersionDetail", revitVersion));
-
-            builder.AppendLine(evaluation.Summary);
-
-            if (evaluation.Decisions.Count > 0)
-            {
-                builder.AppendLine(loc.GetString("Tool1_DecisionDetails"));
-                foreach (var decision in evaluation.Decisions)
-                {
-                    builder.AppendLine($"- {decision}");
-                }
-            }
-
-            if (evaluation.Warnings.Count > 0)
-            {
-                builder.AppendLine(loc.GetString("Tool1_Warnings"));
-                foreach (var warning in evaluation.Warnings)
-                {
-                    builder.AppendLine($"- {warning}");
-                }
-            }
-
-            return builder.ToString();
+            Progress = progress;
+            Status = Translate(statusKey);
+            return Task.Delay(ProgressStepDelayMs, cancellationToken);
         }
     }
 }

@@ -8,7 +8,7 @@ Trong tab **VTools Core**, mở **Formwork → Calculate Formwork**. Với giao 
 
 ## Cách dùng
 
-Dùng các phần tử đang được chọn, chọn nhóm đối tượng (Category) và bộ lọc phù hợp, rồi bấm **Analyze Selection**. Xem kết quả từng cấu kiện trước khi bấm **Save To Parameters**. Hai nút này có nhãn tương ứng là **Phân tích lựa chọn** và **Lưu Vào Parameter** trong giao diện tiếng Việt.
+Bấm **Lấy lựa chọn** để lấy cấu kiện từ Revit. Chọn **Danh mục** và **Vật liệu** nếu cần, rồi bấm **Phân tích lựa chọn**. Kiểm tra ba cột diện tích trước khi bấm **Lưu vào tham số**. Mở **Báo cáo** để xem nhật ký hoặc chọn tham số tên cấu kiện. Khi bổ sung cấu kiện hoặc đổi thiết lập phân tích, hãy phân tích lại trước khi lưu.
 
 ## Kết quả
 

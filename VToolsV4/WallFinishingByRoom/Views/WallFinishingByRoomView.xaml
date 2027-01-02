@@ -2,449 +2,319 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:core="clr-namespace:VToolsV4.Core"
-        Title="{core:Localize WallFinishingByRoom_Title}"
-        Topmost="True"
-        Height="720"
-        Width="1040"
-        MinHeight="640"
-        MinWidth="920"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="{DynamicResource BackgroundBrush}">
+        Title="{core:Localize WallFinishingByRoom_Title}" Style="{DynamicResource BatchToolWindow}" Topmost="True"
+        Width="1120" Height="650" MinWidth="640" MinHeight="320"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize">
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+                <ResourceDictionary Source="/VToolsCore;component/Resources/BatchToolStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
-            <Style x:Key="MetricLabelText" TargetType="TextBlock">
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
-            </Style>
-
-            <Style x:Key="MetricValueText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="22"/>
-                <Setter Property="FontWeight" Value="Bold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
-                <Setter Property="Margin" Value="0,4,0,0"/>
-            </Style>
-
-            <Style x:Key="SectionTitleText" TargetType="TextBlock">
-                <Setter Property="FontSize" Value="14"/>
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="VerticalAlignment" Value="Center"/>
-            </Style>
-
-            <Style x:Key="FieldLabelText" TargetType="TextBlock">
-                <Setter Property="FontWeight" Value="SemiBold"/>
-                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
-                <Setter Property="Margin" Value="0,0,0,4"/>
-            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
-    <Grid Margin="16">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Border Style="{StaticResource BatchToolFrame}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,8">
-            <Grid>
+            <Border Style="{StaticResource BatchToolHeader}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="×" AutomationProperties.Name="{core:Localize Close}"
+                            Command="{Binding CloseCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                            Style="{StaticResource BatchToolCloseButton}"/>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource BatchToolHelpButton}" Tag="WallFinishingByRoom"/>
+                    <TextBlock DockPanel.Dock="Left" Text="&#xE80F;" Style="{StaticResource BatchToolTitleIcon}"/>
+                    <TextBlock Text="{core:Localize WallFinishingByRoom_Title}" Style="{StaticResource BatchToolTitle}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource BatchToolToolbar}">
+                <WrapPanel Style="{StaticResource BatchToolIdlePanel}">
+                    <Button Content="{core:Localize WallFinishingByRoom_PickRooms}" Command="{Binding PickRoomsCommand}" Style="{StaticResource BatchToolButton}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,8,0"/>
+                    <Button Content="{core:Localize BatchTool_GetSelection}" Command="{Binding GetSelectedRoomsCommand}" Margin="0,0,8,0" Style="{StaticResource BatchToolButton}"/>
+                    <Button Content="{core:Localize WallFinishing_ConfigurePairs}" Click="OpenParameterPairs_Click"
+                            Style="{StaticResource BatchToolButton}" Margin="0,0,8,0"/>
+                    <Button Content="{core:Localize Clear}" Command="{Binding ClearRoomsCommand}" Style="{StaticResource BatchToolButton}"/>
+                </WrapPanel>
+            </Border>
+
+            <Grid Grid.Row="2" Style="{StaticResource BatchToolIdlePanel}">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="28*" MinWidth="228"/>
+                    <ColumnDefinition Width="72*"/>
                 </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource BatchToolSettingsPane}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="{core:Localize BatchTool_Settings}" Style="{StaticResource BatchToolSectionTitle}"/>
+                            <Label Content="{core:Localize WallFinishingByRoom_ArchitecturalType}" Style="{StaticResource BatchToolFieldLabel}"
+                                   Target="{Binding ElementName=ArchitecturalTypeInput}"/>
+                            <ComboBox x:Name="ArchitecturalTypeInput" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding WallTypes}"
+                                      SelectedItem="{Binding SelectedArchitecturalWallType}" DisplayMemberPath="Name" Margin="0,0,0,12"
+                                      ToolTip="{Binding SelectedArchitecturalWallType.WidthDisplay}"/>
 
-                <TextBlock Grid.Column="0"
-                           Style="{StaticResource WindowHeaderText}"
-                           Text="{core:Localize WallFinishingByRoom_Title}"
-                           Foreground="{StaticResource PrimaryBrush}"/>
+                            <Label Content="{core:Localize WallFinishingByRoom_StructuralType}" Style="{StaticResource BatchToolFieldLabel}"
+                                   Target="{Binding ElementName=StructuralTypeInput}"/>
+                            <ComboBox x:Name="StructuralTypeInput" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding WallTypes}"
+                                      SelectedItem="{Binding SelectedStructuralWallType}" DisplayMemberPath="Name" Margin="0,0,0,12"
+                                      ToolTip="{Binding SelectedStructuralWallType.WidthDisplay}"/>
 
-                <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize WallFinishingByRoom_Rooms}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding RoomCount}"/>
-                </StackPanel>
+                            <Label Content="{core:Localize WallFinishingByRoom_Height}" Style="{StaticResource BatchToolFieldLabel}"/>
+                            <WrapPanel Margin="0,0,0,8">
+                                <RadioButton Content="{core:Localize WallFinishing_HostHeight}" GroupName="HeightMode" Margin="0,0,8,4"
+                                             Style="{StaticResource BatchToolSegment}"
+                                             IsChecked="{Binding HeightModeHost, Mode=TwoWay}"/>
+                                <RadioButton Content="{core:Localize WallFinishing_RoomHeight}" GroupName="HeightMode" Margin="0,0,8,4"
+                                             Style="{StaticResource BatchToolSegment}"
+                                             IsChecked="{Binding HeightModeRoom, Mode=TwoWay}"/>
+                                <RadioButton Content="{core:Localize WallFinishingByRoom_Custom}" GroupName="HeightMode" Margin="0,0,0,4"
+                                             Style="{StaticResource BatchToolSegment}"
+                                             IsChecked="{Binding HeightModeCustom, Mode=TwoWay}"/>
+                            </WrapPanel>
+                            <StackPanel Visibility="{Binding IsCustomHeightEnabled, Converter={StaticResource BatchToolVisibility}}" Margin="0,0,0,12">
+                                <Label Content="{core:Localize WallFinishing_CustomHeightMm}" Style="{StaticResource BatchToolFieldLabel}"
+                                       Target="{Binding ElementName=CustomHeightInput}"/>
+                                <TextBox x:Name="CustomHeightInput" Style="{StaticResource BatchToolTextBox}" HorizontalContentAlignment="Right"
+                                         Text="{Binding CustomHeightMillimeters, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/>
+                            </StackPanel>
 
-                <StackPanel Grid.Column="2" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_Processed}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding ProcessedRoomCount}"/>
-                </StackPanel>
+                            <Label Content="{core:Localize WallFinishingByRoom_CopyParameterValues}" Style="{StaticResource BatchToolFieldLabel}"/>
+                            <Border Style="{StaticResource BatchToolField}" Margin="0,0,0,12">
+                                <Grid>
+                                    <ItemsControl x:Name="PairSummary" ItemsSource="{Binding ParameterPairs}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <Run Text="{Binding RoomParameter.Name, Mode=OneWay}"/><Run Text=" → "/><Run Text="{Binding WallParameter.Name, Mode=OneWay}"/>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <TextBlock Text="{core:Localize WallFinishing_NoParameterPairs}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BatchToolStatus}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=PairSummary}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
 
-                <StackPanel Grid.Column="3" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_Created}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding CreatedWallCount}"/>
-                </StackPanel>
-
-                <StackPanel Grid.Column="4" Margin="24,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Style="{StaticResource MetricLabelText}" Text="{core:Localize Common_Issues}"/>
-                    <TextBlock Style="{StaticResource MetricValueText}" Text="{Binding IssueCount}"/>
-                </StackPanel>
+                            <CheckBox Style="{StaticResource BatchToolCheckBox}" IsChecked="{Binding JoinToHost}" Margin="0,0,0,8">
+                                <TextBlock Text="{core:Localize WallFinishingByRoom_JoinToHost}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox Style="{StaticResource BatchToolCheckBox}" IsChecked="{Binding RoomBounding}" Margin="0,0,0,8">
+                                <TextBlock Text="{core:Localize WallFinishingByRoom_RoomBounding}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox Style="{StaticResource BatchToolCheckBox}" IsChecked="{Binding Disjoin}">
+                                <TextBlock Text="{core:Localize WallFinishingByRoom_Disjoin}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource BatchToolDataPane}">
+                    <TabControl Style="{StaticResource BatchToolResults}">
+                        <TabItem Header="{core:Localize WallFinishing_RoomBoundaries}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <DataGrid x:Name="RoomTable" Style="{StaticResource BatchToolGrid}" IsReadOnly="True" SelectionMode="Single" FrozenColumnCount="1"
+                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                              ItemsSource="{Binding Rooms}" SelectedItem="{Binding SelectedRoom, Mode=TwoWay}"
+                                              AutomationProperties.Name="{core:Localize WallFinishingByRoom_Rooms}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="{core:Localize WallFinishingByRoom_Number}" Binding="{Binding Number}" Width="Auto" MinWidth="84"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Room}" Binding="{Binding Name}" Width="2*" MinWidth="106"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Level}" Binding="{Binding LevelName}" Width="*" MinWidth="82"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTemplateColumn Header="{core:Localize Status}" SortMemberPath="StatusDisplay" Width="2*" MinWidth="140">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Border ToolTip="{Binding StatusMessage}" AutomationProperties.HelpText="{Binding StatusMessage}">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border" BasedOn="{StaticResource BatchToolBadge}">
+                                                                    <Setter Property="Background" Value="{StaticResource BatchToolTableHeader}"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding HasIssue}" Value="True">
+                                                                            <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <StackPanel>
+                                                                <TextBlock Text="{Binding StatusDisplay}" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Text="{Binding StatusMessage}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                                                           Visibility="{Binding HasIssue, Converter={StaticResource BatchToolVisibility}}"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" Width="82" MinWidth="82"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_AreaM2}" Binding="{Binding AreaSquareMeters, StringFormat=N2}"
+                                                                Width="Auto" MinWidth="82" ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Walls}" Binding="{Binding WallCountDisplay}" Width="Auto"
+                                                                MinWidth="66" ElementStyle="{StaticResource BatchToolNumber}" SortMemberPath="ValidWallCount"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=RoomTable}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="{core:Localize WallFinishing_EmptyRooms}" Style="{StaticResource BatchToolStatus}" TextAlignment="Center" Margin="0,0,0,8"/>
+                                        <WrapPanel HorizontalAlignment="Center">
+                                            <Button Content="{core:Localize WallFinishingByRoom_PickRooms}" Command="{Binding PickRoomsCommand}" Style="{StaticResource BatchToolButton}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,8,0"/>
+                                            <Button Content="{core:Localize BatchTool_GetSelection}" Command="{Binding GetSelectedRoomsCommand}" Style="{StaticResource BatchToolButton}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <DockPanel Grid.Row="1" Margin="8">
+                                    <Button Content="{core:Localize BatchTool_ShowInRevit}" Command="{Binding ShowSelectedRoomCommand}" Style="{StaticResource BatchToolButton}" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                                    <StackPanel>
+                                        <TextBlock Style="{StaticResource BatchToolStatus}">
+                                            <Run Text="{Binding ReadyRoomCount, Mode=OneWay}"/><Run Text="{core:Localize WallFinishingByRoom_ReadyRoomsSuffix}"/>
+                                        </TextBlock>
+                                        <ScrollViewer MaxHeight="72" VerticalScrollBarVisibility="Auto">
+                                            <StackPanel>
+                                                <TextBlock Style="{StaticResource BatchToolStatus}" Text="{Binding SelectedRoom.StatusMessage}"/>
+                                                <TextBlock Style="{StaticResource BatchToolStatus}" Text="{core:Localize WallFinishing_RoomRecovery}"
+                                                           Visibility="{Binding SelectedRoom.HasIssue, Converter={StaticResource BatchToolVisibility}, FallbackValue=Collapsed}"/>
+                                            </StackPanel>
+                                        </ScrollViewer>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Grid>
+                        </TabItem>
+                        <TabItem x:Name="ParameterPairsTab" Header="{core:Localize WallFinishingByRoom_CopyParameterValues}">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Label Content="{core:Localize WallFinishingByRoom_RoomParameter}" Style="{StaticResource BatchToolFieldLabel}" Target="{Binding ElementName=RoomParamInput}" Margin="0,0,8,4"/>
+                                    <Label Content="{core:Localize WallFinishingByRoom_WallParameter}" Style="{StaticResource BatchToolFieldLabel}" Target="{Binding ElementName=WallParamInput}" Grid.Column="1"/>
+                                    <ComboBox x:Name="RoomParamInput" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding RoomParameters}"
+                                              SelectedItem="{Binding SelectedRoomParameter}" DisplayMemberPath="Name" Grid.Row="1" Margin="0,0,8,0"/>
+                                    <ComboBox x:Name="WallParamInput" Style="{StaticResource BatchToolComboBox}" ItemsSource="{Binding CompatibleWallParameters}"
+                                              SelectedItem="{Binding SelectedWallParameter}" DisplayMemberPath="Name" Grid.Row="1" Grid.Column="1"/>
+                                    <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                                        <Button Content="{core:Localize Add}" Command="{Binding AddParameterPairCommand}" Style="{StaticResource BatchToolButton}" Margin="0,0,8,0"/>
+                                        <Button Content="{core:Localize WallFinishingByRoom_Remove}" Command="{Binding RemoveParameterPairCommand}" Style="{StaticResource BatchToolButton}"/>
+                                    </WrapPanel>
+                                </Grid>
+                                <DataGrid x:Name="ParameterPairsGrid" Style="{StaticResource BatchToolGrid}" IsReadOnly="True" SelectionMode="Single"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                          ItemsSource="{Binding ParameterPairs}" SelectedItem="{Binding SelectedParameterPair, Mode=TwoWay}"
+                                          AutomationProperties.Name="{core:Localize WallFinishingByRoom_CopyParameterValues}" Grid.Row="1">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="{core:Localize Common_Room}" Binding="{Binding RoomParameter.Name}" Width="*"
+                                                            ElementStyle="{StaticResource BatchToolCellText}"/>
+                                        <DataGridTextColumn Header="{core:Localize Formwork_TabWall}" Binding="{Binding WallParameter.Name}" Width="*"
+                                                            ElementStyle="{StaticResource BatchToolCellText}"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </TabItem>
+                        <TabItem Header="{core:Localize Formwork_TabReport}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <DataGrid x:Name="WallFinishingReports" Style="{StaticResource BatchToolGrid}" IsReadOnly="True" SelectionMode="Single" FrozenColumnCount="1"
+                                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                              ItemsSource="{Binding Reports}" SelectedItem="{Binding SelectedReport, Mode=TwoWay}"
+                                              AutomationProperties.Name="{core:Localize Common_Reports}">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding MainElementId}" Width="92" MinWidth="92"
+                                                                ElementStyle="{StaticResource BatchToolNumber}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Code}" Binding="{Binding Code}" Width="Auto" MinWidth="72"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Type}" Binding="{Binding ReportType}" Width="Auto" MinWidth="88"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_By}" Binding="{Binding ReportLevel}" Width="Auto" MinWidth="88"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}" Width="Auto"
+                                                                ElementStyle="{StaticResource BatchToolCellText}"/>
+                                            <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding Message}" Width="*"
+                                                                ElementStyle="{StaticResource BatchToolCellText}" MinWidth="180"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasItems, ElementName=WallFinishingReports}" Value="False">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="{core:Localize BatchTool_NoReports}" Style="{StaticResource BatchToolStatus}" TextAlignment="Center" Margin="0,0,0,8"/>
+                                    </StackPanel>
+                                </Grid>
+                                <DockPanel Grid.Row="1" Margin="8">
+                                    <Button Content="{core:Localize BatchTool_ShowInRevit}" Command="{Binding ShowSelectedReportCommand}" Style="{StaticResource BatchToolButton}" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                                    <ScrollViewer MaxHeight="84" VerticalScrollBarVisibility="Auto">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource BatchToolStatus}" Text="{Binding SelectedReport.Message}"/>
+                                            <TextBlock Text="{core:Localize WallFinishing_ReportRecovery}" Margin="0,4,0,0"
+                                                       Visibility="{Binding SelectedReport.IsIssue, Converter={StaticResource BatchToolVisibility}, FallbackValue=Collapsed}"
+                                                       Style="{StaticResource BatchToolStatus}"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Border>
             </Grid>
-        </Border>
 
-        <Border Grid.Row="1" Style="{StaticResource Card}">
-            <TabControl>
-                <TabItem Header="{core:Localize Common_Options}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="16"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="16"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize WallFinishingByRoom_ArchitecturalType}"/>
-                                <ComboBox ItemsSource="{Binding WallTypes}"
-                                          SelectedItem="{Binding SelectedArchitecturalWallType}"
-                                          DisplayMemberPath="Name"
-                                          MinWidth="260"/>
-                                <TextBlock
-                                           Foreground="{StaticResource SecondaryTextBrush}"
-                                           Margin="0,4,0,0">
-                                    <Run Text="{core:Localize WallFinishingByRoom_WidthLabel}"/><Run Text="{Binding SelectedArchitecturalWallType.WidthDisplay, Mode=OneWay}"/>
-                                </TextBlock>
-                            </StackPanel>
-
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize WallFinishingByRoom_StructuralType}"/>
-                                <ComboBox ItemsSource="{Binding WallTypes}"
-                                          SelectedItem="{Binding SelectedStructuralWallType}"
-                                          DisplayMemberPath="Name"
-                                          MinWidth="260"/>
-                                <TextBlock
-                                           Foreground="{StaticResource SecondaryTextBrush}"
-                                           Margin="0,4,0,0">
-                                    <Run Text="{core:Localize WallFinishingByRoom_WidthLabel}"/><Run Text="{Binding SelectedStructuralWallType.WidthDisplay, Mode=OneWay}"/>
-                                </TextBlock>
-                            </StackPanel>
-                        </Grid>
-
-                        <Border Grid.Row="1"
-                                Grid.Column="0"
-                                BorderBrush="{StaticResource PrimaryLightBrush}"
-                                BorderThickness="1"
-                                CornerRadius="4"
-                                Padding="12"
-                                Margin="0,0,0,16">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource SectionTitleText}" Text="{core:Localize WallFinishingByRoom_Height}" Margin="0,0,0,12"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <RadioButton Content="{core:Localize Common_Host}"
-                                                 GroupName="HeightMode"
-                                                 IsChecked="{Binding HeightModeHost, Mode=TwoWay}"
-                                                 Margin="0,0,16,0"/>
-                                    <RadioButton Content="{core:Localize Common_Room}"
-                                                 GroupName="HeightMode"
-                                                 IsChecked="{Binding HeightModeRoom, Mode=TwoWay}"
-                                                 Margin="0,0,16,0"/>
-                                    <RadioButton Content="{core:Localize WallFinishingByRoom_Custom}"
-                                                 GroupName="HeightMode"
-                                                 IsChecked="{Binding HeightModeCustom, Mode=TwoWay}"
-                                                 Margin="0,0,16,0"/>
-                                    <TextBox Width="120"
-                                             IsEnabled="{Binding IsCustomHeightEnabled}"
-                                             Text="{Binding CustomHeightMillimeters, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                             Style="{StaticResource PrimaryTextBox}"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Grid.Row="1"
-                                Grid.Column="2"
-                                BorderBrush="{StaticResource PrimaryLightBrush}"
-                                BorderThickness="1"
-                                CornerRadius="4"
-                                Padding="12"
-                                Margin="0,0,0,16">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource SectionTitleText}" Text="{core:Localize WallFinishingByRoom_WallBehavior}" Margin="0,0,0,12"/>
-                                <StackPanel Orientation="Horizontal">
-                                    <CheckBox Content="{core:Localize WallFinishingByRoom_Disjoin}"
-                                              IsChecked="{Binding Disjoin}"
-                                              Margin="0,0,16,0"/>
-                                    <CheckBox Content="{core:Localize WallFinishingByRoom_JoinToHost}"
-                                              IsChecked="{Binding JoinToHost}"
-                                              Margin="0,0,16,0"/>
-                                    <CheckBox Content="{core:Localize WallFinishingByRoom_RoomBounding}"
-                                              IsChecked="{Binding RoomBounding}"/>
-                                </StackPanel>
-                            </StackPanel>
-                        </Border>
-
-                        <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="16"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock Grid.Row="0"
-                                       Grid.Column="0"
-                                       Grid.ColumnSpan="4"
-                                       Style="{StaticResource SectionTitleText}"
-                                       Text="{core:Localize WallFinishingByRoom_CopyParameterValues}"
-                                       Margin="0,0,0,12"/>
-
-                            <StackPanel Grid.Row="1" Grid.Column="0">
-                                <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize WallFinishingByRoom_RoomParameter}"/>
-                                <ComboBox ItemsSource="{Binding RoomParameters}"
-                                          SelectedItem="{Binding SelectedRoomParameter}"
-                                          DisplayMemberPath="Name"
-                                          MinWidth="220"/>
-                            </StackPanel>
-
-                            <StackPanel Grid.Row="1" Grid.Column="2">
-                                <TextBlock Style="{StaticResource FieldLabelText}" Text="{core:Localize WallFinishingByRoom_WallParameter}"/>
-                                <ComboBox ItemsSource="{Binding CompatibleWallParameters}"
-                                          SelectedItem="{Binding SelectedWallParameter}"
-                                          DisplayMemberPath="Name"
-                                          MinWidth="220"/>
-                            </StackPanel>
-
-                            <Button Grid.Row="1"
-                                    Grid.Column="3"
-                                    Command="{Binding AddParameterPairCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="90"
-                                    Margin="16,20,0,0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize Add}"/>
-                                </StackPanel>
-                            </Button>
-
-                            <DataGrid Grid.Row="2"
-                                      Grid.Column="0"
-                                      Grid.ColumnSpan="3"
-                                      ItemsSource="{Binding ParameterPairs}"
-                                      SelectedItem="{Binding SelectedParameterPair}"
-                                      AutoGenerateColumns="False"
-                                      CanUserAddRows="False"
-                                      CanUserDeleteRows="False"
-                                      HeadersVisibility="Column"
-                                      GridLinesVisibility="Horizontal"
-                                      Margin="0,12,0,0">
-                                <DataGrid.Columns>
-                                    <DataGridTextColumn Header="{core:Localize Common_Room}" Binding="{Binding RoomParameter.Name}" IsReadOnly="True" Width="*"/>
-                                    <DataGridTextColumn Header="{core:Localize Formwork_TabWall}" Binding="{Binding WallParameter.Name}" IsReadOnly="True" Width="*"/>
-                                </DataGrid.Columns>
-                            </DataGrid>
-
-                            <Button Grid.Row="2"
-                                    Grid.Column="3"
-                                    Command="{Binding RemoveParameterPairCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="100"
-                                    VerticalAlignment="Top"
-                                    Margin="16,12,0,0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize WallFinishingByRoom_Remove}"/>
-                                </StackPanel>
-                            </Button>
-                        </Grid>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize WallFinishingByRoom_Rooms}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid Grid.Row="0" Margin="0,0,0,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock Grid.Column="0"
-                                       Style="{StaticResource SectionTitleText}"
-                                       Text="{core:Localize WallFinishingByRoom_Rooms}"/>
-
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button Command="{Binding PickRoomsCommand}"
-                                        CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="112"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Pick}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding GetSelectedRoomsCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="112"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Selection}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding ShowSelectedRoomCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="92"
-                                        Margin="0,0,8,0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Common_Show}"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <Button Command="{Binding ClearRoomsCommand}"
-                                        Style="{StaticResource SecondaryButton}"
-                                        MinWidth="92"
-                                        Margin="0">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{core:Localize Clear}"/>
-                                    </StackPanel>
-                                </Button>
-                            </StackPanel>
-                        </Grid>
-
-                        <DataGrid Grid.Row="1"
-                                  ItemsSource="{Binding Rooms}"
-                                  SelectedItem="{Binding SelectedRoom}"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  CanUserDeleteRows="False"
-                                  HeadersVisibility="Column"
-                                  GridLinesVisibility="Horizontal">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="ID" Binding="{Binding ElementId}" IsReadOnly="True" Width="80"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Level}" Binding="{Binding LevelName}" IsReadOnly="True" Width="120"/>
-                                <DataGridTextColumn Header="{core:Localize Formwork_ColumnName}" Binding="{Binding Name}" IsReadOnly="True" Width="*"/>
-                                <DataGridTextColumn Header="{core:Localize WallFinishingByRoom_Number}" Binding="{Binding Number}" IsReadOnly="True" Width="100"/>
-                                <DataGridTextColumn Header="{core:Localize Common_AreaM2}" Binding="{Binding AreaSquareMeters}" IsReadOnly="True" Width="100"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Walls}" Binding="{Binding WallCountDisplay}" IsReadOnly="True" Width="110"/>
-                                <DataGridTextColumn Header="{core:Localize Status}" Binding="{Binding StatusDisplay}" IsReadOnly="True" Width="90"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding StatusMessage}" IsReadOnly="True" Width="2*"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-
-                        <Grid Grid.Row="2" Margin="0,8,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock Grid.Column="0"
-                                       Foreground="{StaticResource SecondaryTextBrush}"
-                                       VerticalAlignment="Center">
-                                <Run Text="{Binding ReadyRoomCount, Mode=OneWay}"/><Run Text="{core:Localize WallFinishingByRoom_ReadyRoomsSuffix}"/>
-                            </TextBlock>
-
-                            <Button Grid.Column="1"
-                                    Command="{Binding RunCommand}"
-                                    Style="{StaticResource PrimaryButton}"
-                                    MinWidth="128"
-                                    Margin="0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize Common_Run}"/>
-                                </StackPanel>
-                            </Button>
-                        </Grid>
-                    </Grid>
-                </TabItem>
-
-                <TabItem Header="{core:Localize Formwork_TabReport}">
-                    <Grid Margin="0,8,0,0">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-
-                        <Grid Grid.Row="0" Margin="0,0,0,8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <TextBlock Grid.Column="0"
-                                       Style="{StaticResource SectionTitleText}">
-                                <Run Text="{core:Localize Common_Reports}"/><Run Text="{Binding ReportCount, Mode=OneWay, StringFormat=' ({0})'}"/>
-                            </TextBlock>
-
-                            <Button Grid.Column="1"
-                                    Command="{Binding ShowSelectedReportCommand}"
-                                    Style="{StaticResource SecondaryButton}"
-                                    MinWidth="92"
-                                    Margin="0">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{core:Localize Common_Show}"/>
-                                </StackPanel>
-                            </Button>
-                        </Grid>
-
-                        <DataGrid Grid.Row="1"
-                                  ItemsSource="{Binding Reports}"
-                                  SelectedItem="{Binding SelectedReport}"
-                                  AutoGenerateColumns="False"
-                                  CanUserAddRows="False"
-                                  CanUserDeleteRows="False"
-                                  HeadersVisibility="Column"
-                                  GridLinesVisibility="Horizontal">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="ID" Binding="{Binding MainElementId}" IsReadOnly="True" Width="80"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Code}" Binding="{Binding Code}" IsReadOnly="True" Width="80"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Type}" Binding="{Binding ReportType}" IsReadOnly="True" Width="100"/>
-                                <DataGridTextColumn Header="{core:Localize Common_By}" Binding="{Binding ReportLevel}" IsReadOnly="True" Width="90"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Category}" Binding="{Binding Category}" IsReadOnly="True" Width="140"/>
-                                <DataGridTextColumn Header="{core:Localize Common_Message}" Binding="{Binding Message}" IsReadOnly="True" Width="*"/>
-                            </DataGrid.Columns>
-                        </DataGrid>
-                    </Grid>
-                </TabItem>
-            </TabControl>
-        </Border>
-
-        <Grid Grid.Row="2" Margin="0,8,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <TextBlock Grid.Column="0"
-                       Text="{Binding StatusMessage}"
-                       Foreground="{StaticResource SecondaryTextBrush}"
-                       VerticalAlignment="Center"
-                       TextTrimming="CharacterEllipsis"/>
-
-            <Button Grid.Column="1"
-                    Command="{Binding CloseCommand}"
-                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
-                    Style="{StaticResource SecondaryButton}"
-                    MinWidth="92"
-                    Margin="8,0,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{core:Localize Close}"/>
-                </StackPanel>
-            </Button>
+            <Border Grid.Row="3" Style="{StaticResource BatchToolFooter}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0">
+                        <Button Content="{core:Localize Close}" Command="{Binding CloseCommand}" Style="{StaticResource BatchToolButton}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Margin="0,0,8,0"/>
+                        <Button Content="{core:Localize WallFinishing_CreateWalls}" Command="{Binding RunCommand}" Style="{StaticResource BatchToolPrimaryButton}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource BatchToolStatus}" MaxHeight="70" ToolTip="{Binding StatusMessage}"/>
+                </DockPanel>
+            </Border>
         </Grid>
-    </Grid>
+    </Border>
 </Window>

@@ -14,6 +14,7 @@ using System.Windows;
 using System.Windows.Input;
 using VToolsV4.Core._Class;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using VToolsV4.MassByZone.Models;
 using VToolsV4.MassByZone.Ports;
 using static VToolsV4.Core.LocalizationManager;
@@ -37,13 +38,13 @@ namespace VToolsV4.MassByZone.ViewModels
             _makeGenericModel = settings.MakeGenericModel;
 
             // Commands
-            RefreshLinksCommand = new RelayCommand(async _ => await RefreshLinksAsync());
-            PickZonesCommand = new RelayCommand(async _ => await PickZonesAsync());
-            PickElementsCommand = new RelayCommand(async _ => await PickElementsAsync(), _ => CanPickElements());
+            RefreshLinksCommand = new RelayCommand(async _ => await RefreshLinksAsync(), _ => !_isBusy);
+            PickZonesCommand = new RelayCommand(async parameter => await RevitSelectionWindow.RunAsync(parameter, PickZonesAsync), _ => !_isBusy && _gateway.HasActiveDocument());
+            PickElementsCommand = new RelayCommand(async parameter => await RevitSelectionWindow.RunAsync(parameter, PickElementsAsync), _ => CanPickElements());
             RunDivisionCommand = new RelayCommand(async _ => await RunDivisionAsync(), _ => CanRunDivision());
-            ClearZonesCommand = new RelayCommand(_ => ClearZones());
-            ClearElementsCommand = new RelayCommand(_ => ClearElements());
-            CloseCommand = new RelayCommand(_ => RequestClose?.Invoke());
+            ClearZonesCommand = new RelayCommand(_ => ClearZones(), _ => !_isBusy && ZoneInfos.Count > 0);
+            ClearElementsCommand = new RelayCommand(_ => ClearElements(), _ => !_isBusy && PickedElementsCount > 0);
+            CloseCommand = new RelayCommand(_ => RequestClose?.Invoke(), _ => !_isBusy);
         }
 
         #region Properties
@@ -67,6 +68,15 @@ namespace VToolsV4.MassByZone.ViewModels
         {
             get => _zoneInfos;
             set => SetProperty(ref _zoneInfos, value);
+        }
+
+        public IReadOnlyCollection<PickedLinkedElement> PickedSources => _pickedLinkedElements.Values;
+
+        private RevitLinkInfo? _activeLink;
+        public RevitLinkInfo? ActiveLink
+        {
+            get => _activeLink;
+            set => SetProperty(ref _activeLink, value);
         }
 
         private int _pickedElementsCount;
@@ -131,7 +141,7 @@ namespace VToolsV4.MassByZone.ViewModels
                 if (!SetProperty(ref _applyToAllElements, value))
                     return;
 
-                if (value && _pickedLinkedElementRefs.Count > 0)
+                if (value && _pickedLinkedElements.Count > 0)
                 {
                     ClearElements();
                 }
@@ -176,7 +186,7 @@ namespace VToolsV4.MassByZone.ViewModels
         #endregion
 
         #region Pick state
-        private List<long> _pickedLinkedElementRefs = [];
+        private readonly Dictionary<LinkedElementKey, PickedLinkedElement> _pickedLinkedElements = [];
         #endregion
 
         #region Commands
@@ -258,7 +268,10 @@ namespace VToolsV4.MassByZone.ViewModels
                 if (result.IsSuccess)
                 {
                     foreach (var zone in result.Result)
-                        ZoneInfos.Add(zone);
+                    {
+                        if (ZoneInfos.All(existing => existing.ElementId != zone.ElementId))
+                            ZoneInfos.Add(zone);
+                    }
 
                     StatusMessage = Translate("MassByZone_ZonesPicked", result.Result.Count, ZoneInfos.Count);
 
@@ -288,8 +301,9 @@ namespace VToolsV4.MassByZone.ViewModels
                 IsBusy = true;
                 StatusMessage = Translate("MassByZone_PickingLinked");
 
-                // Pick from first selected link
-                var selectedLink = RevitLinkInfos.FirstOrDefault(l => l.IsSelected);
+                var selectedLink = ActiveLink is { IsSelected: true }
+                    ? ActiveLink
+                    : RevitLinkInfos.FirstOrDefault(l => l.IsSelected);
                 if (selectedLink == null)
                 {
                     StatusMessage = Translate("MassByZone_SelectLink");
@@ -299,13 +313,15 @@ namespace VToolsV4.MassByZone.ViewModels
                 var result = await _gateway.PickLinkedElementsAsync(selectedLink.LinkInstanceId);
                 if (result.IsSuccess)
                 {
-                    _pickedLinkedElementRefs.AddRange(result.Result);
-                    PickedElementsCount = _pickedLinkedElementRefs.Count;
+                    foreach (PickedLinkedElement element in result.Result)
+                        _pickedLinkedElements[element.Key] = element;
+                    PickedElementsCount = _pickedLinkedElements.Count;
+                    OnPropertyChanged(nameof(PickedSources));
                     StatusMessage = Translate("MassByZone_ElementsPicked", result.Result.Count, PickedElementsCount);
                     CommandManager.InvalidateRequerySuggested();
 
                     // Load element parameters
-                    if (_pickedLinkedElementRefs.Count > 0)
+                    if (_pickedLinkedElements.Count > 0)
                     {
                         var linkIds = RevitLinkInfos
                             .Where(l => l.IsSelected)
@@ -313,10 +329,14 @@ namespace VToolsV4.MassByZone.ViewModels
                             .ToList();
 
                         var paramResult = await _gateway.GetElementParametersAsync(
-                            linkIds, _pickedLinkedElementRefs);
+                            linkIds, _pickedLinkedElements.Keys.ToList());
                         if (paramResult.IsSuccess)
                             ElementParameters = new ObservableCollection<MassByZoneParameterInfo>(paramResult.Result);
                     }
+                }
+                else
+                {
+                    StatusMessage = result.ErrorMessage ?? Translate("Common_OperationFailed");
                 }
             }
             catch (Exception ex)
@@ -349,7 +369,7 @@ namespace VToolsV4.MassByZone.ViewModels
                     CategoryInfos.ToList(),
                     ZoneParameters.ToList(),
                     ElementParameters.ToList(),
-                    _pickedLinkedElementRefs.ToList(),
+                    _pickedLinkedElements.Keys.ToList(),
                     settings,
                     progress,
                     _cts.Token);
@@ -357,7 +377,7 @@ namespace VToolsV4.MassByZone.ViewModels
                 if (result.IsSuccess)
                 {
                     var r = result.Result;
-                    ReportEntries = new ObservableCollection<ReportEntry>(r.ReportEntries);
+                    ReportEntries = r.IsCancelled ? [] : new ObservableCollection<ReportEntry>(r.ReportEntries);
                     StatusMessage = r.IsCancelled
                         ? Translate("Common_OperationCanceled")
                         : Translate("MassByZone_SummaryZones", r.ProcessedZones, r.TotalZones) +
@@ -391,7 +411,8 @@ namespace VToolsV4.MassByZone.ViewModels
 
         private void ClearElements()
         {
-            _pickedLinkedElementRefs.Clear();
+            _pickedLinkedElements.Clear();
+            OnPropertyChanged(nameof(PickedSources));
             PickedElementsCount = 0;
             ElementParameters.Clear();
             StatusMessage = Translate("Common_ElementsCleared");
@@ -418,7 +439,7 @@ namespace VToolsV4.MassByZone.ViewModels
                 return true;
 
             // Otherwise, must have picked elements
-            if (_pickedLinkedElementRefs.Count > 0)
+            if (_pickedLinkedElements.Count > 0)
             {
                 // If NOT "All Categories", at least one category must be selected
                 if (!UseAllCategories)

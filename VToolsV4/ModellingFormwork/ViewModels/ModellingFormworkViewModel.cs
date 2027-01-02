@@ -16,6 +16,7 @@ using System.Windows;
 using System.Windows.Input;
 using VToolsV4.Core._Class;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using VToolsV4.ModellingFormwork.Models;
 using VToolsV4.ModellingFormwork.Ports;
 using static VToolsV4.Core.LocalizationManager;
@@ -47,7 +48,7 @@ namespace VToolsV4.ModellingFormwork.ViewModels
             Parameters = [];
             Reports = [];
 
-            PickElementsCommand = new RelayCommand(async _ => await PickElementsAsync(), _ => CanUseRevit());
+            PickElementsCommand = new RelayCommand(async parameter => await RevitSelectionWindow.RunAsync(parameter, PickElementsAsync), _ => CanUseRevit());
             ClearElementsCommand = new RelayCommand(_ => ClearElements(), _ => !_isBusy && Elements.Count > 0);
             RunCommand = new RelayCommand(async _ => await RunAsync(), _ => !_isBusy && Elements.Count > 0 && _gateway.HasActiveDocument());
             ShowReportElementCommand = new RelayCommand(async _ => await ShowSelectedReportAsync(), _ => !_isBusy && SelectedReport is not null);
@@ -69,6 +70,13 @@ namespace VToolsV4.ModellingFormwork.ViewModels
         public int ElementCount => Elements.Count;
         public int ParameterCount => Parameters.Count;
         public int ReportCount => Reports.Count;
+
+        private ModellingFormworkElementItem? _selectedSource;
+        public ModellingFormworkElementItem? SelectedSource
+        {
+            get => _selectedSource;
+            set => SetProperty(ref _selectedSource, value);
+        }
 
         public int CreatedFormwork
         {
@@ -215,6 +223,8 @@ namespace VToolsV4.ModellingFormwork.ViewModels
                     Elements.Add(item);
                 }
 
+                SelectedSource ??= Elements.FirstOrDefault();
+
                 OnPropertyChanged(nameof(ElementCount));
                 await ReloadParametersAsync();
                 StatusMessage = Elements.Count == 0
@@ -273,8 +283,9 @@ namespace VToolsV4.ModellingFormwork.ViewModels
                 Reports.Clear();
                 SelectedReport = null;
 
+                List<ModellingFormworkElementItem> sourceElements = Elements.ToList();
                 ExecutorResult<ModellingFormworkRunResult> result =
-                    await _gateway.GenerateAsync(Elements.ToList(), Parameters.ToList(), CreateOptions());
+                    await _gateway.GenerateAsync(sourceElements, Parameters.ToList(), CreateOptions());
 
                 if (!result.IsSuccess)
                 {
@@ -287,8 +298,10 @@ namespace VToolsV4.ModellingFormwork.ViewModels
                 ProcessedElements = runResult.ProcessedElements;
                 TotalAreaSquareMeters = runResult.TotalAreaSquareMeters;
 
+                var sourceByLink = sourceElements.ToLookup(element => element.LinkInstanceId);
                 foreach (ModellingFormworkReportItem report in runResult.Reports)
                 {
+                    report.SourceDocument = sourceByLink[report.LinkInstanceId].FirstOrDefault()?.SourceDocument ?? string.Empty;
                     Reports.Add(report);
                 }
 

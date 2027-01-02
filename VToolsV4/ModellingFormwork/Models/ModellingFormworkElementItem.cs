@@ -16,6 +16,9 @@ namespace VToolsV4.ModellingFormwork.Models
         public string SourceDocument { get; init; } = string.Empty;
         public string CategoryName { get; init; } = string.Empty;
         public string Name { get; init; } = string.Empty;
+        public bool IsColumn { get; init; }
+        public bool IsFraming { get; init; }
+        public bool IsFloor { get; init; }
         public string DisplayElementId => $"{LinkInstanceId}:{LinkedElementId}";
     }
 }

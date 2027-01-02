@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTools Core • Duyệt thiết kế</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",sans-serif;color:#212121;background:#e5ebee;display:grid;grid-template-columns:235px 1fr;font-variant-numeric:tabular-nums}
+nav{background:#193345;color:white;height:100vh;overflow:auto;position:sticky;top:0;padding:18px 10px}
+nav b{display:block;font-size:21px;padding:0 12px 15px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;color:#edf4f7;text-decoration:none;border-radius:4px;font-size:13px}
+nav a:hover{background:#325267}
+nav a[aria-current]{color:#182e3d;background:#ffc107;font-weight:600}
+nav img{width:21px;height:21px;object-fit:contain}
+main{min-width:0;padding:3vw;max-width:1350px;width:100%;margin:auto}
+.caption{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.caption{justify-content:space-between;color:#465c69;margin-bottom:16px}
+.caption span{margin-right:auto}
+.jump{font:inherit;color:#193345;background:#fff;border:1px solid #a5b2ba;border-radius:4px;padding:6px 12px;cursor:pointer}
+h2{font-size:16px;margin:0 0 16px}
+p{margin:12px 0;color:#475763}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:20px}
+textarea{width:100%;height:190px;padding:14px;font:14px/1.6 "Segoe UI";margin-top:12px}
+:focus-visible{outline:3px solid #1379ab;outline-offset:2px}
+.comparison{margin:24px 0}
+.comparison h2{font-size:18px;margin-bottom:4px}
+.comparison p{margin:0 0 12px}
+.comparison-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.comparison figure{display:flex;flex-direction:column;margin:0;background:white;border:1px solid #a5b2ba;border-radius:7px}
+.layout-review .screen-image img{max-width:100%;height:auto}
+.comparison figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:10px 12px;border-bottom:1px solid #dde1e3}
+.comparison figcaption b{margin-right:auto}
+.comparison a{color:#193345;text-underline-offset:2px}
+.comparison .screen-image{display:block;margin:8px;background:#e5ebee}
+.screen-image img{display:block;max-width:100%;height:auto;margin:auto}
+@media(max-width:1050px){main{padding:16px}.comparison-screens{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){body{display:block}nav{height:145px;position:static}nav b{padding-bottom:5px}}
+</style>
+<nav aria-label="Danh sách màn hình"><b>VTools Core</b></nav>
+<main>
+<div class="caption">
+  <b id="current"></b>
+  <span id="preview-kind">Mẫu thiết kế · Dữ liệu minh họa</span>
+  <a class="jump" id="show-stitch" hidden>Mở mockup Stitch</a>
+  <button type="button" class="jump" id="show-comparison" aria-controls="wpf-comparison" hidden>Ảnh WPF trước và sau</button>
+</div>
+<section id="layout-review" class="comparison layout-review" aria-labelledby="layout-review-title" hidden>
+  <h2 id="layout-review-title">Mockup Stitch và giao diện Revit</h2>
+  <p id="layout-review-note"></p>
+  <div class="comparison-screens"></div>
+</section>
+<p id="note"></p>
+<section id="wpf-comparison" class="comparison" aria-labelledby="comparison-title" hidden>
+  <h2 id="comparison-title" tabindex="-1">So sánh giao diện WPF</h2>
+  <p id="comparison-note"></p>
+  <div class="comparison-screens"></div>
+</section>
+<details><summary>Prompt Google Stitch cho màn hình này</summary><textarea readonly aria-label="Prompt Stitch" onclick="this.select()"></textarea></details>
+</main>
+<script>
+const screens = [
+  ["CopyParameter","Copy Parameter","Sao chép tham số","Chọn phần tử;Lấy lựa chọn;Thêm cặp;Xóa cặp","Phạm vi=12 dầm;Tầng=Tầng 02;✓Áp dụng cặp đã chọn","Ánh xạ tham số","Nguồn,Đích,Kiểu,Số phần tử;Mark,LUV.Code,Text,12;Comments,LUV.Note,Text,12;Type Mark,LUV.Type,Text,12","Kiểm tra chiều sao chép và khả năng ghi của từng đích trước khi chạy.","Sao chép"],
+  ["PropertySelection","Property Selection","Chọn theo thuộc tính","Làm mới;Xóa bộ lọc","Phạm vi=View hiện tại;Danh mục=Walls;Tham số=Type Name;Kết hợp=AND / OR","Giá trị trong view","Chọn,Loại tường,Số lượng;☑,W-100,18;☑,W-200,12;☐,W-250,6","Hiển thị số phần tử khớp ngay khi đổi nhóm giá trị. Giữ bộ lọc khi định vị trong Revit.","Hiện 30 phần tử"],
+  ["GridGet","Grid Get","Định vị theo trục","Chọn phần tử;Lấy lựa chọn;Làm mới trục","Ngưỡng (mm)=300;Hướng thứ nhất=A · B · C;Hướng thứ hai=1 · 2 · 3;✓Trục A, B, C;✓Trục 1, 2, 3","LUV.Grid_Location","ID,Cấu kiện,Vị trí,Khoảng cách (mm);41021,Cột C01,A–1,0;41022,Cột C02,B–1,120;41023,Cột C03,Ngoài ngưỡng,420","Đặt ngưỡng cạnh hai nhóm trục. Cho phép định vị dòng vượt ngưỡng để kiểm tra.","Ghi vị trí"],
+  ["OffsetWall","Offset Wall","Điều chỉnh đỉnh tường","Chọn tường;Lấy lựa chọn;Làm mới liên kết","Nguồn=KC_A.rvt;Tham chiếu=Dầm và sàn;Bù thêm (mm)=−20;✓Dùng mô hình liên kết","Tường tầng 02","ID,Tường,Tham chiếu,Offset (mm);61201,W-100,Dầm D01,−520;61204,W-200,Sàn S02,−170;61208,W-100,Thiếu giao cắt,—","Tách giá trị bù thêm khỏi offset đỉnh. Hiện nguồn và chế độ áp dụng trước khi cập nhật.","Cập nhật tường"],
+  ["WallFinishingByRoom","Wall Finishing By Room","Tạo tường hoàn thiện","Chọn phòng;Lấy lựa chọn;Thêm cặp tham số","Loại tường=Trát 15 mm;Chiều cao=Theo phòng;Sao chép=Number → Comments;✓Nối với tường gốc;○Room Bounding","Biên phòng","Số,Phòng,Tầng,Trạng thái;201,Sảnh,02,Kín;202,Phòng họp,02,Kín;203,Kho,02,Hở biên","Đặt kiểu nối và chiều cao cạnh danh sách phòng. Hiện lý do với phòng hở biên.","Tạo tường"],
+  ["BeamViewSection","Section for Beam","Mặt cắt dầm","Chọn dầm;Lấy lựa chọn;Lưu cấu hình;Chèn tham số","Cấu hình=Dầm tầng điển hình;Loại view=Section;View template=KC – Dầm;Biên trên / dưới (mm)=300 / 200;✓Cắt dọc;✓Cắt ngang;✓Ghi kích thước","Tên view dự kiến","Dầm,Mặt cắt dọc,Mặt cắt ngang;D01,MC-D01,MCN-D01;D02,MC-D02,MCN-D02;D03,MC-D03,MCN-D03","Cho phép cấu hình riêng hai hướng và xem tên phát sinh từ mẫu để nhận ra tên trùng.","Tạo mặt cắt"],
+  ["RebarShape","Rebar Shape","Đặt hình dạng thép","Tùy chọn hình dạng","View=MC-D01;Kiểu nét=Thép chính;Đơn vị=mm","Chọn điểm đặt trong view","Thanh,Đường kính,Bước;T01,Ø16,Chọn điểm đặt","Minh họa thao tác trong view khi có cấu hình đặt nhanh. Khi cần cấu hình, mở Tùy chọn hình dạng.","Chọn điểm đặt"],
+  ["RebarShapeOptions","Rebar Shape Options","Tùy chọn hình dạng thép","Tải lại kiểu","Kiểu nét=Thép chính;Khoảng cách (mm)=150;Đơn vị=mm;✓Tự ghi kích thước;✓Tự gắn thẻ;✓Nhóm;○Thay thế;✓Đặt nhanh","Mẫu ghi chú","Thành phần,Kiểu;Kích thước,Linear 2.5;Thẻ,Rebar Tag 01","Đặt lựa chọn kiểu cạnh từng tùy chọn tự động. Hiển thị rõ trạng thái thay thế khi đặt.","Đặt hình dạng"],
+  ["FormworkManager","Calculate Formwork","Tính diện tích cốp pha","Lấy lựa chọn;Phân tích lựa chọn;Xem lỗi","Danh mục=Floors;Vật liệu=Bê tông;Tham số đích=LUV.FormworkArea","Kết quả phân tích","ID,Gốc (m²),Tiếp xúc (m²),Còn lại (m²);31001,42.50,2.50,40.00;31002,35.20,1.20,34.00;31003,21.00,3.00,18.00","Tách phân tích và ghi tham số. Đổi bộ lọc sẽ yêu cầu phân tích lại trước khi lưu.","Lưu vào tham số"],
+  ["ModellingFormwork","Modelling Formwork","Dựng cốp pha","Chọn từ liên kết;Xóa lựa chọn;Xuất báo cáo","Liên kết=KC_A.rvt;Chiều dày (mm)=18;Bù tách cột (mm)=50;Sao chép=Mark → Comments;✓Tách thành và đáy;○Bỏ đáy dầm","Nguồn dựng hình","ID liên kết,Cấu kiện,Kiểu tách;8021,Dầm D01,Thành và đáy;8022,Dầm D02,Thành và đáy;8023,Cột C01,Thân và đầu","Gắn ID với file nguồn để phân biệt cấu kiện liên kết và tấm tạo ra trong mô hình chính.","Dựng cốp pha"],
+  ["CreateTiles","Create Tiles","Lát gạch","Nạp mẫu;Chọn phòng hoặc sàn;Đặt viên gốc;Chọn viên định vị","Family=Tile_Rect;Loại=600 × 600 mm;Mạch (mm)=3;Chiều dày (mm)=10","Viên định vị","Dùng,Phòng,ID viên gốc,Mặt;☑,201,54001,Sàn;☑,202,54003,Sàn;☐,203,—,Sàn","Tách thao tác đặt viên gốc và lát hàng loạt. Đánh dấu phòng thiếu viên định vị.","Lát gạch"],
+  ["Excavation","Excavation","Đào đắp đất","Chọn địa hình;Chọn vùng;Định vị","Địa hình=Topo 01;Đầu ra=Khối đào và đắp;✓Tạo khối đào;✓Tạo khối đắp","Báo cáo theo vùng","Vùng,Đào (m³),Đắp (m³),Kết quả;M01,120.40,0.00,Đã tạo;M02,32.60,4.20,Đã tạo;M03,0.00,8.10,Đã tạo","Giữ thể tích đào và đắp ở hai cột độc lập. Cho phép truy về vùng và địa hình nguồn.","Tính và tạo khối"],
+  ["CatchChanges","Catch Changes","So sánh mô hình","Lưu mốc;Chọn tệp mốc;Định vị;Xuất báo cáo","Mốc so sánh=KC_A_01;Hiện tại=KC_A_02;✓Tạo view 3D tô màu","Thay đổi theo phần tử","ID,Thay đổi,Trước,Sau;4081,Sửa,Dầm 200 × 400,Dầm 200 × 500;4082,Thêm,—,Cột C12;4083,Xóa,Tường W02,—","Đối chiếu theo UniqueId. Với phần tử đã xóa, chuyển thao tác định vị sang vị trí cũ.","So sánh"],
+  ["ExportToExcel","Export to Excel","Xuất Excel","Tải bảng thống kê;Chọn phần tử;Lên;Xuống;Duyệt tệp","Nguồn=Từ phần tử;Tệp đích=Khoi-luong.xlsx;Danh mục=Structural Columns","Thứ tự cột","Cột,Tham số,Ví dụ;A,Mark,C01;B,Level,Tầng 02;C,Volume,1.24 m³","Tách hai tab Từ bảng thống kê và Từ phần tử. Chỉ cho sắp cột với nguồn phần tử.","Xuất Excel"],
+  ["MassByZone","Mass By Zone","Chia khối theo vùng","Chọn Mass;Chọn phần tử;Làm mới liên kết","✓KC_A.rvt;✓KC_B.rvt;Danh mục=Structural Framing;Sao chép=Mark;○Áp dụng cho tất cả","Vùng và phần tử nguồn","Mass,Liên kết,ID,Dầm;A,KC_A.rvt,601,D01;B,KC_B.rvt,601,D02;B,KC_A.rvt,603,D03","Hiện đồng thời danh sách Mass và nguồn liên kết. Phân biệt ID trùng giữa các file.","Chia khối"],
+  ["ShadedOnPlane","Shaded On Plane","Chiếu bóng lên mặt phẳng","Chọn trong mô hình;Chọn từ liên kết;Lấy lựa chọn","Mặt phẳng=Tầng 01;View 3D=Nghiên cứu nắng;Vị trí mặt trời=09:00","Nguồn chiếu bóng","Tài liệu,ID,Phần tử,Diện tích (m²);Hiện tại,7801,Mái,42.20;KC_A.rvt,8021,Dầm,3.10;KC_A.rvt,8022,Dầm,2.90","Hiển thị ngữ cảnh mặt trời của view 3D và mặt phẳng nhận bóng. Báo khi view không phù hợp.","Chiếu bóng"],
+  ["LanguageSwitcher","Language","Ngôn ngữ"," "," ","Đã chuyển sang tiếng Việt"," ","Các cửa sổ hỗ trợ đa ngôn ngữ sẽ dùng tiếng Việt trong phiên này. Nhấn lại Language để chuyển sang tiếng Anh.","Đóng"],
+  ["Tool1","Tool 1 · Debug","Chấm điểm công việc"," ","Dữ liệu mẫu=Item A / Item B","Kết quả chạy thử","Mục,Ưu tiên,Rủi ro,Công sức;Item A,high,high,2;Item B,low,low,1","Hiển thị mỗi mục trên một dòng nhập, tiến độ và kết quả chấm điểm. Chỉ có trong Debug.","Chạy mẫu"]
+]
+const comparisons = {
+  CatchChanges: {
+    slug: 'catch-changes-stage4',
+    step4: true,
+    tabs: [{ suffix: 'compare', label: 'Tab So sánh', before: true },
+           { suffix: 'capture', label: 'Phần lưu bản chụp', after: true },
+           { suffix: 'report', label: 'Tab Báo cáo cũ', before: true },
+           { suffix: 'report', label: 'Báo cáo với mốc mô phỏng', after: true }],
+    note: 'Hai ảnh chính chụp khi chưa chọn tệp mốc. Ảnh báo cáo mới dùng mốc mô phỏng một dòng thêm và một dòng đã xóa.'
+  },
+  ExportToExcel: {
+    slug: 'export-to-excel-stage4',
+    step4: true,
+    tabs: [{ suffix: 'elements', label: 'Tab Từ phần tử', before: true, after: true },
+           { suffix: 'order', label: 'Thứ tự cột với một sàn mẫu', after: true }],
+    note: 'Hai luồng xuất dùng riêng nguồn và tệp đích. Thứ tự cột chỉ có trong tab Từ phần tử.'
+  },
+  LanguageSwitcher: {
+    slug: 'language-stage4',
+    step4: true,
+    tabs: [{ suffix: 'en', label: 'Phản hồi tiếng Anh', before: true, after: true }],
+    note: 'Ảnh chính ghi lại phản hồi khi chuyển sang tiếng Việt.'
+  },
+  Tool1: {
+    slug: 'tool-1-stage4',
+    step4: true,
+    tabs: [{ suffix: 'thread', label: 'Thông báo luồng khi mở', before: true },
+           { suffix: 'result', label: 'Kết quả hai mục mẫu', after: true }],
+    note: 'Tool 1 có trong Debug. Bản mới mở thẳng cửa sổ nhập và chấm điểm.'
+  },
+  PropertySelection: {
+    slug: 'property-selection',
+    note: 'Danh mục là một nhóm giá trị có thể chọn trong danh sách tham số.'
+  },
+  GridGet: {
+    slug: 'grid-get',
+    options: true,
+    note: 'WPF hiển thị hai nhóm trục xác định từ mô hình và đánh dấu phần tử vượt ngưỡng.'
+  },
+  OffsetWall: {
+    slug: 'offset-wall',
+    options: true,
+    note: 'Bảng WPF hiển thị offset đỉnh hiện tại. Cột tham chiếu trong mẫu là đề xuất dữ liệu.'
+  },
+  WallFinishingByRoom: {
+    slug: 'wall-finishing-by-room',
+    options: true,
+    note: 'Phòng 203 hở biên bị loại khỏi danh sách ở bản cũ và xuất hiện kèm lý do ở bản mới.'
+  },
+  BeamViewSection: {
+    slug: 'section-for-beam',
+    step3: true,
+    tabs: [{ suffix: 'beams', label: 'Tab Dầm', before: true, after: true },
+           { suffix: 'names', label: 'Tab Xem trước tên', after: true },
+           { suffix: 'duplicate', label: 'Tên trùng trên STR_Rebar', after: true }],
+    note: 'Hai hướng giữ cấu hình riêng. Ảnh thử trên STR_Rebar cho thấy tên trùng sau khi tạo một mặt cắt dọc và ba mặt cắt ngang.'
+  },
+  RebarShape: {
+    slug: 'rebar-shape',
+    step3: true,
+    tabs: [{ suffix: 'quick', label: 'Đặt nhanh trên STR_Rebar', after: true }],
+    note: 'Hai ảnh chính ghi lại cửa sổ xuất hiện khi đặt nhanh đang tắt. Ảnh bổ sung trên STR_Rebar ghi lại lời nhắc chọn thanh thép khi bật đặt nhanh. Hình ở con trỏ trong mẫu là minh họa.'
+  },
+  RebarShapeOptions: {
+    slug: 'rebar-shape-options',
+    step3: true,
+    tabs: [{ suffix: 'replace', label: 'Khi bật thay thế', after: true }],
+    note: 'Mở từ mục Shape Options trên ribbon. Kiểu chữ và kiểu tag nằm cạnh tùy chọn tương ứng.'
+  },
+  ModellingFormwork: {
+    slug: 'modelling-formwork',
+    step3: true,
+    layoutHistory: true,
+    layoutTabs: [{ suffix: 'report', label: 'Báo cáo' }],
+    tabs: [{ suffix: 'report', label: 'Tab Báo cáo', before: true, after: true }],
+    note: 'Báo cáo mới tách file và ID cấu kiện nguồn khỏi ID trong mô hình chính.'
+  },
+  CreateTiles: {
+    slug: 'create-tiles',
+    step3: true,
+    layoutHistory: true,
+    layoutTabs: [{ suffix: 'sources', label: 'Gạch nguồn' }],
+    tabs: [{ suffix: 'starter', label: 'Tab Viên gốc', before: true, after: true }],
+    note: 'Tab viên gốc hiển thị tình trạng viên định vị của từng phòng hoặc sàn được chọn.'
+  },
+  Excavation: {
+    slug: 'excavation',
+    step3: true,
+    layoutHistory: true,
+    layoutTabs: [{ suffix: 'report', label: 'Báo cáo chi tiết' }],
+    tabs: [{ suffix: 'report', label: 'Tab Báo cáo', before: true, after: true }],
+    note: 'Báo cáo mới có cột đào và đắp theo m³, ID vùng và ID địa hình nguồn.'
+  },
+  MassByZone: {
+    slug: 'mass-by-zone',
+    step3: true,
+    layoutHistory: true,
+    note: 'Danh sách Mass và link hiển thị đồng thời. Báo cáo định danh phần tử nguồn theo cả ID link và ID phần tử.'
+  },
+  ShadedOnPlane: {
+    slug: 'shaded-on-plane',
+    step3: true,
+    layoutHistory: true,
+    layoutTabs: [{ suffix: 'plan', label: 'Cảnh báo ở mặt bằng' }],
+    layoutNote: 'Ảnh Revit ở view 3D với một sàn đã chọn. Diện tích xuất hiện sau khi chạy chiếu bóng.',
+    tabs: [{ suffix: '3d', label: 'Ngữ cảnh view 3D', after: true }],
+    note: 'Ảnh mở lệnh từ mặt bằng Level 1. Cảnh báo cho biết cần chuyển sang view 3D và cập nhật trước khi chạy.'
+  }
+}
+const nav = document.querySelector('nav')
+const comparison = document.querySelector('#wpf-comparison')
+const comparisonButton = document.querySelector('#show-comparison')
+const stitchLink = document.querySelector('#show-stitch')
+const layoutReview = document.querySelector('#layout-review')
+const previewKind = document.querySelector('#preview-kind')
+const audit = [
+  ['copy-parameter'],
+  ['property-selection'],
+  ['grid-get'],
+  ['offset-wall'],
+  ['wall-finishing-by-room'],
+  ['section-for-beam', 'Bảng xem trước nằm cạnh cấu hình từng hướng. Chọn dầm rồi nhấn Xem trước tên để điền bảng.', [['compact', 'Cửa sổ thu nhỏ']]],
+  ['rebar-shape', 'Ảnh trên STR_Rebar ghi nhận bước chọn thanh khi bật đặt nhanh. Revit hiển thị lời nhắc và xử lý Esc. Hình chữ U và bảng nổi trong Stitch là minh họa.', [], 'rebar-shape-after-quick.jpg'],
+  ['rebar-shape-options', 'Hình chữ U là sơ đồ. Danh sách kiểu chữ và kiểu tag lấy từ tài liệu Revit.'],
+  ['calculate-formwork', 'Diện tích xuất hiện sau khi phân tích. Nút lưu tham số dùng kết quả của lần phân tích hiện tại.'],
+  ['modelling-formwork'],
+  ['create-tiles', 'Sơ đồ nằm dưới bảng viên định vị. Khi cửa sổ thấp, bảng dùng phần không gian của sơ đồ.', [['compact', 'Cửa sổ thu nhỏ']]],
+  ['excavation'],
+  ['catch-changes', 'So sánh ở chân cửa sổ. Lưu bản chụp, chọn mốc, định vị và xuất báo cáo ở thanh công cụ.', [['capture', 'Thiết lập lưu bản chụp'], ['result', 'Kết quả với mốc gồm hai phần tử']]],
+  ['export-to-excel', 'Tab phần tử hiển thị thứ tự cột và giá trị ví dụ lấy lúc chọn nguồn. Tab bảng thống kê dùng tệp đích riêng.', [['schedules', 'Tab Từ bảng thống kê'], ['populated', 'Thứ tự cột và giá trị ví dụ']]],
+  ['mass-by-zone'],
+  ['shaded-on-plane', 'Ảnh chính ghi nhận cảnh báo khi mở từ mặt bằng. Ảnh bổ sung chụp ở view 3D sau khi lấy một sàn đã chọn.', [], '', [['shaded-on-plane-layout.jpg', 'Ngữ cảnh view 3D']]],
+  ['language', 'Thông báo ghi rõ ngôn ngữ vừa chọn và áp dụng trong phiên Revit.', [['en', 'Phản hồi tiếng Anh']]],
+  ['tool-1', 'Kết quả chấm điểm dùng hai mục điền từ dữ liệu mẫu trong bản Debug.']
+]
+const icon = id => '<img alt="" src="../../VToolsV4/Resources/Images/'+id+'.png">'
+for (const [id,name] of screens) {
+  nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+icon(id)+name+'</a>')
+}
+comparisonButton.addEventListener('click', () => {
+  document.querySelector('#comparison-title').focus()
+  comparison.scrollIntoView()
+})
+function renderLayoutReview(index, name) {
+  const [slug, note, tabs = [], previous, related = []] = audit[index]
+  const base = 'screenshots/'+slug
+  const fullMockup = 'stitch.html#'+index
+  const wpf = previous ? 'screenshots/'+previous : base+'-audit.jpg'
+  const links = [
+    ...tabs.map(([suffix, label]) => [slug+'-audit-'+suffix+'.jpg', label]),
+    ...related
+  ].map(([file, label]) =>
+    '<a href="screenshots/'+file+'" target="_blank" rel="noopener">'+label+'</a>'
+  ).join('')
+  const panels = [
+    ['Mockup Stitch', base+'-stitch.jpg', fullMockup, 'Mở mockup đầy đủ', ''],
+    [previous ? 'Revit 2025.4 · Ảnh bước 3' : 'Revit 2025.4 · Lượt rà soát', wpf, wpf, 'Mở ảnh gốc', links]
+  ]
+  layoutReview.hidden = false
+  previewKind.textContent = 'Đối chiếu giao diện'
+  stitchLink.hidden = false
+  stitchLink.href = fullMockup
+  layoutReview.querySelector('#layout-review-note').textContent = 'Mockup dùng dữ liệu minh họa. '+(note ||
+    'Ảnh WPF chụp khi mở lệnh trên bản sao mô hình VTools Phase 1.')
+  layoutReview.querySelector('.comparison-screens').innerHTML = panels.map(([label, src, href, linkLabel, extra]) =>
+    '<figure><figcaption><b>'+label+'</b><a href="'+href+'" target="_blank" rel="noopener">'+linkLabel+'</a>'+extra+'</figcaption>'+
+    '<a class="screen-image" href="'+href+'" target="_blank" rel="noopener">'+
+    '<img src="'+src+'" alt="'+name+' – '+label+'"></a></figure>'
+  ).join('')
+}
+function renderComparison(id, name) {
+  const sample = comparisons[id]
+  comparison.hidden = comparisonButton.hidden = !sample
+  const figures = comparison.querySelector('.comparison-screens')
+  if (!sample) {
+    figures.replaceChildren()
+    return
+  }
+  const base = 'screenshots/'+sample.slug
+  if (sample.layoutHistory) {
+    comparison.querySelector('#comparison-note').textContent = 'Ảnh trước dùng bản bước 3 bằng tiếng Anh. Ảnh sau dùng bố cục mới bằng tiếng Việt. '+(sample.layoutNote || 'Cả hai ảnh ở trạng thái chưa chọn dữ liệu.')
+    const history = (sample.tabs || []).flatMap(tab => ['before','after'].filter(version => tab[version]).map(version =>
+      '<a href="'+base+'-'+version+'-'+tab.suffix+'.jpg" target="_blank" rel="noopener">'+
+      tab.label+' ('+(version==='before' ? 'bản cũ' : 'bản bước 3')+')</a>'
+    )).join('')
+    figures.innerHTML = [
+      ['WPF trước khi sửa bố cục', base+'-after.jpg', '<a href="'+base+'-before.jpg" target="_blank" rel="noopener">Bản trước bước 3</a>'+history],
+      ['WPF sau khi sửa bố cục', base+'-layout.jpg',
+        (sample.layoutTabs || []).map(tab => '<a href="'+base+'-layout-'+tab.suffix+'.jpg" target="_blank" rel="noopener">'+tab.label+'</a>').join('')]
+    ].map(([label, src, extra]) => '<figure><figcaption><b>'+label+'</b>'+
+      '<a href="'+src+'" target="_blank" rel="noopener">Mở ảnh gốc</a>'+extra+'</figcaption>'+
+      '<a class="screen-image" href="'+src+'" target="_blank" rel="noopener">'+
+      '<img src="'+src+'" loading="lazy" alt="'+name+' – '+label+'"></a></figure>').join('')
+    return
+  }
+  const note = sample.step4
+    ? 'Revit 2025.4 bằng tiếng Việt trên mô hình mẫu VTools Phase 1. Ảnh trước dùng VTools Core 4.0.0+7c9c3c2.'
+    : sample.step3
+      ? 'Hai ảnh chính chụp trong Revit 2025.4 bằng tiếng Anh, trên mô hình mẫu VTools Phase 1 trước khi chọn dữ liệu.'
+      : 'Ảnh chụp từ hai bản WPF với cùng bộ dữ liệu mẫu.'
+  comparison.querySelector('#comparison-note').textContent = note+' '+sample.note
+  figures.innerHTML = [
+    ['before', 'WPF trước redesign'],
+    ['after', 'WPF sau redesign']
+  ].map(([version, label]) => {
+    const extension = sample.step3 || sample.step4 ? 'jpg' : 'png'
+    const src = base+'-'+version+'.'+extension
+    const options = version==='before' && sample.options ?
+      '<a href="'+base+'-before-options.png" target="_blank" rel="noopener">Xem tab Tùy chọn cũ</a>' : ''
+    const tabs = (sample.tabs || []).filter(tab => tab[version]).map(tab =>
+      '<a href="'+base+'-'+version+'-'+tab.suffix+'.'+extension+'" target="_blank" rel="noopener">'+tab.label+'</a>'
+    ).join('')
+    return '<figure><figcaption><b>'+label+'</b>'+
+      '<a href="'+src+'" target="_blank" rel="noopener">Mở ảnh gốc</a>'+options+tabs+'</figcaption>'+
+      '<a class="screen-image" href="'+src+'" target="_blank" rel="noopener">'+
+      '<img src="'+src+'" loading="lazy" alt="'+name+' – '+label+'"></a></figure>'
+  }).join('')
+}
+function render() {
+  const screen = screens.find(row=>row[0]===location.hash.slice(1)) || screens[0]
+  const [id,name,title,tools,settings,heading,data,note,action] = screen
+  for (const link of nav.querySelectorAll('a')) {
+    if (link.hash==='#'+id) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  }
+  const dialog = id==='LanguageSwitcher'
+  const quick = id==='RebarShape'
+  document.querySelector('#current').textContent = name
+  document.querySelector('#note').textContent = dialog?'':note
+  renderLayoutReview(screens.indexOf(screen),name)
+  renderComparison(id,name)
+  const layout = dialog?'Compact 460 px confirmation dialog.':quick?'Revit drawing view with U-shaped rebar placement cursor and Esc status hint.':'Desktop 1120 × 650. Toolbar, left settings pane 28%, wide data grid on right. Highlight first row #FFECB3. Footer with Đóng and one amber primary action.'
+  document.querySelector('details textarea').value = [
+    'Design one high-fidelity VTools Core Revit WPF screen in Vietnamese. '+layout,
+    'Segoe UI 14 px, white panels, #F5F5F5 canvas, #212121 text, #FFC107 primary with dark text. Preserve Vietnamese accents, units and model names. No site navigation.',
+    title,tools,settings,heading,data,note,'Action: '+action
+  ].join('\n')
+}
+window.addEventListener('hashchange',render)
+render()
+</script>
+</html>

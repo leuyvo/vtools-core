@@ -6,5 +6,9 @@
 
 namespace VToolsV4.CreateTiles.Models
 {
-    public sealed record TileTypeInfo(long Id, long FamilyId, string Name, string Dimension);
+    public sealed record TileTypeInfo(long Id, long FamilyId, string Name, string Dimension)
+    {
+        public string Thickness { get; init; } = string.Empty;
+        public string JointWidth { get; init; } = string.Empty;
+    }
 }

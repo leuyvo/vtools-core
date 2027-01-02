@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass By Zone · Hướng dẫn / User guide</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mass By Zone</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi" lang="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <p>Chia cấu kiện trong mô hình Revit liên kết theo các khối Mass của mô hình hiện tại để bóc tách khối lượng theo khu vực.</p>
+    <ol>
+      <li>Bấm <strong>Chọn vùng</strong> để lấy các khối Mass. Trong <strong>Tệp liên kết Revit</strong>, chọn những mô hình chứa cấu kiện cần chia.</li>
+      <li>Bấm <strong>Chọn phần tử</strong> để lấy cấu kiện cụ thể, hoặc bật <strong>Áp dụng cho mọi phần tử</strong> và kiểm tra phạm vi <strong>Danh mục</strong>.</li>
+      <li>Chọn tham số cần sao chép từ phần tử hoặc vùng nếu báo cáo khối lượng cần các giá trị đó. Kiểm tra danh sách ở tab <strong>Vùng và phần tử nguồn</strong>.</li>
+      <li>Bấm <strong>Chia khối</strong>.</li>
+    </ol>
+    <h3>Kiểm tra kết quả</h3>
+    <p>Công cụ tạo một <code>DirectShape</code> cho mỗi phần giao có kết quả. Kiểm tra <strong>Báo cáo</strong> và đối chiếu tên vùng, diện tích và thể tích trên phần tử. Rà soát riêng các vùng Mass chồng lấn khi tổng hợp để tránh cộng trùng.</p>
+  </article>
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <p>Split elements from Revit links by Mass solids in the current model to quantify them by zone.</p>
+    <ol>
+      <li>Click <strong>Pick Zones</strong> to select Mass solids. Under <strong>Revit Linked Files</strong>, select the models that contain the elements to split.</li>
+      <li>Click <strong>Pick Elements</strong> for individual elements, or enable <strong>Apply to all elements</strong> and review the <strong>Categories</strong> scope.</li>
+      <li>Choose which values to copy from the elements or zones if needed for the takeoff. Review the entries under <strong>Zones and source elements</strong>.</li>
+      <li>Click <strong>Divide</strong>.</li>
+    </ol>
+    <h3>Check the results</h3>
+    <p>The tool creates a <code>DirectShape</code> for each resulting intersection. Check <strong>Report</strong> and review the zone name, area, and volume on the output. Review overlapping Mass zones before totaling quantities to avoid double counting.</p>
+  </article>
+</main>
+</body>
+</html>

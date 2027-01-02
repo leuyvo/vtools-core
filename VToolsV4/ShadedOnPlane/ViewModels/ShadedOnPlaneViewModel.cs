@@ -13,6 +13,7 @@ using System.Windows;
 using System.Windows.Input;
 using VToolsV4.Core._Class;
 using VToolsV4.Core.ViewModels;
+using VToolsV4.Core.Views;
 using VToolsV4.ShadedOnPlane.Models;
 using VToolsV4.ShadedOnPlane.Ports;
 using static VToolsV4.Core.LocalizationManager;
@@ -33,6 +34,9 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
         private int _geometryWarningCount;
         private double _shadingAreaSquareMeters;
         private string _statusMessage = Translate("ShadedOnPlane_InitialStatus");
+        private ShadedOnPlaneSunContext? _sunContext;
+        private string _viewContextMessage = string.Empty;
+        private string _activeViewName = string.Empty;
 
         public ShadedOnPlaneViewModel(IShadedOnPlaneGateway gateway)
         {
@@ -46,6 +50,7 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
             PickElementsCommand = new RelayCommand(async parameter => await PickElementsAsync(parameter), _ => CanUseDocument());
             PickLinkedElementsCommand = new RelayCommand(async parameter => await PickLinkedElementsAsync(parameter), _ => CanUseDocument());
             AddSelectedElementsCommand = new RelayCommand(async _ => await AddSelectedElementsAsync(), _ => CanUseDocument());
+            RefreshViewCommand = new RelayCommand(async _ => await RefreshViewAsync(), _ => CanUseDocument());
             RunCommand = new RelayCommand(async _ => await RunAsync(), _ => CanRun());
             ClearModelElementsCommand = new RelayCommand(_ => ClearModelElements(), _ => ModelElements.Count > 0 && !_isBusy);
             ClearLinkedElementsCommand = new RelayCommand(_ => ClearLinkedElements(), _ => LinkedElements.Count > 0 && !_isBusy);
@@ -64,10 +69,12 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
         public ObservableCollection<ShadedOnPlaneElementItem> ModelElements { get; }
         public ObservableCollection<ShadedOnPlaneElementItem> LinkedElements { get; }
         public ObservableCollection<ShadedOnPlaneReportItem> Reports { get; }
+        public IReadOnlyList<ShadedOnPlaneElementItem> Sources => ModelElements.Concat(LinkedElements).ToList();
 
         public ICommand PickElementsCommand { get; }
         public ICommand PickLinkedElementsCommand { get; }
         public ICommand AddSelectedElementsCommand { get; }
+        public ICommand RefreshViewCommand { get; }
         public ICommand RunCommand { get; }
         public ICommand ClearModelElementsCommand { get; }
         public ICommand ClearLinkedElementsCommand { get; }
@@ -94,6 +101,8 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
             {
                 if (SetProperty(ref _selectedLevel, value))
                 {
+                    ClearSourceAreas();
+                    OnPropertyChanged(nameof(LevelElevationText));
                     CommandManager.InvalidateRequerySuggested();
                 }
             }
@@ -128,6 +137,26 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
             get => _statusMessage;
             private set => SetProperty(ref _statusMessage, value);
         }
+
+        public string ViewContextMessage
+        {
+            get => _viewContextMessage;
+            private set => SetProperty(ref _viewContextMessage, value);
+        }
+
+        public string ActiveViewName
+        {
+            get => _activeViewName;
+            private set => SetProperty(ref _activeViewName, value);
+        }
+
+        public string SunPositionText => _sunContext is { } sun
+            ? Translate("ShadedOnPlane_SunAngles", sun.Altitude * 180 / Math.PI, sun.Azimuth * 180 / Math.PI)
+            : string.Empty;
+
+        public string LevelElevationText => SelectedLevel is { } level
+            ? Translate("ShadedOnPlane_PlaneElevation", level.ElevationMeters)
+            : string.Empty;
 
         public int ModelElementCount => ModelElements.Count;
         public int LinkedElementCount => LinkedElements.Count;
@@ -167,8 +196,18 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
             }
 
             _isInitialized = true;
+            await RefreshViewAsync();
+        }
+
+        private async Task RefreshViewAsync()
+        {
             await RunBusyAsync(async () =>
             {
+                _sunContext = null;
+                ActiveViewName = string.Empty;
+                OnPropertyChanged(nameof(SunPositionText));
+                ClearSourceAreas();
+                ViewContextMessage = string.Empty;
                 ExecutorResult<ShadedOnPlaneStartupData> result = await _gateway.LoadStartupDataAsync();
                 if (!result.IsSuccess)
                 {
@@ -176,14 +215,23 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
                     return;
                 }
 
+                long? previousLevelId = SelectedLevel?.ElementId;
                 Levels.Clear();
                 foreach (NamedElementOption level in result.Result.Levels)
                 {
                     Levels.Add(level);
                 }
 
-                SelectedLevel = Levels.FirstOrDefault(x => x.ElementId == result.Result.DefaultLevelId)
+                SelectedLevel = Levels.FirstOrDefault(x => x.ElementId == previousLevelId)
+                    ?? Levels.FirstOrDefault(x => x.ElementId == result.Result.DefaultLevelId)
                     ?? Levels.FirstOrDefault();
+                _sunContext = result.Result.SunContext;
+                ActiveViewName = result.Result.ViewName;
+                OnPropertyChanged(nameof(SunPositionText));
+                ViewContextMessage = _sunContext is null
+                    ? Translate("ShadedOnPlane_ViewWarning", result.Result.ViewName)
+                    : Translate("ShadedOnPlane_ViewSunContext", result.Result.ViewName,
+                        _sunContext.Altitude * 180 / Math.PI, _sunContext.Azimuth * 180 / Math.PI);
                 StatusMessage = Levels.Count == 0
                     ? Translate("ShadedOnPlane_NoLevels")
                     : Translate("ShadedOnPlane_Ready");
@@ -198,12 +246,12 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
 
         private bool CanRun()
         {
-            return CanUseDocument() && SelectedLevel is not null && TotalElementCount > 0;
+            return CanUseDocument() && _sunContext is not null && SelectedLevel is not null && TotalElementCount > 0;
         }
 
         private async Task PickElementsAsync(object? parameter)
         {
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 await RunBusyAsync(async () => AddItems(ModelElements, await _gateway.PickElementsAsync(), Translate("ShadedOnPlane_StatusModelElements")));
             });
@@ -211,7 +259,7 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
 
         private async Task PickLinkedElementsAsync(object? parameter)
         {
-            await WithHiddenWindowAsync(parameter, async () =>
+            await RevitSelectionWindow.RunAsync(parameter, async () =>
             {
                 await RunBusyAsync(async () => AddItems(LinkedElements, await _gateway.PickLinkedElementsAsync(), Translate("ShadedOnPlane_StatusLinkedElements")));
             });
@@ -224,15 +272,15 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
 
         private async Task RunAsync()
         {
-            if (SelectedLevel is null)
+            if (SelectedLevel is not { } level || _sunContext is not { } sunContext)
             {
-                StatusMessage = Translate("ShadedOnPlane_SelectLevel");
                 return;
             }
 
             await RunBusyAsync(async () =>
             {
                 Reports.Clear();
+                ClearSourceAreas();
                 ProcessedCount = 0;
                 CreatedCount = 0;
                 GeometryWarningCount = 0;
@@ -242,7 +290,8 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
                 ExecutorResult<ShadedOnPlaneRunResult> result = await _gateway.GenerateAsync(
                     [.. ModelElements],
                     [.. LinkedElements],
-                    SelectedLevel.ElementId);
+                    level.ElementId,
+                    sunContext);
 
                 if (!result.IsSuccess)
                 {
@@ -253,6 +302,12 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
                 foreach (ShadedOnPlaneReportItem report in result.Result.Reports)
                 {
                     Reports.Add(report);
+                }
+
+                foreach (ShadedOnPlaneElementItem source in Sources)
+                {
+                    if (result.Result.SourceAreas.TryGetValue(source.Key, out double area))
+                        source.ProjectedArea = area;
                 }
 
                 ProcessedCount = result.Result.ProcessedElements;
@@ -364,6 +419,7 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
 
         private void UpdateCounts()
         {
+            OnPropertyChanged(nameof(Sources));
             OnPropertyChanged(nameof(ModelElementCount));
             OnPropertyChanged(nameof(LinkedElementCount));
             OnPropertyChanged(nameof(TotalElementCount));
@@ -371,24 +427,11 @@ namespace VToolsV4.ShadedOnPlane.ViewModels
             OnPropertyChanged(nameof(IssueCount));
         }
 
-        private static async Task WithHiddenWindowAsync(object? parameter, Func<Task> action)
+        private void ClearSourceAreas()
         {
-            if (parameter is not Window window)
-            {
-                await action();
-                return;
-            }
-
-            window.Hide();
-            try
-            {
-                await action();
-            }
-            finally
-            {
-                window.Show();
-                window.Activate();
-            }
+            foreach (ShadedOnPlaneElementItem source in Sources)
+                source.ProjectedArea = null;
         }
+
     }
 }

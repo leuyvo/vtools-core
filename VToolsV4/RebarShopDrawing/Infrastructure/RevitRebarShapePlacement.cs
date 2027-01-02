@@ -11,5 +11,5 @@ internal sealed class RevitRebarShapePlacement(UIApplication app) : IRebarShapeP
         ? RevitRebarShapeGateway.ReadOptions(ui.Document)
         : null;
 
-    public void Place(ShapeSettings settings) => RevitRebarShapeGateway.Place(app.ActiveUIDocument, settings);
+    public void Place(ShapeSettings settings) => RevitRebarShapeGateway.Place(app, settings);
 }

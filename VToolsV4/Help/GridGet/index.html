@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Get · Hướng dẫn / User guide</title>
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Grid Get</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi" lang="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <p>Xác định vị trí phần tử theo lưới trục thẳng của mô hình. Công cụ xét khoảng cách trên mặt phẳng XY và phân trục theo hai hướng.</p>
+    <ol>
+      <li>Kiểm tra danh sách lưới trục. Bấm <strong>Làm mới trục</strong> nếu lưới vừa được cập nhật.</li>
+      <li>Bấm <strong>Chọn phần tử</strong> hoặc <strong>Lấy lựa chọn</strong> từ Revit.</li>
+      <li>Nhập <strong>Ngưỡng khoảng cách (mm)</strong>, rồi bấm <strong>Ghi vị trí</strong>.</li>
+    </ol>
+    <h3>Kiểm tra kết quả</h3>
+    <p>Kiểm tra cột <strong>Vị trí</strong>, <strong>Khoảng cách lớn nhất (mm)</strong> và trạng thái. Công cụ ghi vị trí vào <code>LUV.Grid_Location</code>. Chọn một dòng và bấm <strong>Định vị trong Revit</strong> để đối chiếu với lưới trục.</p>
+  </article>
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <p>Describe element locations relative to the model's straight grids. The tool groups grids by direction and measures distances in the XY plane.</p>
+    <ol>
+      <li>Check the grid list. Click <strong>Refresh grids</strong> after changes to the grid layout.</li>
+      <li>Click <strong>Pick elements</strong> or <strong>Get Selection</strong> from Revit.</li>
+      <li>Set <strong>Distance threshold (mm)</strong>, then click <strong>Write location</strong>.</li>
+    </ol>
+    <h3>Check the results</h3>
+    <p>Review <strong>Grid Location</strong>, <strong>Max. distance (mm)</strong>, and the status. The tool writes locations to <code>LUV.Grid_Location</code>. Select a row and click <strong>Show in Revit</strong> to cross-check it against the grids.</p>
+  </article>
+</main>
+</body>
+</html>
