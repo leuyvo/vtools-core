@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebar Image · Hướng dẫn / User guide</title>
+  <style>
+    body { font: 1rem/1.6 "Segoe UI", system-ui, sans-serif; color: #202b39; background: #f5f7fa; margin: 0; }
+    main { max-width: 58rem; margin: auto; padding: 1.5rem 1rem 3rem; }
+    header, article { background: white; border: 1px solid #d3dce8; border-radius: .5rem; padding: 1rem clamp(1rem, 4vw, 2rem); margin-bottom: 1rem; }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { margin: 0 0 .5rem; }
+    h3 { margin-top: 1.75rem; }
+    a { color: #134580; }
+    nav a { display: inline-block; margin-right: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .45rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d3dce8; }
+    thead { background: #eef3fa; }
+    figure { margin: 1rem 0; }
+    img { display: block; max-width: calc(100% - 1rem); height: auto; padding: .4rem; border: 1px solid #d3dce8; }
+    figcaption { margin-top: .4rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rebar Image</h1>
+    <nav aria-label="Ngôn ngữ / Language">
+      <a href="#vi">Hướng dẫn tiếng Việt</a>
+      <a href="#en" lang="en">English guide</a>
+    </nav>
+  </header>
+  <article id="vi">
+    <h2>Hướng dẫn sử dụng</h2>
+    <ol>
+      <li>Tải danh sách bằng <strong>Chọn thép</strong>, <strong>Chọn cấu kiện</strong> hoặc <strong>Tải theo nhóm cấu kiện</strong>. Với cách thứ ba, chọn các nhóm cần dùng rồi bấm <strong>Tải danh sách</strong>.</li>
+      <li>Mở <strong>Cài đặt ảnh</strong> để chọn thư mục PNG, đơn vị, khung ảnh tối đa, cỡ chữ và độ dày nét. Với dự án cục bộ, thư mục mặc định là <code>Project Content/Rebar Images/&lt;tên dự án&gt;</code> cạnh file RVT.</li>
+      <li>Bấm <strong>Tạo PNG</strong> để xuất <code>&lt;ElementId&gt;.png</code>. Chọn dòng để xem ảnh. Dùng <strong>+</strong>, <strong>−</strong> và <strong>Vừa khung</strong> để đổi mức thu phóng. Bấm <strong>Mở PNG</strong> để mở trong Paint. Bật <strong>Ghi đè</strong> rồi tạo lại nếu cần cập nhật PNG đã có.</li>
+      <li>Bấm <strong>Gán ảnh</strong> để nhập PNG vào tham số Image của thép. Dùng <strong>Tải lại</strong> và chọn thư mục PNG khi cập nhật ảnh cho các phần tử đã gán ảnh.</li>
+    </ol>
+    <p><strong>PNG ready</strong> cho biết tệp PNG có trong thư mục. <strong>No image</strong> cho biết phần tử chưa được gán ảnh trong Revit. Hai trạng thái có thể xuất hiện cùng lúc.</p>
+    <h3>Cột tham số và chiều rộng bảng</h3>
+    <p>Sau khi tải danh sách thép, mở <strong>Cột tham số</strong> trên bảng để tìm và chọn nhiều tham số. Danh sách bên phải cho biết thứ tự cột sẽ xuất hiện sau các cột cố định. Bấm <strong>Áp dụng</strong> để cập nhật bảng. Bấm <strong>Hủy</strong> hoặc Esc để bỏ các thay đổi đang chọn. Dấu <strong>—</strong> cho biết thanh chưa có giá trị cho tham số đó.</p>
+    <p>Bấm <strong>Ẩn xem trước PNG</strong> để dùng toàn bộ chiều rộng cho bảng. Khi bấm <strong>Hiện xem trước PNG</strong>, công cụ giữ dòng đang chọn, bộ lọc và các cột đang hiển thị.</p>
+
+    <h3>Kích thước trên ảnh</h3>
+    <p>Ảnh vẽ thanh đại diện của một bộ thép. Mỗi giá trị có dạng <strong>nhỏ nhất–lớn nhất</strong> khi kích thước đó thay đổi giữa các thanh trong bộ. Dùng đơn vị đã chọn trong ô <strong>Unit</strong>. Góc luôn tính bằng độ. Kích thước hiển thị đã được làm tròn.</p>
+    <table>
+      <thead><tr><th scope="col">Ký hiệu</th><th scope="col">Cách đọc</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">R</th><td>Bán kính theo đường tim của cung tròn.</td></tr>
+        <tr><th scope="row">R1, R2, R3</th><td>Bán kính của từng cung theo thứ tự dọc thân thanh.</td></tr>
+        <tr><th scope="row">Rloc</th><td>Khoảng từ bán kính nhỏ nhất đến lớn nhất của các cung thành phần trên thân các thanh trong bộ.</td></tr>
+        <tr><th scope="row">R≈</th><td>Bán kính đường tròn xấp xỉ. Chỉ hiện khi hình học đạt điều kiện sai số của tool.</td></tr>
+        <tr><th scope="row">C</th><td>Chiều dài dây cung, đo thẳng giữa hai đầu phần thân đang xét.</td></tr>
+        <tr><th scope="row">f</th><td>Độ vồng của thân so với dây cung, đo vuông góc với dây cung khi xác định được mặt phẳng phù hợp.</td></tr>
+        <tr><th scope="row">θ</th><td>Góc quét của cung tròn.</td></tr>
+        <tr><th scope="row">s</th><td>Chiều dài đường tim của phần cung. Có thể hiện cùng L khi chiều dài phần cung và toàn thanh khác nhau.</td></tr>
+        <tr><th scope="row">L</th><td>Chiều dài đường tim toàn thanh, gồm các đoạn uốn và móc nếu có.</td></tr>
+        <tr><th scope="row">3D</th><td>Hình chiếu của thanh không đồng phẳng. Kích thước được tính từ hình học mô hình. Đọc số ghi trên ảnh để lấy kích thước.</td></tr>
+        <tr><th scope="row">D, H, P</th><td>Với thép xoắn trụ, lần lượt là đường kính đường tim, chiều cao và bước xoắn.</td></tr>
+        <tr><th scope="row">n×(a–b)</th><td>Khi có nhãn gộp, n đoạn lặp trên mỗi thanh có khoảng chiều dài đoạn từ a đến b trong bộ.</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <img src="NK-14333406.png" alt="Ảnh thép cung tròn có các nhãn R, θ, C, f và L">
+      <figcaption>NK_XL1 · ID 14333406. Đọc R để biết bán kính, C để biết khoảng cách thẳng hai đầu và L để biết chiều dài theo đường tim.</figcaption>
+    </figure>
+    <figure>
+      <img src="NK-14550952.png" alt="Hình chiếu 3D của thép cong có khoảng Rloc, C và L">
+      <figcaption>NK_XL1 · ID 14550952. Các cung thành phần có bán kính từ 136.171 đến 415.228 mm. C và L lần lượt là khoảng dây cung và khoảng chiều dài toàn thanh của bộ.</figcaption>
+    </figure>
+
+    <h3>Vì sao cùng một khoảng chiều dài xuất hiện nhiều lần?</h3>
+    <p>NK_XL1 có bộ thép ID <strong>15728611</strong> gồm 324 thanh trong lần khảo sát. Thanh đại diện có năm đoạn thẳng liên tiếp trông như một nét. Tool ghi một nhãn bên cạnh mỗi đoạn. Nếu ảnh hiện năm nhãn <strong>200–580</strong> với đơn vị mm, mỗi nhãn nghĩa là đoạn tương ứng có chiều dài nhỏ nhất 200 mm và lớn nhất 580 mm trong bộ.</p>
+    <p>Hai đoạn có thể có cùng khoảng nhưng mang giá trị khác nhau trên một thanh cụ thể. Để biết chiều dài cả thanh, xem <strong>Bar Length</strong> của thanh tương ứng trong dữ liệu Revit. Với bộ có thanh thay đổi chiều dài, có thể đối chiếu từng thanh bằng bảng thống kê chi tiết.</p>
+    <figure>
+      <img src="NK-15728611.png" alt="Năm nhãn 100–580 đặt dọc theo năm đoạn thẳng của thanh đại diện">
+      <figcaption>PNG của lần khảo sát ghi 100–580 mm trên cả năm đoạn. Ảnh chụp khác ghi 200–580 mm và dùng cùng quy ước đọc.</figcaption>
+    </figure>
+
+    <h3>Khi ảnh thiếu hoặc còn số cũ</h3>
+    <ul>
+      <li>Kiểm tra thư mục PNG và ID của dòng. Bấm <strong>Tạo PNG</strong> trước <strong>Gán ảnh</strong> khi PNG còn thiếu.</li>
+      <li>Bật <strong>Ghi đè</strong> khi cần xuất lại từ hình học hiện tại. Sau đó dùng <strong>Tải lại</strong> nếu phần tử đã có ảnh trong Revit.</li>
+      <li>Chọn dòng lỗi hoặc bấm <strong>Mở nhật ký</strong> để xem lý do. Bật <strong>Chỉ xử lý dòng lỗi đang hiện</strong> để chạy lại các dòng lỗi khớp bộ lọc.</li>
+    </ul>
+  </article>
+
+  <article id="en" lang="en">
+    <h2>User guide</h2>
+    <ol>
+      <li>Load the list with <strong>Select rebar</strong>, <strong>Select hosts</strong>, or <strong>Load by host category</strong>. For the third option, choose the categories and click <strong>Load list</strong>.</li>
+      <li>Open <strong>Image settings</strong> to choose the PNG folder, unit, maximum image dimensions, font size, and line width. For a local model, the default is <code>Project Content/Rebar Images/&lt;project name&gt;</code> next to the RVT file.</li>
+      <li>Click <strong>Create PNG</strong> to export <code>&lt;ElementId&gt;.png</code>. Select a row to preview its image. Use <strong>+</strong>, <strong>−</strong>, and <strong>Fit</strong> to change the preview scale, or <strong>Open PNG</strong> to open it in Paint. Enable <strong>Overwrite</strong> before recreating an existing PNG.</li>
+      <li>Click <strong>Apply</strong> to import the PNG into the rebar Image parameter. Use <strong>Reload</strong> and select the PNG folder to update previously assigned images.</li>
+    </ol>
+    <p><strong>PNG ready</strong> means the PNG exists on disk. <strong>No image</strong> means the rebar has no image assigned in Revit. Both can appear on one row.</p>
+    <h3>Parameter columns and table width</h3>
+    <p>After loading rebar, open <strong>Parameter columns</strong> above the table to search and select multiple parameters. The list on the right shows their order after the fixed columns. Select <strong>Apply</strong> to update the table. Select <strong>Cancel</strong> or press Esc to discard pending changes. A dash indicates the bar has no value for that parameter.</p>
+    <p>Select <strong>Hide PNG preview</strong> to give the table the full width. <strong>Show PNG preview</strong> restores the preview while keeping the current selection, filter and columns.</p>
+    <h3>Reading dimensions</h3>
+    <p>The drawing shows a representative bar. A <strong>minimum–maximum</strong> label summarizes one dimension across the bars in the set. Lengths use the selected <strong>Unit</strong> and are rounded for display. Angles are in degrees.</p>
+    <table>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">R</th><td>Centerline radius of a circular arc.</td></tr>
+        <tr><th scope="row">R1, R2, R3</th><td>Individual arc radii in order along the body.</td></tr>
+        <tr><th scope="row">Rloc</th><td>Minimum and maximum radius across the arcs that make up the bar bodies in the set.</td></tr>
+        <tr><th scope="row">R≈</th><td>Fitted circular radius, shown when the geometry meets the tool’s fit tolerance.</td></tr>
+        <tr><th scope="row">C</th><td>Chord length, measured straight between the body endpoints.</td></tr>
+        <tr><th scope="row">f</th><td>Rise above the chord, measured perpendicular to the chord when a suitable plane can be determined.</td></tr>
+        <tr><th scope="row">θ</th><td>Circular arc sweep.</td></tr>
+        <tr><th scope="row">s</th><td>Arc centerline length, which can appear with L when the arc and full bar lengths differ.</td></tr>
+        <tr><th scope="row">L</th><td>Full bar centerline length, including bends and hooks when present.</td></tr>
+        <tr><th scope="row">3D</th><td>Projection of a non-planar bar. Read the dimensions from the labels, which are calculated from model geometry.</td></tr>
+        <tr><th scope="row">D, H, P</th><td>For cylindrical spiral rebar, the centerline diameter, height, and pitch.</td></tr>
+        <tr><th scope="row">n×(a–b)</th><td>A grouped label for n repeated segments per bar, with segment lengths ranging from a to b across the set.</td></tr>
+      </tbody>
+    </table>
+    <p>See the <a href="#vi">Vietnamese section</a> for sample images of a circular arc, a 3D projection, and repeated ranges.</p>
+    <h3>Repeated ranges in NK_XL1, ID 15728611</h3>
+    <p>The surveyed set contains 324 bars. The representative bar has five consecutive straight segments that appear as a single line. When the preview shows <strong>200–580</strong> five times in mm, each label gives the smallest and largest length of its corresponding segment across the set. The saved sample shows 100–580 mm and uses the same convention. Equal segment ranges can still yield different lengths on a specific bar. Check the bar’s <strong>Bar Length</strong> in Revit for its full length.</p>
+    <h3>Missing or outdated PNG</h3>
+    <ul>
+      <li>Check the PNG folder and row ID. Use <strong>Create PNG</strong> before <strong>Apply</strong> if the PNG is missing.</li>
+      <li>Enable <strong>Overwrite</strong> to export from the current geometry. Use <strong>Reload</strong> if the rebar already has an assigned image.</li>
+      <li>Select the failed row or use <strong>Open Log</strong> to read the error. Enable <strong>Process visible errors only</strong> to retry the failed rows that match the current filter.</li>
+    </ul>
+  </article>
+</main>
+</body>
+</html>

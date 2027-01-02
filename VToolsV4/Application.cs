@@ -119,6 +119,11 @@ namespace VToolsV4
                     "BeamViewSection.png"
                 );
 
+                RibbonPanel rebarPanel = CreateLocalizedRibbonPanel(application, tabName, "Rebar", "Ribbon_PanelRebar");
+                AddRebarShapeSplitButton(rebarPanel);
+                AddPushButton(rebarPanel, "RebarImage", "Ribbon_RebarImage",
+                    "VToolsV4.Commands.RebarImageCommand", "Ribbon_RebarImageTooltip", "RebarImage.png");
+
                 // Create Ribbon Panel for Formwork
                 RibbonPanel formworkPanel = CreateLocalizedRibbonPanel(application, tabName, "Formwork", "App_FormworkPanelName");
                 Log.Info(LogFeatures.App, "Ribbon panel created: Formwork.");
@@ -358,6 +363,26 @@ namespace VToolsV4
             return panel;
         }
 
+        private void AddRebarShapeSplitButton(RibbonPanel panel)
+        {
+            const string shapeText = "Ribbon_RebarShape";
+            const string shapeTooltip = "Ribbon_RebarShapeTooltip";
+            const string optionsText = "Ribbon_RebarShapeOptions";
+            const string optionsTooltip = "Ribbon_RebarShapeOptionsTooltip";
+
+            var split = (SplitButton)panel.AddItem(new SplitButtonData("RebarShapeSplit", Translate(shapeText)));
+            // Revit uses the first command as the default. Keep it there after the menu is used.
+            split.IsSynchronizedWithCurrentItem = false;
+            PushButton shape = split.AddPushButton(CreatePushButtonData("RebarShape", shapeText,
+                "VToolsV4.Commands.RebarShapeCommand", shapeTooltip, "RebarShape.png"));
+            PushButton options = split.AddPushButton(CreatePushButtonData("RebarShapeOptions", optionsText,
+                "VToolsV4.Commands.RebarShapeOptionsCommand", optionsTooltip, "RebarShapeOptions.png"));
+
+            _refreshRibbonText.Add(() => split.ItemText = Translate(shapeText));
+            RegisterRibbonText(shape, shapeText, shapeTooltip);
+            RegisterRibbonText(options, optionsText, optionsTooltip);
+        }
+
         private void AddPushButton(
             RibbonPanel panel,
             string name,
@@ -365,6 +390,18 @@ namespace VToolsV4
             string className,
             string tooltipKey,
             string? imageName = null)
+        {
+            RibbonItem item = panel.AddItem(CreatePushButtonData(name, textKey, className, tooltipKey, imageName));
+            RegisterRibbonText(item, textKey, tooltipKey);
+            Log.Info(LogFeatures.App, $"Ribbon button added: {name} ({className}).");
+        }
+
+        private PushButtonData CreatePushButtonData(
+            string name,
+            string textKey,
+            string className,
+            string tooltipKey,
+            string? imageName)
         {
             PushButtonData buttonData = new(
                 name,
@@ -397,13 +434,16 @@ namespace VToolsV4
                 }
             }
 
-            RibbonItem item = panel.AddItem(buttonData);
+            return buttonData;
+        }
+
+        private void RegisterRibbonText(RibbonItem item, string textKey, string tooltipKey)
+        {
             _refreshRibbonText.Add(() =>
             {
                 item.ItemText = Translate(textKey);
                 item.ToolTip = Translate(tooltipKey);
             });
-            Log.Info(LogFeatures.App, $"Ribbon button added: {name} ({className}).");
         }
 
         /// <summary>

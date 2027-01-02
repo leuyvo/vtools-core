@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebar Image · Cột tham số và xem trước PNG</title>
+<link rel="icon" href="../../VToolsV4/VTools_32x32.ico" type="image/x-icon">
+<style>
+  /* Palette from VToolsV4/Resources/Styles.xaml. Field border from RebarImageView.xaml. */
+  :root{
+    color-scheme:light;
+    --primary:#ffc107;
+    --primary-dark:#ffa000;
+    --primary-light:#ffecb3;
+    --ink:#212121;
+    --muted:#757575;
+    --line:#eeeeee;
+    --surface:#fafafa;
+    --paper:#ffffff;
+    --field-border:#b8bec6;
+    --subtle:#f5f5f5;
+    --shadow:#00000033;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--subtle);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+  button,input,select{font:inherit;color:inherit}
+  button,.button,input,select{min-height:36px;border:1px solid var(--field-border);border-radius:5px;background:var(--paper);padding:7px 11px}
+  button,.button{font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--surface);border-color:var(--primary);color:var(--ink)}
+  button:hover,.button:hover{background:var(--primary-light)}
+  :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  a{color:var(--ink);text-underline-offset:2px}
+  [hidden]{display:none!important}
+  .window{width:min(1360px,calc(100% - 48px));margin:26px auto;background:var(--paper);border:1px solid var(--field-border);border-radius:9px;box-shadow:0 8px 26px var(--shadow);overflow:hidden}
+  .titlebar{background:var(--surface);color:var(--ink);padding:11px 19px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line)}
+  .titlebar strong{font-size:15px}
+  .titlebar .product{font-size:12px;padding-left:12px;border-left:1px solid var(--field-border)}
+  .titlebar .draft{margin-left:auto;font-size:12px}
+  .window-icon{display:block;flex:none}
+  h1,h2,h3,p,figure{margin:0}
+  h1{font-size:22px;letter-spacing:-.025em}
+  h2{font-size:16px}
+  h3{font-size:13px}
+  .source{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:15px 19px;border-bottom:1px solid var(--line)}
+  .source h1{margin-right:8px}
+  .source .help{margin-left:auto}
+  .source details{position:relative}
+  .source details form{position:absolute;top:42px;right:0;width:245px;z-index:2;box-shadow:0 6px 16px var(--shadow);border:1px solid var(--line);background:var(--paper);padding:12px;border-radius:5px;display:grid;gap:8px}
+  .settings{background:var(--surface);border-bottom:1px solid var(--line)}
+  summary{cursor:pointer}
+  summary.button{display:list-item;list-style-position:inside}
+  .settings>summary{padding:12px 19px;font-weight:650}
+  .settings>summary span{margin-left:12px;font-weight:400}
+  .fields{padding:0 19px 13px;display:flex;align-items:end;gap:9px;flex-wrap:wrap}
+  .fields label{display:grid;gap:4px;font-size:12px;font-weight:600}
+  .fields input[type=number]{width:86px}
+  .fields .folder{flex:1 1 205px}
+  .fields .checks{display:flex;gap:12px;flex-basis:100%}
+  .fields .checks label,.check{display:inline-flex;align-items:center;gap:6px}
+  input[type=checkbox]{min-height:0;width:17px;height:17px;accent-color:var(--primary);margin:0}
+  .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,36%);gap:14px;padding:14px;background:var(--subtle)}
+  .workspace.list-only{grid-template-columns:minmax(0,1fr)}
+  .pane{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .panehead{padding:14px 14px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .list-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .column-count{background:var(--primary-light);min-width:23px;border-radius:4px;padding:1px 5px;text-align:center;font-size:12px}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+  .filters{padding:0 14px 11px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .filters input[type=search]{flex:1 1 200px}
+  .table-wrap{overflow:auto}
+  table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th{font-size:12px;background:var(--surface);border-top:1px solid var(--line)}
+  tr>:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--line)}
+  tbody td:first-child{border-left:3px solid transparent;padding-left:9px;background:var(--paper)}
+  .first-parameter{border-left:1px solid var(--field-border)}
+  th.parameter{min-width:116px}
+  tbody tr.selected td{background:var(--primary-light)}
+  tbody tr.selected td:first-child{border-left-color:var(--primary-dark)}
+  tbody tr:not(.selected):hover td{background:var(--surface)}
+  .id-button{padding:0;min-height:28px;border:0;background:transparent;text-decoration:underline;text-underline-offset:2px}
+  .state{display:inline-block;border-radius:4px;padding:2px 5px;background:var(--subtle);color:var(--ink);font-size:12px}
+  .error{background:var(--primary-light);border:1px solid var(--primary);font-weight:600}
+  .table-foot{padding:11px 14px;font-size:12px;color:var(--muted)}
+  .row-detail{padding:0 14px 12px;color:var(--muted);font-size:12px}
+  .row-detail summary{color:var(--ink);font-weight:600}
+  .row-detail p{margin-top:5px}
+  .preview{display:flex;flex-direction:column}
+  .preview .panehead{border-bottom:1px solid var(--line)}
+  .preview .tools{display:flex;gap:5px;align-items:center}
+  .tools button{min-width:36px}
+  .drawing{min-height:198px;display:grid;place-items:center;overflow:auto;background:var(--paper);padding:16px 12px}
+  .drawing img{display:block;max-width:none;width:var(--drawing-width, 84%);min-width:66%;height:auto}
+  .drawing figcaption{font-size:12px;color:var(--muted);padding-top:8px;text-align:center}
+  .legend{border-top:1px solid var(--line);padding:11px 14px 13px;background:var(--surface);flex:1}
+  .legend dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin:7px 0}
+  .legend dl div{display:flex;gap:8px;align-items:baseline}
+  dt{font-weight:700;min-width:30px}
+  dd{margin:0}
+  .footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 19px;border-top:1px solid var(--line)}
+  .footer output{margin-right:auto;font-size:12px;color:var(--muted);flex:1 1 185px}
+  .primary{background:var(--primary);border-color:var(--primary)}
+  .primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+  dialog{border:1px solid var(--field-border);border-radius:7px;width:min(92vw,530px);padding:20px;color:var(--ink)}
+  dialog p{margin:8px 0 16px}
+  #columns-dialog{width:min(680px,calc(100% - 32px));max-height:88vh;padding:0;box-shadow:0 12px 32px var(--shadow)}
+  #columns-dialog::backdrop{background:#21212144}
+  .dialog-heading{padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+  .dialog-heading p{margin:4px 0 0}
+  .column-chooser{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:0}
+  .catalogue,.column-order{min-width:0;padding:14px 16px}
+  .catalogue{border-right:1px solid var(--line)}
+  .catalogue h3,.column-order h3{margin-bottom:8px}
+  .catalogue input[type=search]{width:100%;margin-bottom:8px}
+  .parameter-options{list-style:none;margin:0;padding:0;max-height:245px;overflow:auto}
+  .parameter-options label{display:flex;align-items:center;gap:8px;padding:8px 6px;cursor:pointer;overflow-wrap:anywhere}
+  .parameter-options label:hover{background:var(--surface)}
+  .parameter-options input{flex:none}
+  .column-order{background:var(--surface)}
+  .column-order p{margin:6px 0 10px}
+  .column-order ol{display:grid;gap:6px;list-style-position:inside;max-height:235px;overflow:auto;padding:0;margin:0}
+  .column-order li{padding:6px 8px;border-radius:4px;background:var(--paper);border:1px solid var(--line);overflow-wrap:anywhere}
+  .column-order li::marker{font-weight:650}
+  .dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+  .empty-value{color:var(--muted)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media(max-width:960px){.window{width:calc(100% - 24px);margin:12px auto}.workspace{grid-template-columns:minmax(0,1fr)}.source .help{margin-left:0}}
+  @media(max-width:520px){.legend dl{grid-template-columns:1fr}.titlebar .product{display:none}.source,.footer{padding:12px}}
+  @media(max-width:560px){.column-chooser{grid-template-columns:minmax(0,1fr)}.catalogue{border-right:0}.parameter-options,.column-order ol{max-height:140px}}
+</style>
+</head>
+<body>
+<main class="window">
+  <header class="titlebar"><img class="window-icon" src="../../VToolsV4/VTools_32x32.ico" width="24" height="24" alt=""><strong>Rebar Image</strong><span class="product">VTools Core / Revit</span><span class="draft">Bản xem trước</span></header>
+  <section class="source" aria-labelledby="heading">
+    <h1 id="heading">Ảnh cốt thép</h1>
+    <button type="button" data-action="Chọn thép">Chọn thép</button>
+    <button type="button" data-action="Chọn cấu kiện">Chọn cấu kiện</button>
+    <details id="categories">
+      <summary class="button">Tải theo nhóm cấu kiện</summary>
+      <form>
+        <label><input type="checkbox" checked> Dầm kết cấu</label>
+        <label><input type="checkbox"> Cột kết cấu</label>
+        <label><input type="checkbox"> Móng kết cấu</label>
+        <button type="button" data-action="Tải theo nhóm cấu kiện">Tải danh sách</button>
+      </form>
+    </details>
+    <a class="button help" href="../../VToolsV4/RebarShopDrawing/Help/index.html">Hướng dẫn</a>
+  </section>
+  <details class="settings">
+    <summary>Cài đặt ảnh <span>300 × 300 px · mm · Chữ 14 px · Nét 1 px</span></summary>
+    <div class="fields">
+      <label class="folder">Thư mục PNG<input value="Project Content/Rebar Images/Dự án mẫu"></label>
+      <button type="button" data-action="Duyệt thư mục">Duyệt</button>
+      <label>Rộng (px)<input type="number" min="1" value="300"></label>
+      <label>Cao (px)<input type="number" min="1" value="300"></label>
+      <label>Chữ (px)<input type="number" min="1" value="14"></label>
+      <label>Nét (px)<input type="number" min="1" value="1"></label>
+      <label>Đơn vị<select><option>mm</option><option>cm</option><option>m</option><option>inch</option><option>feet</option></select></label>
+    </div>
+    <div class="fields">
+      <div class="checks"><label><input type="checkbox"> Bỏ qua thép đã gán ảnh</label><label><input type="checkbox"> Ghi đè ảnh cũ</label></div>
+    </div>
+  </details>
+  <div class="workspace" id="workspace">
+    <section class="pane" aria-labelledby="list-heading">
+      <div class="panehead">
+        <h2 id="list-heading">Danh sách thép</h2>
+        <div class="list-actions">
+          <button type="button" id="columns-button" aria-haspopup="dialog" aria-controls="columns-dialog">
+            Cột tham số <span class="column-count" id="column-count">2</span>
+          </button>
+          <button type="button" id="preview-toggle" aria-controls="preview-pane" aria-expanded="true">Ẩn xem trước PNG</button>
+        </div>
+      </div>
+      <div class="filters"><label class="sr-only" for="search">Tìm theo ID hoặc cấu kiện</label><input id="search" type="search" placeholder="Tìm theo ID hoặc cấu kiện"><label class="check"><input id="errors" type="checkbox"> Chỉ xử lý dòng lỗi đang hiện</label></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Bảng thép">
+        <table>
+          <thead><tr id="column-headers"><th scope="col">ID thép</th><th scope="col">Cấu kiện</th><th scope="col">PNG</th><th scope="col">Ảnh trong Revit</th></tr></thead>
+          <tbody id="rows">
+            <tr data-case="14333406" class="selected"><td><button class="id-button" type="button" aria-pressed="true">14333406</button></td><td>Dầm D03</td><td><span class="state">Sẵn sàng</span></td><td>Chưa gán</td></tr>
+            <tr data-case="14550952"><td><button class="id-button" type="button" aria-pressed="false">14550952</button></td><td>Dầm D03</td><td><span class="state">Sẵn sàng</span></td><td>Đã gán</td></tr>
+            <tr data-case="15728611"><td><button class="id-button" type="button" aria-pressed="false">15728611</button></td><td>Dầm D05</td><td><span class="state">Sẵn sàng</span></td><td>Chưa gán</td></tr>
+            <tr data-case="15800004" data-error><td><button class="id-button" type="button" aria-pressed="false">15800004</button></td><td>Dầm D05</td><td><span class="state error">Thiếu PNG</span></td><td>Chưa gán</td></tr>
+            <tr data-case="15800005" data-error><td><button class="id-button" type="button" aria-pressed="false">15800005</button></td><td>Móng M02</td><td><span class="state error">Lỗi hình học</span></td><td>Chưa gán</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="count" class="table-foot" aria-live="polite">Hiện 5/5 dòng</p>
+      <details class="row-detail" id="row-detail">
+        <summary>Chi tiết dòng đã chọn</summary>
+        <p id="host-category">Nhóm cấu kiện · Dầm kết cấu</p>
+        <p id="row-error" hidden></p>
+      </details>
+    </section>
+    <section class="pane preview" id="preview-pane" aria-labelledby="preview-heading">
+      <div class="panehead">
+        <div><h2 id="preview-heading">Xem trước PNG</h2><p id="preview-id" class="muted small">14333406.png · mm</p></div>
+        <div class="tools" aria-label="Thu phóng ảnh">
+          <button type="button" id="smaller" aria-label="Thu nhỏ">−</button>
+          <button type="button" id="fit" aria-label="Vừa khung">Vừa khung</button>
+          <button type="button" id="larger" aria-label="Phóng to">+</button>
+        </div>
+      </div>
+      <figure class="drawing">
+        <img id="drawing" src="../../VToolsV4/RebarShopDrawing/Help/NK-14333406.png" alt="Thép cung tròn. R 18725 đến 19346, C 3776 đến 10408, f 92 đến 738, L 3782 đến 10547 mm. Góc 11,2 đến 32,27 độ.">
+        <figcaption id="caption" aria-live="polite">Khoảng nhỏ nhất–lớn nhất trong bộ thép.</figcaption>
+      </figure>
+      <div class="legend">
+        <h3>Cách đọc kích thước</h3>
+        <dl id="symbols">
+          <div><dt>R</dt><dd>Bán kính</dd></div><div><dt>θ</dt><dd>Góc quét</dd></div>
+          <div><dt>C</dt><dd>Dây cung</dd></div><div><dt>f</dt><dd>Độ vồng</dd></div>
+          <div><dt>L</dt><dd>Chiều dài toàn thanh</dd></div>
+        </dl>
+        <a class="small" href="../../VToolsV4/RebarShopDrawing/Help/index.html#vi">Xem quy ước và ví dụ</a>
+      </div>
+    </section>
+  </div>
+  <footer class="footer">
+    <button type="button" data-action="Mở nhật ký">Mở nhật ký</button>
+    <output id="feedback">Chọn một dòng để xem ảnh và kích thước.</output>
+    <button type="button" id="create-action" data-action="Tạo PNG">Tạo PNG</button>
+    <button type="button" data-action="Tải lại ảnh">Tải lại ảnh</button>
+    <button type="button" id="apply-action" class="primary" data-action="Gán ảnh">Gán ảnh</button>
+  </footer>
+</main>
+<dialog id="columns-dialog" aria-labelledby="columns-heading" aria-describedby="columns-description">
+  <div class="dialog-heading">
+    <h2 id="columns-heading">Cột tham số</h2>
+    <p class="muted" id="columns-description">Mỗi tham số thêm một cột ở cuối bảng thép.</p>
+  </div>
+  <div class="column-chooser">
+    <section class="catalogue" aria-labelledby="catalogue-heading">
+      <h3 id="catalogue-heading">Tham số có sẵn</h3>
+      <label class="sr-only" for="parameter-search">Tìm tham số theo tên</label>
+      <input type="search" id="parameter-search" placeholder="Tìm tham số theo tên" autofocus>
+      <ul class="parameter-options" id="parameter-options"></ul>
+      <p class="muted small" id="no-parameters" hidden>Không tìm thấy tham số khớp.</p>
+    </section>
+    <section class="column-order" aria-labelledby="column-order-heading">
+      <h3 id="column-order-heading">Thứ tự cột ở cuối bảng <span id="draft-count" class="column-count"></span></h3>
+      <p class="muted small">Tham số mới được thêm sau các tham số đã chọn.</p>
+      <ol id="draft-order" aria-live="polite"></ol>
+      <p class="muted small" id="no-draft" hidden>Chưa chọn tham số.</p>
+    </section>
+  </div>
+  <form method="dialog" class="dialog-actions">
+    <button type="submit" value="cancel">Hủy</button>
+    <button type="submit" value="apply" class="primary">Áp dụng</button>
+  </form>
+</dialog>
+<dialog id="demo" aria-labelledby="demo-heading"><h2 id="demo-heading">Thao tác Revit</h2><p>Bản xem trước mô phỏng thao tác này trên dữ liệu mẫu.</p><form method="dialog"><button type="submit">Đóng</button></form></dialog>
+<script>
+  const path = '../../VToolsV4/RebarShopDrawing/Help/';
+  const cases = {
+    14333406: ['Thép cung tròn. R 18725 đến 19346, C 3776 đến 10408, f 92 đến 738, L 3782 đến 10547 mm. Góc 11,2 đến 32,27 độ.', 'Khoảng nhỏ nhất–lớn nhất trong bộ thép.', [['R','Bán kính'],['θ','Góc quét'],['C','Dây cung'],['f','Độ vồng'],['L','Chiều dài toàn thanh']]],
+    14550952: ['Thép không đồng phẳng. Rloc 136171 đến 415228, C 54605 đến 55603 và L 54893 đến 55899 mm.', 'Các kích thước được đo từ hình học mô hình.', [['3D','Hình chiếu thanh'],['Rloc','Khoảng bán kính cục bộ'],['C','Dây cung'],['L','Chiều dài toàn thanh']]],
+    15728611: ['Thanh đại diện với 5 đoạn thẳng liên tiếp. Mỗi đoạn có nhãn 100 đến 580 mm.', 'Mỗi nhãn 100–580 là khoảng chiều dài của một đoạn trong bộ thép.', [['100–580','Chiều dài nhỏ nhất–lớn nhất của đoạn, tính bằng mm']]],
+    15800004: ['', 'Thiếu PNG. Chọn Tạo PNG rồi kiểm tra ảnh trước khi gán.', []],
+    15800005: ['', 'Không đọc được hình học. Xem Mở nhật ký để kiểm tra chi tiết.', []]
+  };
+  const byId = id => document.getElementById(id);
+  const rows = [...document.querySelectorAll('#rows tr')];
+  const drawing = byId('drawing');
+  const parameterNames = ['Số CK', 'iDECO_Number', 'iDECO_TotalLength', 'DPU_ShapeCode', 'Bar Diameter', 'Bar Length', 'Comments', 'Partition'];
+  // Values are illustrative. An empty cell represents a parameter with no value on that row.
+  const parameterValues = {
+    14333406: ['D03', 'M-12', '3.782–10.547', 'M_00', '25 mm', '3.782 mm', '', 'Dầm A'],
+    14550952: ['D03', 'M-14', '54.893–55.899', 'M_00', '32 mm', '54.893 mm', 'Thép cong 3D', 'Dầm A'],
+    15728611: ['D05', 'M-21', '', 'M_00', '16 mm', '', 'Năm đoạn thẳng', 'Dầm B'],
+    15800004: ['D05', 'M-22', '1.200', 'M_00', '20 mm', '1.200 mm', '', 'Dầm B'],
+    15800005: ['M02', 'M-25', '', '', '20 mm', '', '', 'Móng']
+  };
+  const chooser = byId('columns-dialog');
+  let appliedColumns = parameterNames.slice(0, 2);
+  let draftColumns = [];
+  let selected = rows[0], zoom = 84;
+  const setZoom = value => {
+    zoom = Math.min(210, Math.max(68, value));
+    drawing.style.setProperty('--drawing-width', zoom + '%');
+  };
+  function select(row) {
+    selected = row;
+    for (const other of rows) {
+      other.classList.toggle('selected', other === row);
+      other.querySelector('button').setAttribute('aria-pressed', String(other === row));
+    }
+    const id = row?.dataset.case;
+    const [alt, caption, keys] = cases[id] ?? ['', 'Không có dòng khớp bộ lọc.', []];
+    byId('create-action').classList.toggle('primary', Boolean(row && !alt));
+    byId('apply-action').classList.toggle('primary', Boolean(alt));
+    byId('row-detail').hidden = !row;
+    if (row) {
+      const host = row.cells[1].textContent;
+      byId('host-category').textContent = 'Nhóm cấu kiện · ' + (host.startsWith('Móng') ? 'Móng kết cấu' : 'Dầm kết cấu');
+      byId('row-error').hidden = Boolean(alt);
+      byId('row-error').textContent = alt ? '' : caption;
+    }
+    byId('preview-id').textContent = !id ? 'Chưa chọn dòng' : alt ? id + '.png · mm' : 'ID ' + id;
+    drawing.hidden = !alt;
+    if (alt) {
+      drawing.src = path + 'NK-' + id + '.png';
+      drawing.alt = alt;
+    }
+    setZoom(84);
+    byId('caption').textContent = caption;
+    byId('symbols').replaceChildren(...keys.map(([term, description]) => {
+      const wrap = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = term;
+      dd.textContent = description;
+      wrap.append(dt, dd);
+      return wrap;
+    }));
+    for (const key of ['smaller', 'fit', 'larger']) byId(key).disabled = !alt;
+  }
+  function filter() {
+    const query = byId('search').value.trim().toLocaleLowerCase('vi');
+    for (const row of rows) {
+      const text = (row.dataset.case + ' ' + row.cells[1].textContent).toLocaleLowerCase('vi');
+      row.hidden = !text.includes(query) || (byId('errors').checked && !row.hasAttribute('data-error'));
+    }
+    const visible = rows.filter(row => !row.hidden);
+    byId('count').textContent = 'Hiện ' + visible.length + '/' + rows.length + ' dòng';
+    if (!visible.includes(selected)) select(visible[0]);
+  }
+  function setPreviewVisible(visible) {
+    byId('preview-pane').hidden = !visible;
+    byId('workspace').classList.toggle('list-only', !visible);
+    byId('preview-toggle').setAttribute('aria-expanded', String(visible));
+    byId('preview-toggle').textContent = visible ? 'Ẩn xem trước PNG' : 'Hiện xem trước PNG';
+  }
+  function renderColumns() {
+    const header = byId('column-headers');
+    for (const cell of document.querySelectorAll('.parameter')) cell.remove();
+    for (const [position, name] of appliedColumns.entries()) {
+      const key = parameterNames.indexOf(name);
+      const th = document.createElement('th');
+      th.className = 'parameter';
+      th.scope = 'col';
+      th.textContent = name;
+      if (position === 0) th.classList.add('first-parameter');
+      header.append(th);
+      for (const row of rows) {
+        const value = parameterValues[row.dataset.case][key];
+        const td = row.insertCell();
+        td.className = 'parameter';
+        td.textContent = value || '—';
+        if (position === 0) td.classList.add('first-parameter');
+        if (!value) {
+          td.classList.add('empty-value');
+          td.setAttribute('aria-label', 'Chưa có giá trị');
+        }
+      }
+    }
+    byId('column-count').textContent = appliedColumns.length;
+    byId('columns-button').setAttribute('aria-label', 'Cột tham số, ' + appliedColumns.length + ' cột đang hiển thị');
+  }
+  function renderDraftOrder() {
+    byId('draft-order').replaceChildren(...draftColumns.map(name => {
+      const item = document.createElement('li');
+      item.textContent = name;
+      return item;
+    }));
+    byId('draft-count').textContent = draftColumns.length;
+    byId('no-draft').hidden = draftColumns.length > 0;
+  }
+  function filterParameters() {
+    const query = byId('parameter-search').value.trim().toLocaleLowerCase('vi');
+    const options = [...byId('parameter-options').children];
+    for (const option of options) option.hidden = !option.textContent.toLocaleLowerCase('vi').includes(query);
+    byId('no-parameters').hidden = options.some(option => !option.hidden);
+  }
+  function openColumns(initialColumns = appliedColumns) {
+    draftColumns = [...initialColumns];
+    byId('parameter-search').value = '';
+    byId('parameter-options').replaceChildren(...parameterNames.map(name => {
+      const item = document.createElement('li');
+      const label = document.createElement('label');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.value = name;
+      check.checked = draftColumns.includes(name);
+      check.addEventListener('change', () => {
+        if (check.checked) draftColumns.push(name);
+        else draftColumns = draftColumns.filter(column => column !== name);
+        renderDraftOrder();
+      });
+      label.append(check, name);
+      item.append(label);
+      return item;
+    }));
+    renderDraftOrder();
+    filterParameters();
+    chooser.showModal();
+    byId('parameter-search').focus();
+  }
+  for (const row of rows) row.addEventListener('click', () => select(row));
+  byId('preview-toggle').addEventListener('click', () => setPreviewVisible(byId('preview-pane').hidden));
+  byId('columns-button').addEventListener('click', () => openColumns());
+  byId('parameter-search').addEventListener('input', filterParameters);
+  chooser.querySelector('form').addEventListener('submit', event => {
+    if (event.submitter?.value === 'apply') {
+      appliedColumns = [...draftColumns];
+      renderColumns();
+    }
+  });
+  chooser.addEventListener('close', () => byId('columns-button').focus());
+  byId('search').addEventListener('input', filter);
+  byId('errors').addEventListener('change', filter);
+  byId('smaller').addEventListener('click', () => setZoom(zoom - 20));
+  byId('larger').addEventListener('click', () => setZoom(zoom + 20));
+  byId('fit').addEventListener('click', () => setZoom(84));
+  for (const button of document.querySelectorAll('[data-action]')) {
+    button.addEventListener('click', () => {
+      byId('categories').open = false;
+      byId('demo-heading').textContent = button.dataset.action;
+      byId('demo').showModal();
+    });
+  }
+  const demoView = new URLSearchParams(location.search).get('view');
+  if (demoView === 'wide') {
+    appliedColumns = parameterNames.slice(0, 4);
+    setPreviewVisible(false);
+  }
+  renderColumns();
+  if (demoView === 'chooser') openColumns([...appliedColumns, 'DPU_ShapeCode']);
+</script>
+</body>
+</html>

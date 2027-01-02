@@ -6352,6 +6352,897 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        internal static string Rebar_Apply {
+            get {
+                return ResourceManager.GetString("Rebar_Apply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assigned.
+        /// </summary>
+        internal static string Rebar_Assigned {
+            get {
+                return ResourceManager.GetString("Rebar_Assigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto dimension / text type.
+        /// </summary>
+        internal static string Rebar_AutoDimension {
+            get {
+                return ResourceManager.GetString("Rebar_AutoDimension", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto tag / tag type.
+        /// </summary>
+        internal static string Rebar_AutoTag {
+            get {
+                return ResourceManager.GetString("Rebar_AutoTag", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse.
+        /// </summary>
+        internal static string Rebar_Browse {
+            get {
+                return ResourceManager.GetString("Rebar_Browse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Category.
+        /// </summary>
+        internal static string Rebar_Category {
+            get {
+                return ResourceManager.GetString("Rebar_Category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New selections follow the parameters already selected..
+        /// </summary>
+        internal static string Rebar_ColumnsAppendHint {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsAppendHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Available parameters.
+        /// </summary>
+        internal static string Rebar_ColumnsAvailable {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsAvailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        internal static string Rebar_ColumnsCancel {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsCancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each selected parameter adds one column at the end of the rebar list..
+        /// </summary>
+        internal static string Rebar_ColumnsDescription {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load a rebar list to see available parameters..
+        /// </summary>
+        internal static string Rebar_ColumnsLoadRebar {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsLoadRebar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No matching parameters..
+        /// </summary>
+        internal static string Rebar_ColumnsNoMatches {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsNoMatches", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No parameters selected..
+        /// </summary>
+        internal static string Rebar_ColumnsNoneSelected {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsNoneSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Column order at the end of the table.
+        /// </summary>
+        internal static string Rebar_ColumnsOrder {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsOrder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search by parameter name.
+        /// </summary>
+        internal static string Rebar_ColumnsSearch {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameter columns.
+        /// </summary>
+        internal static string Rebar_ColumnsTitle {
+            get {
+                return ResourceManager.GetString("Rebar_ColumnsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The transaction did not commit..
+        /// </summary>
+        internal static string Rebar_CommitFailed {
+            get {
+                return ResourceManager.GetString("Rebar_CommitFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create failed.
+        /// </summary>
+        internal static string Rebar_CreateFailed {
+            get {
+                return ResourceManager.GetString("Rebar_CreateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create Images.
+        /// </summary>
+        internal static string Rebar_CreateImages {
+            get {
+                return ResourceManager.GetString("Rebar_CreateImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dimension offset (text height multiplier).
+        /// </summary>
+        internal static string Rebar_Distance {
+            get {
+                return ResourceManager.GetString("Rebar_Distance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The active document has changed. Load data again..
+        /// </summary>
+        internal static string Rebar_DocumentChanged {
+            get {
+                return ResourceManager.GetString("Rebar_DocumentChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        internal static string Rebar_Error {
+            get {
+                return ResourceManager.GetString("Rebar_Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Process visible errors only.
+        /// </summary>
+        internal static string Rebar_ErrorsOnly {
+            get {
+                return ResourceManager.GetString("Rebar_ErrorsOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG applied.
+        /// </summary>
+        internal static string Rebar_FileApplied {
+            get {
+                return ResourceManager.GetString("Rebar_FileApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG exists.
+        /// </summary>
+        internal static string Rebar_FileExists {
+            get {
+                return ResourceManager.GetString("Rebar_FileExists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG folder.
+        /// </summary>
+        internal static string Rebar_Folder {
+            get {
+                return ResourceManager.GetString("Rebar_Folder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font (px).
+        /// </summary>
+        internal static string Rebar_FontSize {
+            get {
+                return ResourceManager.GetString("Rebar_FontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geometry.
+        /// </summary>
+        internal static string Rebar_GeometryStage {
+            get {
+                return ResourceManager.GetString("Rebar_GeometryStage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group details and notes.
+        /// </summary>
+        internal static string Rebar_Group {
+            get {
+                return ResourceManager.GetString("Rebar_Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Height (px).
+        /// </summary>
+        internal static string Rebar_Height {
+            get {
+                return ResourceManager.GetString("Rebar_Height", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide PNG preview.
+        /// </summary>
+        internal static string Rebar_HidePngPreview {
+            get {
+                return ResourceManager.GetString("Rebar_HidePngPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Host.
+        /// </summary>
+        internal static string Rebar_Host {
+            get {
+                return ResourceManager.GetString("Rebar_Host", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add parameter.
+        /// </summary>
+        internal static string Rebar_ImageAddParameter {
+            get {
+                return ResourceManager.GetString("Rebar_ImageAddParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Actions use the loaded list or the visible errors only when that option is checked..
+        /// </summary>
+        internal static string Rebar_ImageBatchScope {
+            get {
+                return ResourceManager.GetString("Rebar_ImageBatchScope", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a row to preview its image..
+        /// </summary>
+        internal static string Rebar_ImageChooseRow {
+            get {
+                return ResourceManager.GetString("Rebar_ImageChooseRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create PNG.
+        /// </summary>
+        internal static string Rebar_ImageCreate {
+            get {
+                return ResourceManager.GetString("Rebar_ImageCreate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fit.
+        /// </summary>
+        internal static string Rebar_ImageFit {
+            get {
+                return ResourceManager.GetString("Rebar_ImageFit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font.
+        /// </summary>
+        internal static string Rebar_ImageFont {
+            get {
+                return ResourceManager.GetString("Rebar_ImageFont", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar images.
+        /// </summary>
+        internal static string Rebar_ImageHeading {
+            get {
+                return ResourceManager.GetString("Rebar_ImageHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Help.
+        /// </summary>
+        internal static string Rebar_ImageHelp {
+            get {
+                return ResourceManager.GetString("Rebar_ImageHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Rebar Image guide is missing from the add-in folder. Expected file {0}.
+        /// </summary>
+        internal static string Rebar_ImageHelpMissing {
+            get {
+                return ResourceManager.GetString("Rebar_ImageHelpMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image in Revit.
+        /// </summary>
+        internal static string Rebar_ImageInRevit {
+            get {
+                return ResourceManager.GetString("Rebar_ImageInRevit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chord length.
+        /// </summary>
+        internal static string Rebar_ImageLegendChord {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendChord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Full bar length.
+        /// </summary>
+        internal static string Rebar_ImageLegendLength {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to See notation and examples.
+        /// </summary>
+        internal static string Rebar_ImageLegendLink {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Local radius range.
+        /// </summary>
+        internal static string Rebar_ImageLegendLocalRadii {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendLocalRadii", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Radius.
+        /// </summary>
+        internal static string Rebar_ImageLegendRadius {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendRadius", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A range shows the minimum and maximum for that dimension across the bar set..
+        /// </summary>
+        internal static string Rebar_ImageLegendRange {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rise.
+        /// </summary>
+        internal static string Rebar_ImageLegendRise {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendRise", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Arc sweep.
+        /// </summary>
+        internal static string Rebar_ImageLegendSweep {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendSweep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading dimensions.
+        /// </summary>
+        internal static string Rebar_ImageLegendTitle {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLegendTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line.
+        /// </summary>
+        internal static string Rebar_ImageLine {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar list.
+        /// </summary>
+        internal static string Rebar_ImageList {
+            get {
+                return ResourceManager.GetString("Rebar_ImageList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load list.
+        /// </summary>
+        internal static string Rebar_ImageLoadList {
+            get {
+                return ResourceManager.GetString("Rebar_ImageLoadList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No preview available. Check the PNG status or create the file first..
+        /// </summary>
+        internal static string Rebar_ImageNoPreview {
+            get {
+                return ResourceManager.GetString("Rebar_ImageNoPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open PNG.
+        /// </summary>
+        internal static string Rebar_ImageOpenPng {
+            get {
+                return ResourceManager.GetString("Rebar_ImageOpenPng", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG preview.
+        /// </summary>
+        internal static string Rebar_ImagePreview {
+            get {
+                return ResourceManager.GetString("Rebar_ImagePreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Selected row details.
+        /// </summary>
+        internal static string Rebar_ImageRowDetails {
+            get {
+                return ResourceManager.GetString("Rebar_ImageRowDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image settings.
+        /// </summary>
+        internal static string Rebar_ImageSettings {
+            get {
+                return ResourceManager.GetString("Rebar_ImageSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Increase the image size or reduce font size to fit the dimensions..
+        /// </summary>
+        internal static string Rebar_ImageTooSmall {
+            get {
+                return ResourceManager.GetString("Rebar_ImageTooSmall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Visible rows.
+        /// </summary>
+        internal static string Rebar_ImageVisibleRows {
+            get {
+                return ResourceManager.GetString("Rebar_ImageVisibleRows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom in.
+        /// </summary>
+        internal static string Rebar_ImageZoomIn {
+            get {
+                return ResourceManager.GetString("Rebar_ImageZoomIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom out.
+        /// </summary>
+        internal static string Rebar_ImageZoomOut {
+            get {
+                return ResourceManager.GetString("Rebar_ImageZoomOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image parameter is missing or read-only..
+        /// </summary>
+        internal static string Rebar_InvalidImageParameter {
+            get {
+                return ResourceManager.GetString("Rebar_InvalidImageParameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check selected types and numeric settings..
+        /// </summary>
+        internal static string Rebar_InvalidOptions {
+            get {
+                return ResourceManager.GetString("Rebar_InvalidOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a plan, section or detail view..
+        /// </summary>
+        internal static string Rebar_InvalidView {
+            get {
+                return ResourceManager.GetString("Rebar_InvalidView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line style.
+        /// </summary>
+        internal static string Rebar_LineStyle {
+            get {
+                return ResourceManager.GetString("Rebar_LineStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar no longer exists..
+        /// </summary>
+        internal static string Rebar_MissingElement {
+            get {
+                return ResourceManager.GetString("Rebar_MissingElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG file is missing..
+        /// </summary>
+        internal static string Rebar_MissingFile {
+            get {
+                return ResourceManager.GetString("Rebar_MissingFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assigned, source missing.
+        /// </summary>
+        internal static string Rebar_MissingSource {
+            get {
+                return ResourceManager.GetString("Rebar_MissingSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar {0}: cannot determine dimension of segment {1}..
+        /// </summary>
+        internal static string Rebar_NoDimension {
+            get {
+                return ResourceManager.GetString("Rebar_NoDimension", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar {0}: no supported centerline geometry..
+        /// </summary>
+        internal static string Rebar_NoGeometry {
+            get {
+                return ResourceManager.GetString("Rebar_NoGeometry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar {0}: shape is not planar..
+        /// </summary>
+        internal static string Rebar_NoPlane {
+            get {
+                return ResourceManager.GetString("Rebar_NoPlane", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One-click placement.
+        /// </summary>
+        internal static string Rebar_OneClick {
+            get {
+                return ResourceManager.GetString("Rebar_OneClick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overwrite.
+        /// </summary>
+        internal static string Rebar_Overwrite {
+            get {
+                return ResourceManager.GetString("Rebar_Overwrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameters (separated by ;).
+        /// </summary>
+        internal static string Rebar_Parameters {
+            get {
+                return ResourceManager.GetString("Rebar_Parameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameters.
+        /// </summary>
+        internal static string Rebar_ParameterValues {
+            get {
+                return ResourceManager.GetString("Rebar_ParameterValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select rebar (Esc to finish)..
+        /// </summary>
+        internal static string Rebar_Pick {
+            get {
+                return ResourceManager.GetString("Rebar_Pick", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select structural hosts..
+        /// </summary>
+        internal static string Rebar_PickHost {
+            get {
+                return ResourceManager.GetString("Rebar_PickHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick placement point..
+        /// </summary>
+        internal static string Rebar_PickPoint {
+            get {
+                return ResourceManager.GetString("Rebar_PickPoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Place shapes.
+        /// </summary>
+        internal static string Rebar_Place {
+            get {
+                return ResourceManager.GetString("Rebar_Place", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG ready.
+        /// </summary>
+        internal static string Rebar_Ready {
+            get {
+                return ResourceManager.GetString("Rebar_Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        internal static string Rebar_Refresh {
+            get {
+                return ResourceManager.GetString("Rebar_Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload.
+        /// </summary>
+        internal static string Rebar_Reload {
+            get {
+                return ResourceManager.GetString("Rebar_Reload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PNG rendering.
+        /// </summary>
+        internal static string Rebar_RenderStage {
+            get {
+                return ResourceManager.GetString("Rebar_RenderStage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace previous shape in this view.
+        /// </summary>
+        internal static string Rebar_Replace {
+            get {
+                return ResourceManager.GetString("Rebar_Replace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search.
+        /// </summary>
+        internal static string Rebar_Search {
+            get {
+                return ResourceManager.GetString("Rebar_Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load by host category.
+        /// </summary>
+        internal static string Rebar_SelectCategory {
+            get {
+                return ResourceManager.GetString("Rebar_SelectCategory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a folder for PNG images..
+        /// </summary>
+        internal static string Rebar_SelectFolder {
+            get {
+                return ResourceManager.GetString("Rebar_SelectFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select hosts.
+        /// </summary>
+        internal static string Rebar_SelectHost {
+            get {
+                return ResourceManager.GetString("Rebar_SelectHost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select rebar.
+        /// </summary>
+        internal static string Rebar_SelectRebar {
+            get {
+                return ResourceManager.GetString("Rebar_SelectRebar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show PNG preview.
+        /// </summary>
+        internal static string Rebar_ShowPngPreview {
+            get {
+                return ResourceManager.GetString("Rebar_ShowPngPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip assigned images.
+        /// </summary>
+        internal static string Rebar_Skip {
+            get {
+                return ResourceManager.GetString("Rebar_Skip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An older PNG exists after Create failed. Enable Overwrite and retry Create. {0}.
+        /// </summary>
+        internal static string Rebar_StalePng {
+            get {
+                return ResourceManager.GetString("Rebar_StalePng", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        internal static string Rebar_Status {
+            get {
+                return ResourceManager.GetString("Rebar_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Line (px).
+        /// </summary>
+        internal static string Rebar_Thickness {
+            get {
+                return ResourceManager.GetString("Rebar_Thickness", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No image.
+        /// </summary>
+        internal static string Rebar_Unassigned {
+            get {
+                return ResourceManager.GetString("Rebar_Unassigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unit.
+        /// </summary>
+        internal static string Rebar_Unit {
+            get {
+                return ResourceManager.GetString("Rebar_Unit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Width (px).
+        /// </summary>
+        internal static string Rebar_Width {
+            get {
+                return ResourceManager.GetString("Rebar_Width", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Category.
         /// </summary>
         internal static string Report_Category {
@@ -6820,6 +7711,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rebar.
+        /// </summary>
+        internal static string Ribbon_PanelRebar {
+            get {
+                return ResourceManager.GetString("Ribbon_PanelRebar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Selection.
         /// </summary>
         internal static string Ribbon_PanelSelection {
@@ -6888,6 +7788,60 @@ namespace VToolsV4.Resources {
         internal static string Ribbon_PropertySelectionTooltip {
             get {
                 return ResourceManager.GetString("Ribbon_PropertySelectionTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar Image.
+        /// </summary>
+        internal static string Ribbon_RebarImage {
+            get {
+                return ResourceManager.GetString("Ribbon_RebarImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create and assign PNG rebar images..
+        /// </summary>
+        internal static string Ribbon_RebarImageTooltip {
+            get {
+                return ResourceManager.GetString("Ribbon_RebarImageTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar Shape.
+        /// </summary>
+        internal static string Ribbon_RebarShape {
+            get {
+                return ResourceManager.GetString("Ribbon_RebarShape", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shape Options.
+        /// </summary>
+        internal static string Ribbon_RebarShapeOptions {
+            get {
+                return ResourceManager.GetString("Ribbon_RebarShapeOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configure shape placement and one-click mode..
+        /// </summary>
+        internal static string Ribbon_RebarShapeOptionsTooltip {
+            get {
+                return ResourceManager.GetString("Ribbon_RebarShapeOptionsTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create a rebar detail in the active view..
+        /// </summary>
+        internal static string Ribbon_RebarShapeTooltip {
+            get {
+                return ResourceManager.GetString("Ribbon_RebarShapeTooltip", resourceCulture);
             }
         }
         
