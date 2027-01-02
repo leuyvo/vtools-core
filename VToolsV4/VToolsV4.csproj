@@ -55,6 +55,10 @@
           Link="%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest" />
+    <None Update="RebarShopDrawing\Help\*"
+          TargetPath="Help\RebarImage\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Revit API References - conditional based on RevitVersion -->
   <!-- Prefer local Revit installation if available, otherwise use NuGet packages -->
@@ -303,6 +307,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- XAML files as Page (not ApplicationDefinition) -->
+    <Resource Include="VTools_32x32.ico" />
     <!-- Add this to treat App.xaml as a Resource, not ApplicationDefinition -->
     <Page Update="Resources\Styles.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -446,6 +451,9 @@
     <EmbeddedResource Include="Resources\Images\CopyParameter.png" />
     <EmbeddedResource Include="Resources\Images\ShadedOnPlane.png" />
     <EmbeddedResource Include="Resources\Images\GridGet.png" />
+    <EmbeddedResource Include="Resources\Images\RebarShape.png" />
+    <EmbeddedResource Include="Resources\Images\RebarShapeOptions.png" />
+    <EmbeddedResource Include="Resources\Images\RebarImage.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="FormworkManager\Services\FormworkService.cs" />

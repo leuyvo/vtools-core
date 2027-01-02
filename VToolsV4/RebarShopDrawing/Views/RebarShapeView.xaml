@@ -1,0 +1,27 @@
+<Window x:Class="VToolsV4.RebarShopDrawing.Views.RebarShapeView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:VToolsV4.Core"
+ Background="{DynamicResource BackgroundBrush}" Title="{core:Localize Ribbon_RebarShape}" Width="460" SizeToContent="Height" WindowStartupLocation="CenterScreen">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+   <ResourceDictionary Source="/VToolsCore;component/Resources/Styles.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <StackPanel Margin="16" IsEnabled="{Binding Ready}">
+   <TextBlock Style="{StaticResource WindowHeaderText}" Text="{core:Localize Ribbon_RebarShape}"/>
+   <TextBlock Text="{core:Localize Rebar_LineStyle}" Margin="0,8,0,2"/>
+   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Options.Lines}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.LineStyle}"/>
+   <CheckBox Content="{core:Localize Rebar_AutoDimension}" IsChecked="{Binding Settings.AutoDimension}" Margin="0,12,0,2"/>
+   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Options.Texts}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.TextType}" IsEnabled="{Binding Settings.AutoDimension}"/>
+   <TextBlock Text="{core:Localize Rebar_Distance}" Margin="0,8,0,2"/>
+   <TextBox Style="{StaticResource PrimaryTextBox}" Text="{Binding Settings.Distance, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding Settings.AutoDimension}"/>
+   <CheckBox Content="{core:Localize Rebar_AutoTag}" IsChecked="{Binding Settings.AutoTag}" Margin="0,12,0,2"/>
+   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Options.Tags}" DisplayMemberPath="Name" SelectedValuePath="Name" SelectedValue="{Binding Settings.TagType}" IsEnabled="{Binding Settings.AutoTag}"/>
+   <TextBlock Text="{core:Localize Rebar_Unit}" Margin="0,8,0,2"/>
+   <ComboBox Style="{StaticResource OutlinedComboBox}" ItemsSource="{Binding Units}" SelectedItem="{Binding Settings.Unit}"/>
+   <CheckBox Content="{core:Localize Rebar_Group}" IsChecked="{Binding Settings.Group}" Margin="0,12,0,2"/>
+   <CheckBox Content="{core:Localize Rebar_Replace}" IsChecked="{Binding Settings.Replace}" Margin="0,4"/>
+   <CheckBox Content="{core:Localize Rebar_OneClick}" IsChecked="{Binding Settings.OneClick}" Margin="0,4"/>
+   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Rebar_Refresh}" Click="ReloadOptions" Margin="0,8,0,0"/>
+   <Button Style="{StaticResource PrimaryButton}" Content="{core:Localize Rebar_Place}" Click="Place" Margin="0,12,0,0" Padding="12,8"/>
+   <Button Style="{StaticResource SecondaryButton}" Content="{core:Localize Formwork_ReportOpenLog}" Command="{Binding Report.OpenLogFileCommand}" Margin="0,6,0,0"/>
+ </StackPanel>
+</Window>

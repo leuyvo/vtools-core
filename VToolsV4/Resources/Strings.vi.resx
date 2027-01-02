@@ -2952,4 +2952,278 @@ Dấu vết ngăn xếp:
   <data name="Category_StructuralFraming" xml:space="preserve">
     <value>Khung kết cấu</value>
   </data>
+  <data name="Ribbon_PanelRebar" xml:space="preserve">
+    <value>Cốt thép</value>
+  </data>
+  <data name="Ribbon_RebarShape" xml:space="preserve">
+    <value>Hình dạng thép</value>
+  </data>
+  <data name="Ribbon_RebarShapeTooltip" xml:space="preserve">
+    <value>Tạo chi tiết thép trong view hiện tại.</value>
+  </data>
+  <data name="Ribbon_RebarShapeOptions" xml:space="preserve">
+    <value>Tùy chọn Shape</value>
+  </data>
+  <data name="Ribbon_RebarShapeOptionsTooltip" xml:space="preserve">
+    <value>Thiết lập hình dạng và chế độ 1 Click.</value>
+  </data>
+  <data name="Ribbon_RebarImage" xml:space="preserve">
+    <value>Ảnh cốt thép</value>
+  </data>
+  <data name="Ribbon_RebarImageTooltip" xml:space="preserve">
+    <value>Tạo và gán ảnh PNG cốt thép.</value>
+  </data>
+  <data name="Rebar_NoGeometry" xml:space="preserve">
+    <value>Cốt thép {0}: thiếu hình học tim thép được hỗ trợ.</value>
+  </data>
+  <data name="Rebar_NoPlane" xml:space="preserve">
+    <value>Cốt thép {0}: không xác định được mặt phẳng.</value>
+  </data>
+  <data name="Rebar_NoDimension" xml:space="preserve">
+    <value>Cốt thép {0}: không xác định được kích thước đoạn {1}.</value>
+  </data>
+  <data name="Rebar_DocumentChanged" xml:space="preserve">
+    <value>Document đã thay đổi. Hãy tải lại dữ liệu.</value>
+  </data>
+  <data name="Rebar_InvalidView" xml:space="preserve">
+    <value>Chọn view mặt bằng, mặt cắt hoặc chi tiết.</value>
+  </data>
+  <data name="Rebar_InvalidOptions" xml:space="preserve">
+    <value>Kiểm tra các type và giá trị thiết lập.</value>
+  </data>
+  <data name="Rebar_Pick" xml:space="preserve">
+    <value>Chọn cốt thép (Esc để kết thúc).</value>
+  </data>
+  <data name="Rebar_PickPoint" xml:space="preserve">
+    <value>Chọn điểm đặt hình.</value>
+  </data>
+  <data name="Rebar_CommitFailed" xml:space="preserve">
+    <value>Transaction chưa được commit.</value>
+  </data>
+  <data name="Rebar_PickHost" xml:space="preserve">
+    <value>Chọn cấu kiện chứa cốt thép.</value>
+  </data>
+  <data name="Rebar_SelectFolder" xml:space="preserve">
+    <value>Chọn thư mục lưu ảnh PNG.</value>
+  </data>
+  <data name="Rebar_Error" xml:space="preserve">
+    <value>Lỗi</value>
+  </data>
+  <data name="Rebar_MissingElement" xml:space="preserve">
+    <value>Cốt thép không còn tồn tại.</value>
+  </data>
+  <data name="Rebar_ErrorsOnly" xml:space="preserve"><value>Chỉ xử lý dòng lỗi đang hiện</value></data>
+  <data name="Rebar_GeometryStage" xml:space="preserve"><value>Hình học</value></data>
+  <data name="Rebar_RenderStage" xml:space="preserve"><value>Vẽ PNG</value></data>
+  <data name="Rebar_CreateFailed" xml:space="preserve"><value>Tạo ảnh lỗi</value></data>
+  <data name="Rebar_StalePng" xml:space="preserve"><value>Còn PNG cũ sau khi tạo ảnh lỗi. Bật ghi đè và tạo lại. {0}</value></data>
+  <data name="Rebar_MissingFile" xml:space="preserve">
+    <value>Thiếu file PNG.</value>
+  </data>
+  <data name="Rebar_InvalidImageParameter" xml:space="preserve">
+    <value>Parameter Image không tồn tại hoặc chỉ đọc.</value>
+  </data>
+  <data name="Rebar_Assigned" xml:space="preserve">
+    <value>Đã gán</value>
+  </data>
+  <data name="Rebar_MissingSource" xml:space="preserve">
+    <value>Đã gán, thiếu file nguồn</value>
+  </data>
+  <data name="Rebar_Ready" xml:space="preserve">
+    <value>Đã tạo PNG</value>
+  </data>
+  <data name="Rebar_Unassigned" xml:space="preserve">
+    <value>Chưa có ảnh</value>
+  </data>
+  <data name="Rebar_ImageTooSmall" xml:space="preserve">
+    <value>Tăng kích thước ảnh hoặc giảm cỡ chữ để chứa kích thước.</value>
+  </data>
+  <data name="Rebar_LineStyle" xml:space="preserve">
+    <value>Kiểu nét</value>
+  </data>
+  <data name="Rebar_AutoDimension" xml:space="preserve">
+    <value>Tự ghi kích thước / kiểu chữ</value>
+  </data>
+  <data name="Rebar_Distance" xml:space="preserve">
+    <value>Khoảng cách ghi kích thước (theo chiều cao chữ)</value>
+  </data>
+  <data name="Rebar_AutoTag" xml:space="preserve">
+    <value>Tự tạo tag / kiểu tag</value>
+  </data>
+  <data name="Rebar_Unit" xml:space="preserve">
+    <value>Đơn vị</value>
+  </data>
+  <data name="Rebar_Group" xml:space="preserve">
+    <value>Group nét vẽ và ghi chú</value>
+  </data>
+  <data name="Rebar_Replace" xml:space="preserve">
+    <value>Thay thế hình cũ trong view</value>
+  </data>
+  <data name="Rebar_OneClick" xml:space="preserve">
+    <value>Chế độ 1 Click</value>
+  </data>
+  <data name="Rebar_Place" xml:space="preserve">
+    <value>Đặt hình</value>
+  </data>
+  <data name="Rebar_SelectRebar" xml:space="preserve">
+    <value>Chọn thép</value>
+  </data>
+  <data name="Rebar_SelectHost" xml:space="preserve">
+    <value>Chọn cấu kiện</value>
+  </data>
+  <data name="Rebar_SelectCategory" xml:space="preserve">
+    <value>Tải theo nhóm cấu kiện</value>
+  </data>
+  <data name="Rebar_Skip" xml:space="preserve">
+    <value>Bỏ qua ảnh đã gán</value>
+  </data>
+  <data name="Rebar_Overwrite" xml:space="preserve">
+    <value>Ghi đè</value>
+  </data>
+  <data name="Rebar_Parameters" xml:space="preserve">
+    <value>Parameter (phân cách bằng ;)</value>
+  </data>
+  <data name="Rebar_ParameterValues" xml:space="preserve">
+    <value>Parameter</value>
+  </data>
+  <data name="Rebar_Browse" xml:space="preserve">
+    <value>Chọn thư mục</value>
+  </data>
+  <data name="Rebar_Folder" xml:space="preserve">
+    <value>Thư mục PNG</value>
+  </data>
+  <data name="Rebar_Width" xml:space="preserve">
+    <value>Rộng (px)</value>
+  </data>
+  <data name="Rebar_Height" xml:space="preserve">
+    <value>Cao (px)</value>
+  </data>
+  <data name="Rebar_FontSize" xml:space="preserve">
+    <value>Chữ (px)</value>
+  </data>
+  <data name="Rebar_Thickness" xml:space="preserve">
+    <value>Nét (px)</value>
+  </data>
+  <data name="Rebar_Search" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="Rebar_CreateImages" xml:space="preserve">
+    <value>Tạo ảnh</value>
+  </data>
+  <data name="Rebar_Apply" xml:space="preserve">
+    <value>Gán ảnh</value>
+  </data>
+  <data name="Rebar_Reload" xml:space="preserve">
+    <value>Tải lại</value>
+  </data>
+  <data name="Rebar_Host" xml:space="preserve">
+    <value>Cấu kiện</value>
+  </data>
+  <data name="Rebar_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Rebar_Status" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="Rebar_Refresh" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Rebar_FileExists" xml:space="preserve"><value>Có file PNG</value></data>
+  <data name="Rebar_FileApplied" xml:space="preserve"><value>PNG đã gán</value></data>
+  <data name="Rebar_ImageHelp" xml:space="preserve">
+    <value>Hướng dẫn</value>
+  </data>
+  <data name="Rebar_ImageHelpMissing" xml:space="preserve">
+    <value>Không tìm thấy tài liệu Rebar Image trong thư mục add-in. Đường dẫn dự kiến là {0}</value>
+  </data>
+  <data name="Rebar_ImageHeading" xml:space="preserve">
+    <value>Ảnh cốt thép</value>
+  </data>
+  <data name="Rebar_ImageLoadList" xml:space="preserve">
+    <value>Tải danh sách</value>
+  </data>
+  <data name="Rebar_ImageSettings" xml:space="preserve">
+    <value>Cài đặt ảnh</value>
+  </data>
+  <data name="Rebar_ImageAddParameter" xml:space="preserve">
+    <value>Thêm tham số</value>
+  </data>
+  <data name="Rebar_ImageCreate" xml:space="preserve">
+    <value>Tạo PNG</value>
+  </data>
+  <data name="Rebar_ImageBatchScope" xml:space="preserve">
+    <value>Thao tác áp dụng cho danh sách đã tải hoặc chỉ các dòng lỗi đang hiện khi bật bộ lọc lỗi.</value>
+  </data>
+  <data name="Rebar_ImageList" xml:space="preserve">
+    <value>Danh sách thép</value>
+  </data>
+  <data name="Rebar_ImageVisibleRows" xml:space="preserve">
+    <value>Số dòng đang hiện</value>
+  </data>
+  <data name="Rebar_ImageRowDetails" xml:space="preserve">
+    <value>Chi tiết dòng đã chọn</value>
+  </data>
+  <data name="Rebar_ImageInRevit" xml:space="preserve">
+    <value>Ảnh trong Revit</value>
+  </data>
+  <data name="Rebar_ImageZoomOut" xml:space="preserve">
+    <value>Thu nhỏ</value>
+  </data>
+  <data name="Rebar_ImageZoomIn" xml:space="preserve">
+    <value>Phóng to</value>
+  </data>
+  <data name="Rebar_ImageFit" xml:space="preserve">
+    <value>Vừa khung</value>
+  </data>
+  <data name="Rebar_ImagePreview" xml:space="preserve">
+    <value>Xem trước PNG</value>
+  </data>
+  <data name="Rebar_ImageLegendTitle" xml:space="preserve">
+    <value>Cách đọc kích thước</value>
+  </data>
+  <data name="Rebar_ImageLegendRadius" xml:space="preserve">
+    <value>Bán kính</value>
+  </data>
+  <data name="Rebar_ImageLegendSweep" xml:space="preserve">
+    <value>Góc quét</value>
+  </data>
+  <data name="Rebar_ImageLegendChord" xml:space="preserve">
+    <value>Dây cung</value>
+  </data>
+  <data name="Rebar_ImageLegendRise" xml:space="preserve">
+    <value>Độ vồng</value>
+  </data>
+  <data name="Rebar_ImageLegendLength" xml:space="preserve">
+    <value>Chiều dài toàn thanh</value>
+  </data>
+  <data name="Rebar_ImageLegendLocalRadii" xml:space="preserve">
+    <value>Bán kính cục bộ</value>
+  </data>
+  <data name="Rebar_ImageLegendRange" xml:space="preserve">
+    <value>a–b là khoảng nhỏ nhất đến lớn nhất của một kích thước trong bộ.</value>
+  </data>
+  <data name="Rebar_ImageLegendLink" xml:space="preserve">
+    <value>Xem quy ước và ví dụ</value>
+  </data>
+  <data name="Rebar_ImageNoPreview" xml:space="preserve">
+    <value>Chưa có ảnh xem trước. Kiểm tra trạng thái PNG hoặc tạo tệp ảnh trước.</value>
+  </data>
+  <data name="Rebar_ImageChooseRow" xml:space="preserve">
+    <value>Chọn một dòng để xem ảnh.</value>
+  </data>
+  <data name="Rebar_ImageOpenPng" xml:space="preserve">
+    <value>Mở PNG</value>
+  </data>
+  <data name="Rebar_ImageFont" xml:space="preserve"><value>Chữ</value></data>
+  <data name="Rebar_ImageLine" xml:space="preserve"><value>Nét</value></data>
+  <data name="Rebar_ColumnsTitle" xml:space="preserve"><value>Cột tham số</value></data>
+  <data name="Rebar_ColumnsDescription" xml:space="preserve"><value>Mỗi tham số đã chọn thêm một cột ở cuối bảng thép.</value></data>
+  <data name="Rebar_ColumnsAvailable" xml:space="preserve"><value>Tham số có sẵn</value></data>
+  <data name="Rebar_ColumnsSearch" xml:space="preserve"><value>Tìm tham số theo tên</value></data>
+  <data name="Rebar_ColumnsOrder" xml:space="preserve"><value>Thứ tự cột ở cuối bảng</value></data>
+  <data name="Rebar_ColumnsAppendHint" xml:space="preserve"><value>Tham số mới nằm sau các tham số đã chọn.</value></data>
+  <data name="Rebar_ColumnsLoadRebar" xml:space="preserve"><value>Tải danh sách thép để xem các tham số có sẵn.</value></data>
+  <data name="Rebar_ColumnsNoMatches" xml:space="preserve"><value>Không tìm thấy tham số khớp.</value></data>
+  <data name="Rebar_ColumnsNoneSelected" xml:space="preserve"><value>Chưa chọn tham số.</value></data>
+  <data name="Rebar_ColumnsCancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Rebar_HidePngPreview" xml:space="preserve"><value>Ẩn xem trước PNG</value></data>
+  <data name="Rebar_ShowPngPreview" xml:space="preserve"><value>Hiện xem trước PNG</value></data>
 </root>
