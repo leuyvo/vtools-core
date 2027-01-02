@@ -259,6 +259,87 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to File format.
+        /// </summary>
+        internal static string BatchTool_FileFormat {
+            get {
+                return ResourceManager.GetString("BatchTool_FileFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get Selection.
+        /// </summary>
+        internal static string BatchTool_GetSelection {
+            get {
+                return ResourceManager.GetString("BatchTool_GetSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Help.
+        /// </summary>
+        internal static string BatchTool_Help {
+            get {
+                return ResourceManager.GetString("BatchTool_Help", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The guide is missing from the add-in folder. Expected file {0}.
+        /// </summary>
+        internal static string BatchTool_HelpMissing {
+            get {
+                return ResourceManager.GetString("BatchTool_HelpMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not open the guide at {0}. {1}.
+        /// </summary>
+        internal static string BatchTool_HelpOpenFailed {
+            get {
+                return ResourceManager.GetString("BatchTool_HelpOpenFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Run the tool to see its report..
+        /// </summary>
+        internal static string BatchTool_NoReports {
+            get {
+                return ResourceManager.GetString("BatchTool_NoReports", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Revit selection.
+        /// </summary>
+        internal static string BatchTool_RevitSelection {
+            get {
+                return ResourceManager.GetString("BatchTool_RevitSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Settings.
+        /// </summary>
+        internal static string BatchTool_Settings {
+            get {
+                return ResourceManager.GetString("BatchTool_Settings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show in Revit.
+        /// </summary>
+        internal static string BatchTool_ShowInRevit {
+            get {
+                return ResourceManager.GetString("BatchTool_ShowInRevit", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Added {0} beam(s)..
         /// </summary>
         internal static string BeamViewSection_AddedBeams {
@@ -339,6 +420,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Create sections.
+        /// </summary>
+        internal static string BeamViewSection_CreateSections {
+            get {
+                return ResourceManager.GetString("BeamViewSection_CreateSections", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Create vertical section.
         /// </summary>
@@ -448,6 +538,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Insert parameter.
+        /// </summary>
+        internal static string BeamViewSection_InsertParameter {
+            get {
+                return ResourceManager.GetString("BeamViewSection_InsertParameter", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Left (mm).
         /// </summary>
         internal static string BeamViewSection_LeftMm {
@@ -474,6 +573,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate name.
+        /// </summary>
+        internal static string BeamViewSection_NameConflict {
+            get {
+                return ResourceManager.GetString("BeamViewSection_NameConflict", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select beams and configure a direction to preview names before creating views. Revit adds a suffix when a name is already in use..
+        /// </summary>
+        internal static string BeamViewSection_NamePreviewHint {
+            get {
+                return ResourceManager.GetString("BeamViewSection_NamePreviewHint", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to New profile.
         /// </summary>
@@ -619,6 +736,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Preview names.
+        /// </summary>
+        internal static string BeamViewSection_PreviewNames {
+            get {
+                return ResourceManager.GetString("BeamViewSection_PreviewNames", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Profile.
         /// </summary>
         internal static string BeamViewSection_Profile {
@@ -763,6 +889,33 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Activate the compared model in Revit and try again..
+        /// </summary>
+        internal static string CatchChanges_ActivateComparedModel {
+            get {
+                return ResourceManager.GetString("CatchChanges_ActivateComparedModel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Added: .
+        /// </summary>
+        internal static string CatchChanges_AddedCount {
+            get {
+                return ResourceManager.GetString("CatchChanges_AddedCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to After.
+        /// </summary>
+        internal static string CatchChanges_After {
+            get {
+                return ResourceManager.GetString("CatchChanges_After", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Analyzing changed elements....
         /// </summary>
         internal static string CatchChanges_Analyzing {
@@ -789,6 +942,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Before.
+        /// </summary>
+        internal static string CatchChanges_Before {
+            get {
+                return ResourceManager.GetString("CatchChanges_Before", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Captured.
         /// </summary>
@@ -835,6 +997,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Change details.
+        /// </summary>
+        internal static string CatchChanges_ChangeDetails {
+            get {
+                return ResourceManager.GetString("CatchChanges_ChangeDetails", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose baseline file.
+        /// </summary>
+        internal static string CatchChanges_ChooseBaseline {
+            get {
+                return ResourceManager.GetString("CatchChanges_ChooseBaseline", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Collecting model elements....
         /// </summary>
         internal static string CatchChanges_Collecting {
@@ -879,6 +1059,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Baseline: {0} ({1}) · Current model: {2} ({3}).
+        /// </summary>
+        internal static string CatchChanges_ComparedModels {
+            get {
+                return ResourceManager.GetString("CatchChanges_ComparedModels", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Could not compare snapshot..
         /// </summary>
@@ -925,6 +1114,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Current model.
+        /// </summary>
+        internal static string CatchChanges_CurrentModel {
+            get {
+                return ResourceManager.GetString("CatchChanges_CurrentModel", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Deleted.
         /// </summary>
         internal static string CatchChanges_Deleted {
@@ -933,6 +1131,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Deleted: .
+        /// </summary>
+        internal static string CatchChanges_DeletedCount {
+            get {
+                return ResourceManager.GetString("CatchChanges_DeletedCount", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Deleted Elements: {0}..
         /// </summary>
@@ -960,6 +1167,42 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Located element {0} in Revit..
+        /// </summary>
+        internal static string CatchChanges_ElementShown {
+            get {
+                return ResourceManager.GetString("CatchChanges_ElementShown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Element {0} is no longer available. Compare the model again to update the report..
+        /// </summary>
+        internal static string CatchChanges_ElementUnavailable {
+            get {
+                return ResourceManager.GetString("CatchChanges_ElementUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a baseline file and compare to see the changes..
+        /// </summary>
+        internal static string CatchChanges_EmptyReport {
+            get {
+                return ResourceManager.GetString("CatchChanges_EmptyReport", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Exporting the change report….
+        /// </summary>
+        internal static string CatchChanges_ExportingReport {
+            get {
+                return ResourceManager.GetString("CatchChanges_ExportingReport", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Snapshot file is empty or invalid..
         /// </summary>
@@ -1006,6 +1249,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Locate in Revit.
+        /// </summary>
+        internal static string CatchChanges_Locate {
+            get {
+                return ResourceManager.GetString("CatchChanges_Locate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Locate old position.
+        /// </summary>
+        internal static string CatchChanges_LocateOldPosition {
+            get {
+                return ResourceManager.GetString("CatchChanges_LocateOldPosition", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Location.
         /// </summary>
         internal static string CatchChanges_Location {
@@ -1023,6 +1284,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Location: .
+        /// </summary>
+        internal static string CatchChanges_LocationCount {
+            get {
+                return ResourceManager.GetString("CatchChanges_LocationCount", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Log.
         /// </summary>
@@ -1069,6 +1339,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No changes were found in the compared elements..
+        /// </summary>
+        internal static string CatchChanges_NoChanges {
+            get {
+                return ResourceManager.GetString("CatchChanges_NoChanges", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The baseline has no saved position for this element..
+        /// </summary>
+        internal static string CatchChanges_NoSavedPosition {
+            get {
+                return ResourceManager.GetString("CatchChanges_NoSavedPosition", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Old.
         /// </summary>
         internal static string CatchChanges_Old {
@@ -1077,6 +1365,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Showing the old position of element {0}..
+        /// </summary>
+        internal static string CatchChanges_OldPositionShown {
+            get {
+                return ResourceManager.GetString("CatchChanges_OldPositionShown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Open a model view and try locating the old position again..
+        /// </summary>
+        internal static string CatchChanges_OpenModelView {
+            get {
+                return ResourceManager.GetString("CatchChanges_OpenModelView", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Open Catch Changes snapshot.
         /// </summary>
@@ -1104,6 +1410,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Parameters: .
+        /// </summary>
+        internal static string CatchChanges_ParameterCount {
+            get {
+                return ResourceManager.GetString("CatchChanges_ParameterCount", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Property Changed Elements: {0}. .
         /// </summary>
@@ -1176,6 +1491,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Size: .
+        /// </summary>
+        internal static string CatchChanges_SizeCount {
+            get {
+                return ResourceManager.GetString("CatchChanges_SizeCount", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Snapshot.
         /// </summary>
@@ -1563,6 +1887,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Host ID.
+        /// </summary>
+        internal static string Common_HostElementId {
+            get {
+                return ResourceManager.GetString("Common_HostElementId", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Issues.
         /// </summary>
@@ -1978,6 +2311,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Apply selected pair.
+        /// </summary>
+        internal static string CopyParameter_ApplySelectedPair {
+            get {
+                return ResourceManager.GetString("CopyParameter_ApplySelectedPair", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Check All.
         /// </summary>
         internal static string CopyParameter_CheckAll {
@@ -1986,6 +2328,33 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Checking target parameters in Revit….
+        /// </summary>
+        internal static string CopyParameter_CheckingTargets {
+            get {
+                return ResourceManager.GetString("CopyParameter_CheckingTargets", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Check targets.
+        /// </summary>
+        internal static string CopyParameter_CheckTargets {
+            get {
+                return ResourceManager.GetString("CopyParameter_CheckTargets", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Could not check the target parameters..
+        /// </summary>
+        internal static string CopyParameter_CheckTargetsFailed {
+            get {
+                return ResourceManager.GetString("CopyParameter_CheckTargetsFailed", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Cleared elements and parameter pairs..
         /// </summary>
@@ -2004,6 +2373,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        internal static string CopyParameter_Copy {
+            get {
+                return ResourceManager.GetString("CopyParameter_Copy", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Copy failed..
         /// </summary>
@@ -2032,6 +2410,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Element Count.
+        /// </summary>
+        internal static string CopyParameter_ElementCount {
+            get {
+                return ResourceManager.GetString("CopyParameter_ElementCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Failed copies: {0}.
         /// </summary>
         internal static string CopyParameter_FailedCopies {
@@ -2049,6 +2436,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Level.
+        /// </summary>
+        internal static string CopyParameter_Level {
+            get {
+                return ResourceManager.GetString("CopyParameter_Level", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Missing destination: {0}{1}.
         /// </summary>
@@ -2068,6 +2464,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Multiple levels.
+        /// </summary>
+        internal static string CopyParameter_MultipleLevels {
+            get {
+                return ResourceManager.GetString("CopyParameter_MultipleLevels", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to No parameter pairs selected..
         /// </summary>
         internal static string CopyParameter_NoPairs {
@@ -2076,6 +2481,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to No selected pair has writable targets. Review the mappings or select different elements..
+        /// </summary>
+        internal static string CopyParameter_NoWritableTargets {
+            get {
+                return ResourceManager.GetString("CopyParameter_NoWritableTargets", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Added pair: {0} =&gt; {1}..
         /// </summary>
@@ -2103,6 +2517,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Parameter mapping.
+        /// </summary>
+        internal static string CopyParameter_ParameterMapping {
+            get {
+                return ResourceManager.GetString("CopyParameter_ParameterMapping", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Parameter pairs: {0}{1}.
         /// </summary>
@@ -2158,6 +2581,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Scope.
+        /// </summary>
+        internal static string CopyParameter_Scope {
+            get {
+                return ResourceManager.GetString("CopyParameter_Scope", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} elements.
+        /// </summary>
+        internal static string CopyParameter_SelectedElementCount {
+            get {
+                return ResourceManager.GetString("CopyParameter_SelectedElementCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to {0} {1} elements and loaded {2} parameter definitions..
         /// </summary>
         internal static string CopyParameter_SelectionSummary {
@@ -2176,6 +2617,33 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Target parameter.
+        /// </summary>
+        internal static string CopyParameter_TargetParameter {
+            get {
+                return ResourceManager.GetString("CopyParameter_TargetParameter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Review the writable target counts before copying. Revit checks value conversion when copying..
+        /// </summary>
+        internal static string CopyParameter_TargetsChecked {
+            get {
+                return ResourceManager.GetString("CopyParameter_TargetsChecked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Check the targets for the selected pairs before copying..
+        /// </summary>
+        internal static string CopyParameter_TargetsNeedCheck {
+            get {
+                return ResourceManager.GetString("CopyParameter_TargetsNeedCheck", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Copy Parameter.
         /// </summary>
         internal static string CopyParameter_Title {
@@ -2184,6 +2652,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        internal static string CopyParameter_TypeHeading {
+            get {
+                return ResourceManager.GetString("CopyParameter_TypeHeading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Writable targets.
+        /// </summary>
+        internal static string CopyParameter_WritableTargets {
+            get {
+                return ResourceManager.GetString("CopyParameter_WritableTargets", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Could not open log file..
         /// </summary>
@@ -2293,6 +2779,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Source tiles enabled.
+        /// </summary>
+        internal static string CreateTiles_AppliedTiles {
+            get {
+                return ResourceManager.GetString("CreateTiles_AppliedTiles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick positioning tiles or place starter tiles to add sources..
+        /// </summary>
+        internal static string CreateTiles_ChooseSources {
+            get {
+                return ResourceManager.GetString("CreateTiles_ChooseSources", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Cleared Create Tiles data..
         /// </summary>
         internal static string CreateTiles_Cleared {
@@ -2365,6 +2869,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Host.
+        /// </summary>
+        internal static string CreateTiles_Host {
+            get {
+                return ResourceManager.GetString("CreateTiles_Host", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Select positioning tiles to begin..
         /// </summary>
         internal static string CreateTiles_InitialStatus {
@@ -2391,6 +2904,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Joint width (mm).
+        /// </summary>
+        internal static string CreateTiles_JointWidth {
+            get {
+                return ResourceManager.GetString("CreateTiles_JointWidth", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Load Sample.
         /// </summary>
@@ -2437,6 +2959,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pick room or floor.
+        /// </summary>
+        internal static string CreateTiles_PickRoomsAction {
+            get {
+                return ResourceManager.GetString("CreateTiles_PickRoomsAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Please pick rooms or floors..
         /// </summary>
         internal static string CreateTiles_PickRoomsAndFloors {
@@ -2454,6 +2985,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick positioning tiles.
+        /// </summary>
+        internal static string CreateTiles_PickTilesAction {
+            get {
+                return ResourceManager.GetString("CreateTiles_PickTilesAction", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Place.
         /// </summary>
@@ -2508,6 +3048,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Place starter tiles.
+        /// </summary>
+        internal static string CreateTiles_PlaceStarterAction {
+            get {
+                return ResourceManager.GetString("CreateTiles_PlaceStarterAction", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Place Starter Tiles.
         /// </summary>
@@ -2581,6 +3130,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Room.
+        /// </summary>
+        internal static string CreateTiles_Room {
+            get {
+                return ResourceManager.GetString("CreateTiles_Room", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Added {0} room/floor item(s)..
         /// </summary>
         internal static string CreateTiles_RoomsAdded {
@@ -2589,6 +3147,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Tile selected sources.
+        /// </summary>
+        internal static string CreateTiles_RunBatch {
+            get {
+                return ResourceManager.GetString("CreateTiles_RunBatch", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Create Tiles failed..
         /// </summary>
@@ -2680,6 +3247,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Source tiles.
+        /// </summary>
+        internal static string CreateTiles_SourcesTab {
+            get {
+                return ResourceManager.GetString("CreateTiles_SourcesTab", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to 1 Source Tiles.
         /// </summary>
         internal static string CreateTiles_SourceTilesStep {
@@ -2697,6 +3273,42 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Starter tile already in model..
+        /// </summary>
+        internal static string CreateTiles_StarterExists {
+            get {
+                return ResourceManager.GetString("CreateTiles_StarterExists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select rooms or floors to check for starter tiles. Place and add missing tiles to the sources for batch tiling..
+        /// </summary>
+        internal static string CreateTiles_StarterStatusHint {
+            get {
+                return ResourceManager.GetString("CreateTiles_StarterStatusHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Starter tile.
+        /// </summary>
+        internal static string CreateTiles_StarterTile {
+            get {
+                return ResourceManager.GetString("CreateTiles_StarterTile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Starter tile ID.
+        /// </summary>
+        internal static string CreateTiles_StarterTileId {
+            get {
+                return ResourceManager.GetString("CreateTiles_StarterTileId", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to 2 Starter Tiles.
         /// </summary>
@@ -2733,6 +3345,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Tile layout schematic.
+        /// </summary>
+        internal static string CreateTiles_TilingDiagram {
+            get {
+                return ResourceManager.GetString("CreateTiles_TilingDiagram", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Create Tiles.
         /// </summary>
@@ -2815,6 +3436,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Tile surfaces.
+        /// </summary>
+        internal static string CreateTiles_WorkspaceTitle {
+            get {
+                return ResourceManager.GetString("CreateTiles_WorkspaceTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to English.
         /// </summary>
         internal static string English {
@@ -2860,6 +3490,60 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Excavation and backfill volumes.
+        /// </summary>
+        internal static string Excavation_BothVolumes {
+            get {
+                return ResourceManager.GetString("Excavation_BothVolumes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Report by zone.
+        /// </summary>
+        internal static string Excavation_ByZone {
+            get {
+                return ResourceManager.GetString("Excavation_ByZone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Calculate and create.
+        /// </summary>
+        internal static string Excavation_CalculateVolumes {
+            get {
+                return ResourceManager.GetString("Excavation_CalculateVolumes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick terrain.
+        /// </summary>
+        internal static string Excavation_ChooseTerrainAction {
+            get {
+                return ResourceManager.GetString("Excavation_ChooseTerrainAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick terrain and zones to begin. Volumes appear after calculation..
+        /// </summary>
+        internal static string Excavation_ChooseZones {
+            get {
+                return ResourceManager.GetString("Excavation_ChooseZones", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick zones.
+        /// </summary>
+        internal static string Excavation_ChooseZonesAction {
+            get {
+                return ResourceManager.GetString("Excavation_ChooseZonesAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Cleared Excavation data..
         /// </summary>
         internal static string Excavation_Cleared {
@@ -2895,6 +3579,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Cut (m³).
+        /// </summary>
+        internal static string Excavation_CutCubicMeters {
+            get {
+                return ResourceManager.GetString("Excavation_CutCubicMeters", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Can not override color or set volume of excavation..
         /// </summary>
@@ -2950,6 +3643,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fill (m³).
+        /// </summary>
+        internal static string Excavation_FillCubicMeters {
+            get {
+                return ResourceManager.GetString("Excavation_FillCubicMeters", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not override color or set volume of backfill..
         /// </summary>
         internal static string Excavation_FillOverrideFailed {
@@ -2967,6 +3669,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Get selected zones.
+        /// </summary>
+        internal static string Excavation_GetSelectedZones {
+            get {
+                return ResourceManager.GetString("Excavation_GetSelectedZones", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to This excavation volume of zone misses a part..
         /// </summary>
@@ -3139,6 +3850,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Report only.
+        /// </summary>
+        internal static string Excavation_ReportOnly {
+            get {
+                return ResourceManager.GetString("Excavation_ReportOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Excavation failed..
         /// </summary>
         internal static string Excavation_RunFailed {
@@ -3156,6 +3876,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Terrain IDs.
+        /// </summary>
+        internal static string Excavation_TerrainIds {
+            get {
+                return ResourceManager.GetString("Excavation_TerrainIds", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Excavation.
         /// </summary>
@@ -3202,6 +3931,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cut and fill.
+        /// </summary>
+        internal static string Excavation_WorkspaceTitle {
+            get {
+                return ResourceManager.GetString("Excavation_WorkspaceTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zone ID.
+        /// </summary>
+        internal static string Excavation_ZoneId {
+            get {
+                return ResourceManager.GetString("Excavation_ZoneId", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to This zone misses a part..
         /// </summary>
         internal static string Excavation_ZoneIncomplete {
@@ -3211,6 +3958,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to See report.
+        /// </summary>
+        internal static string Excavation_ZoneIssues {
+            get {
+                return ResourceManager.GetString("Excavation_ZoneIssues", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Zone element was not found..
         /// </summary>
         internal static string Excavation_ZoneMissing {
@@ -3219,6 +3975,33 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to No volume created.
+        /// </summary>
+        internal static string Excavation_ZoneNoOutput {
+            get {
+                return ResourceManager.GetString("Excavation_ZoneNoOutput", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Created with issues.
+        /// </summary>
+        internal static string Excavation_ZonePartial {
+            get {
+                return ResourceManager.GetString("Excavation_ZonePartial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pending.
+        /// </summary>
+        internal static string Excavation_ZonePending {
+            get {
+                return ResourceManager.GetString("Excavation_ZonePending", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Zone {0}/{1}.
         /// </summary>
@@ -3283,6 +4066,33 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Parameter columns: .
+        /// </summary>
+        internal static string ExportToExcel_ColumnCount {
+            get {
+                return ResourceManager.GetString("ExportToExcel_ColumnCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Column.
+        /// </summary>
+        internal static string ExportToExcel_ColumnLetter {
+            get {
+                return ResourceManager.GetString("ExportToExcel_ColumnLetter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Column order.
+        /// </summary>
+        internal static string ExportToExcel_ColumnOrder {
+            get {
+                return ResourceManager.GetString("ExportToExcel_ColumnOrder", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Combine schedules into one file.
         /// </summary>
         internal static string ExportToExcel_CombineSchedulesIntoOneFile {
@@ -3337,6 +4147,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Elements selected: .
+        /// </summary>
+        internal static string ExportToExcel_ElementCount {
+            get {
+                return ResourceManager.GetString("ExportToExcel_ElementCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Exported {0} element(s)..
         /// </summary>
         internal static string ExportToExcel_ElementsExported {
@@ -3345,6 +4164,33 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Exported {0} elements. Could not find {1} in the active model..
+        /// </summary>
+        internal static string ExportToExcel_ElementsPartial {
+            get {
+                return ResourceManager.GetString("ExportToExcel_ElementsPartial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Filter parameters by name.
+        /// </summary>
+        internal static string ExportToExcel_FilterParameters {
+            get {
+                return ResourceManager.GetString("ExportToExcel_FilterParameters", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Filter schedules by name.
+        /// </summary>
+        internal static string ExportToExcel_FilterSchedules {
+            get {
+                return ResourceManager.GetString("ExportToExcel_FilterSchedules", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to From Elements.
         /// </summary>
@@ -3580,6 +4426,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Example.
+        /// </summary>
+        internal static string ExportToExcel_SampleValue {
+            get {
+                return ResourceManager.GetString("ExportToExcel_SampleValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schedules selected: .
+        /// </summary>
+        internal static string ExportToExcel_ScheduleCount {
+            get {
+                return ResourceManager.GetString("ExportToExcel_ScheduleCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Schedules.
         /// </summary>
         internal static string ExportToExcel_Schedules {
@@ -3607,6 +4471,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exported {0} schedules. Could not export {1}. See the report for details..
+        /// </summary>
+        internal static string ExportToExcel_SchedulesPartial {
+            get {
+                return ResourceManager.GetString("ExportToExcel_SchedulesPartial", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Selected schedules are exported with visible fields and body rows..
         /// </summary>
         internal static string ExportToExcel_SelectedSchedulesAreExportedWithVisibleFieldsAndBodyRows {
@@ -3633,6 +4506,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Could not export {0} to {1}. {2}.
+        /// </summary>
+        internal static string ExportToExcel_SheetWriteFailed {
+            get {
+                return ResourceManager.GetString("ExportToExcel_SheetWriteFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Output file.
+        /// </summary>
+        internal static string ExportToExcel_TargetPath {
+            get {
+                return ResourceManager.GetString("ExportToExcel_TargetPath", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Export To Excel.
         /// </summary>
@@ -3715,6 +4606,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All selected categories.
+        /// </summary>
+        internal static string Formwork_AllCategories {
+            get {
+                return ResourceManager.GetString("Formwork_AllCategories", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Analysis completed..
         /// </summary>
         internal static string Formwork_AnalysisCompleted {
@@ -3750,6 +4650,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Analysis settings changed. Analyze the selection again before saving..
+        /// </summary>
+        internal static string Formwork_AnalysisRequired {
+            get {
+                return ResourceManager.GetString("Formwork_AnalysisRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Analysis results.
+        /// </summary>
+        internal static string Formwork_AnalysisResults {
+            get {
+                return ResourceManager.GetString("Formwork_AnalysisResults", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Analyzed {0} element(s). Total formwork area: {1:F2} m², Total volume: {2:F2} m³.
         /// </summary>
@@ -3877,6 +4795,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Contact (m²).
+        /// </summary>
+        internal static string Formwork_ContactAreaHeading {
+            get {
+                return ResourceManager.GetString("Formwork_ContactAreaHeading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Use element geometry.
+        /// </summary>
+        internal static string Formwork_DefaultMaterial {
+            get {
+                return ResourceManager.GetString("Formwork_DefaultMaterial", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Analyze selected walls, floors, and structural elements for formwork quantities..
         /// </summary>
         internal static string Formwork_Description {
@@ -3885,6 +4821,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Calculate Formwork.
+        /// </summary>
+        internal static string Formwork_DesignTitle {
+            get {
+                return ResourceManager.GetString("Formwork_DesignTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Selected {0} element(s). Click Analyze to calculate..
         /// </summary>
@@ -3931,6 +4876,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Choose the material used to calculate the original formwork area..
+        /// </summary>
+        internal static string Formwork_MaterialHint {
+            get {
+                return ResourceManager.GetString("Formwork_MaterialHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Material.
         /// </summary>
         internal static string Formwork_MaterialLabel {
@@ -3948,6 +4902,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Element name parameter.
+        /// </summary>
+        internal static string Formwork_NameParameter {
+            get {
+                return ResourceManager.GetString("Formwork_NameParameter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a parameter to use as the element name in the results..
+        /// </summary>
+        internal static string Formwork_NameParameterHint {
+            get {
+                return ResourceManager.GetString("Formwork_NameParameterHint", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to There are no results to apply..
         /// </summary>
@@ -3984,6 +4956,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Original (m²).
+        /// </summary>
+        internal static string Formwork_OriginalAreaHeading {
+            get {
+                return ResourceManager.GetString("Formwork_OriginalAreaHeading", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Parameter.
         /// </summary>
@@ -4029,6 +5010,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Remaining (m²).
+        /// </summary>
+        internal static string Formwork_RemainingAreaHeading {
+            get {
+                return ResourceManager.GetString("Formwork_RemainingAreaHeading", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Open Folder.
         /// </summary>
@@ -4101,6 +5091,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to View Errors.
+        /// </summary>
+        internal static string Formwork_ShowErrors {
+            get {
+                return ResourceManager.GetString("Formwork_ShowErrors", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Can not compute 2 solids..
         /// </summary>
@@ -4217,6 +5216,15 @@ namespace VToolsV4.Resources {
                 return ResourceManager.GetString("Formwork_WindowOpened", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save the area and its related LUV.FM.* shared parameters..
+        /// </summary>
+        internal static string Formwork_WriteDestination {
+            get {
+                return ResourceManager.GetString("Formwork_WriteDestination", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Analyzing element {0}.
@@ -4246,6 +5254,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Above threshold.
+        /// </summary>
+        internal static string GridGet_BeyondThreshold {
+            get {
+                return ResourceManager.GetString("GridGet_BeyondThreshold", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Calculating grid locations..
         /// </summary>
         internal static string GridGet_Calculating {
@@ -4273,6 +5290,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Element.
+        /// </summary>
+        internal static string GridGet_ElementColumn {
+            get {
+                return ResourceManager.GetString("GridGet_ElementColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Element selection.
         /// </summary>
         internal static string GridGet_ElementSelection {
@@ -4281,6 +5307,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick model elements or use the current selection..
+        /// </summary>
+        internal static string GridGet_EmptyElements {
+            get {
+                return ResourceManager.GetString("GridGet_EmptyElements", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to First direction.
         /// </summary>
@@ -4318,6 +5353,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Loaded {0} straight grids across two directions..
+        /// </summary>
+        internal static string GridGet_GridsLoaded {
+            get {
+                return ResourceManager.GetString("GridGet_GridsLoaded", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Add elements to begin..
         /// </summary>
         internal static string GridGet_InitialStatus {
@@ -4335,6 +5379,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Max. distance (mm).
+        /// </summary>
+        internal static string GridGet_MaxDistanceMm {
+            get {
+                return ResourceManager.GetString("GridGet_MaxDistanceMm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Loaded {0} straight grids. Grid Get requires two grid directions..
+        /// </summary>
+        internal static string GridGet_NeedTwoDirections {
+            get {
+                return ResourceManager.GetString("GridGet_NeedTwoDirections", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to No straight grids were found in the active document..
         /// </summary>
@@ -4354,6 +5416,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pick elements.
+        /// </summary>
+        internal static string GridGet_PickElements {
+            get {
+                return ResourceManager.GetString("GridGet_PickElements", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Pick elements for Grid Get..
         /// </summary>
         internal static string GridGet_PickPrompt {
@@ -4362,6 +5433,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh grids.
+        /// </summary>
+        internal static string GridGet_RefreshGrids {
+            get {
+                return ResourceManager.GetString("GridGet_RefreshGrids", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Show the affected element in Revit. If the value could not be written, check that LUV.Grid_Location is writable on the element..
+        /// </summary>
+        internal static string GridGet_ReportRecovery {
+            get {
+                return ResourceManager.GetString("GridGet_ReportRecovery", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Grid Get failed..
         /// </summary>
@@ -4408,6 +5497,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Distances above this threshold are included in the location written to the element..
+        /// </summary>
+        internal static string GridGet_ThresholdHint {
+            get {
+                return ResourceManager.GetString("GridGet_ThresholdHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Distance threshold (mm).
+        /// </summary>
+        internal static string GridGet_ThresholdMm {
+            get {
+                return ResourceManager.GetString("GridGet_ThresholdMm", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Grid Get.
         /// </summary>
         internal static string GridGet_Title {
@@ -4416,6 +5523,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Write location.
+        /// </summary>
+        internal static string GridGet_WriteLocation {
+            get {
+                return ResourceManager.GetString("GridGet_WriteLocation", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Input.
         /// </summary>
@@ -4434,6 +5550,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Switched to English.
+        /// </summary>
+        internal static string LanguageSwitcher_Changed {
+            get {
+                return ResourceManager.GetString("LanguageSwitcher_Changed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The VTools Core ribbon and windows that support language switching use English for this Revit session. Select Language again to switch to Vietnamese..
+        /// </summary>
+        internal static string LanguageSwitcher_SessionScope {
+            get {
+                return ResourceManager.GetString("LanguageSwitcher_SessionScope", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to All Categories.
         /// </summary>
@@ -4470,6 +5604,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick Mass zones and check the linked models to process..
+        /// </summary>
+        internal static string MassByZone_ChooseSources {
+            get {
+                return ResourceManager.GetString("MassByZone_ChooseSources", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Clear Elements.
         /// </summary>
@@ -4524,6 +5667,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Divide.
+        /// </summary>
+        internal static string MassByZone_DivideAction {
+            get {
+                return ResourceManager.GetString("MassByZone_DivideAction", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Running division....
         /// </summary>
@@ -4596,6 +5748,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Link.
+        /// </summary>
+        internal static string MassByZone_LinkColumn {
+            get {
+                return ResourceManager.GetString("MassByZone_LinkColumn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Linked elements.
+        /// </summary>
+        internal static string MassByZone_LinkedSources {
+            get {
+                return ResourceManager.GetString("MassByZone_LinkedSources", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Failed to load links..
         /// </summary>
@@ -4714,6 +5884,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Selected categories.
+        /// </summary>
+        internal static string MassByZone_Selected {
+            get {
+                return ResourceManager.GetString("MassByZone_Selected", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Selected Zones.
         /// </summary>
         internal static string MassByZone_SelectedZones {
@@ -4731,6 +5910,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Element-to-zone assignments appear in the report after division..
+        /// </summary>
+        internal static string MassByZone_SourceRelationship {
+            get {
+                return ResourceManager.GetString("MassByZone_SourceRelationship", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zones and source elements.
+        /// </summary>
+        internal static string MassByZone_SourcesTab {
+            get {
+                return ResourceManager.GetString("MassByZone_SourcesTab", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Created: {0}..
         /// </summary>
@@ -4776,6 +5973,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Divide by zone.
+        /// </summary>
+        internal static string MassByZone_WorkspaceTitle {
+            get {
+                return ResourceManager.GetString("MassByZone_WorkspaceTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mass.
+        /// </summary>
+        internal static string MassByZone_ZoneColumn {
+            get {
+                return ResourceManager.GetString("MassByZone_ZoneColumn", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Processing zone: {0}.
         /// </summary>
@@ -4830,6 +6045,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick structural elements from the linked model..
+        /// </summary>
+        internal static string ModellingFormwork_ChooseSources {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_ChooseSources", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Clear selection.
+        /// </summary>
+        internal static string ModellingFormwork_ClearSelection {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_ClearSelection", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Column split offset.
         /// </summary>
@@ -4921,6 +6154,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bottom panel.
+        /// </summary>
+        internal static string ModellingFormwork_DiagramBottom {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_DiagramBottom", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Side panels.
+        /// </summary>
+        internal static string ModellingFormwork_DiagramSide {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_DiagramSide", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Formwork was created..
         /// </summary>
         internal static string ModellingFormwork_ElementCreated {
@@ -4957,6 +6208,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export report.
+        /// </summary>
+        internal static string ModellingFormwork_ExportReport {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_ExportReport", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Filtering linked elements.
         /// </summary>
         internal static string ModellingFormwork_Filtering {
@@ -4965,6 +6225,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Formwork schematic.
+        /// </summary>
+        internal static string ModellingFormwork_FormworkSchematic {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_FormworkSchematic", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Ignore beam bottom.
         /// </summary>
@@ -5065,6 +6334,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Beam formwork schematic.
+        /// </summary>
+        internal static string ModellingFormwork_PanelDiagram {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_PanelDiagram", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not pick linked elements..
         /// </summary>
         internal static string ModellingFormwork_PickFailed {
@@ -5073,6 +6351,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick from links.
+        /// </summary>
+        internal static string ModellingFormwork_PickFromLink {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_PickFromLink", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Picking linked elements....
         /// </summary>
@@ -5200,6 +6487,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Formwork sources.
+        /// </summary>
+        internal static string ModellingFormwork_SourceTab {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_SourceTab", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not split column formwork; unsplit formwork was used..
         /// </summary>
         internal static string ModellingFormwork_SplitColumnFailed {
@@ -5209,6 +6505,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Column split offset (mm).
+        /// </summary>
+        internal static string ModellingFormwork_SplitOffsetMm {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_SplitOffsetMm", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not split side and bottom formwork; unsplit formwork was used..
         /// </summary>
         internal static string ModellingFormwork_SplitSidesFailed {
@@ -5217,6 +6522,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Split type.
+        /// </summary>
+        internal static string ModellingFormwork_SplitType {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_SplitType", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Can not subtract intersecting element {0}..
         /// </summary>
@@ -5235,6 +6549,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Thickness (mm).
+        /// </summary>
+        internal static string ModellingFormwork_ThicknessMm {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_ThicknessMm", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Modelling Formwork.
         /// </summary>
@@ -5272,6 +6595,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unsplit.
+        /// </summary>
+        internal static string ModellingFormwork_Unsplit {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_Unsplit", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Unsupported linked element was skipped..
         /// </summary>
         internal static string ModellingFormwork_UnsupportedElement {
@@ -5280,6 +6612,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Model formwork.
+        /// </summary>
+        internal static string ModellingFormwork_WorkspaceTitle {
+            get {
+                return ResourceManager.GetString("ModellingFormwork_WorkspaceTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Add to existing Top Offset.
         /// </summary>
@@ -5299,6 +6640,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Apply mode.
+        /// </summary>
+        internal static string OffsetWall_ApplyModeLabel {
+            get {
+                return ResourceManager.GetString("OffsetWall_ApplyModeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Auto disjoin joins.
         /// </summary>
         internal static string OffsetWall_AutoDisjoinJoins {
@@ -5316,6 +6666,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Base offset (mm).
+        /// </summary>
+        internal static string OffsetWall_BaseOffsetMm {
+            get {
+                return ResourceManager.GetString("OffsetWall_BaseOffsetMm", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Base Offset parameter is not writable..
         /// </summary>
@@ -5407,6 +6766,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Current top offset (mm).
+        /// </summary>
+        internal static string OffsetWall_CurrentTopMm {
+            get {
+                return ResourceManager.GetString("OffsetWall_CurrentTopMm", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not cut structural solid from wall: {0}.
         /// </summary>
         internal static string OffsetWall_CutError {
@@ -5457,6 +6825,15 @@ namespace VToolsV4.Resources {
         internal static string OffsetWall_EditWallProfile {
             get {
                 return ResourceManager.GetString("OffsetWall_EditWallProfile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick walls in the model or use the current selection..
+        /// </summary>
+        internal static string OffsetWall_EmptyWalls {
+            get {
+                return ResourceManager.GetString("OffsetWall_EmptyWalls", resourceCulture);
             }
         }
         
@@ -5713,6 +7090,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Structural references.
+        /// </summary>
+        internal static string OffsetWall_References {
+            get {
+                return ResourceManager.GetString("OffsetWall_References", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh links.
+        /// </summary>
+        internal static string OffsetWall_RefreshLinks {
+            get {
+                return ResourceManager.GetString("OffsetWall_RefreshLinks", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not rejoin wall to element {0}: {1}.
         /// </summary>
         internal static string OffsetWall_RejoinFailed {
@@ -5721,6 +7116,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Show the affected wall. For a missing intersection, check the structure sources and apply mode before running again..
+        /// </summary>
+        internal static string OffsetWall_ReportRecovery {
+            get {
+                return ResourceManager.GetString("OffsetWall_ReportRecovery", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Can not restore hosted insert {0}: {1}.
         /// </summary>
@@ -5785,6 +7189,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Selected links.
+        /// </summary>
+        internal static string OffsetWall_SelectedLinks {
+            get {
+                return ResourceManager.GetString("OffsetWall_SelectedLinks", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Selected report.
         /// </summary>
         internal static string OffsetWall_SelectedReport {
@@ -5793,6 +7206,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Selected walls.
+        /// </summary>
+        internal static string OffsetWall_SelectedWalls {
+            get {
+                return ResourceManager.GetString("OffsetWall_SelectedWalls", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Could not set Base Offset parameter..
         /// </summary>
@@ -5920,6 +7342,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Top offset addition (mm).
+        /// </summary>
+        internal static string OffsetWall_TopAdditionMm {
+            get {
+                return ResourceManager.GetString("OffsetWall_TopAdditionMm", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Wall top is attached and cannot be safely offset..
         /// </summary>
         internal static string OffsetWall_TopAttached {
@@ -5982,6 +7413,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Update walls.
+        /// </summary>
+        internal static string OffsetWall_UpdateWalls {
+            get {
+                return ResourceManager.GetString("OffsetWall_UpdateWalls", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Could not validate wall: {0}.
         /// </summary>
@@ -6136,6 +7576,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Select a parameter to load its values..
+        /// </summary>
+        internal static string PropertySelection_ChooseParameter {
+            get {
+                return ResourceManager.GetString("PropertySelection_ChooseParameter", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Cleared property filter selection..
         /// </summary>
         internal static string PropertySelection_Cleared {
@@ -6144,6 +7593,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Clear filters.
+        /// </summary>
+        internal static string PropertySelection_ClearFilters {
+            get {
+                return ResourceManager.GetString("PropertySelection_ClearFilters", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Current Revit selection.
         /// </summary>
@@ -6172,6 +7630,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This parameter has no values in the current source..
+        /// </summary>
+        internal static string PropertySelection_EmptyValues {
+            get {
+                return ResourceManager.GetString("PropertySelection_EmptyValues", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Selected {0} matching elements in Revit using {1} values..
+        /// </summary>
+        internal static string PropertySelection_FilterResult {
+            get {
+                return ResourceManager.GetString("PropertySelection_FilterResult", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Loaded {0} properties from {1} source elements..
         /// </summary>
         internal static string PropertySelection_Loaded {
@@ -6199,6 +7675,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Load values.
+        /// </summary>
+        internal static string PropertySelection_LoadValues {
+            get {
+                return ResourceManager.GetString("PropertySelection_LoadValues", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Logical Operator:.
         /// </summary>
         internal static string PropertySelection_LogicalOperator {
@@ -6207,6 +7692,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Matching elements.
+        /// </summary>
+        internal static string PropertySelection_Matches {
+            get {
+                return ResourceManager.GetString("PropertySelection_Matches", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to No model elements with bindable parameters were found..
         /// </summary>
@@ -6226,6 +7720,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Refresh to load parameters from the current Revit selection or active view..
+        /// </summary>
+        internal static string PropertySelection_NoParameters {
+            get {
+                return ResourceManager.GetString("PropertySelection_NoParameters", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to No values selected..
         /// </summary>
         internal static string PropertySelection_NoValuesSelected {
@@ -6244,6 +7747,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Parameter.
+        /// </summary>
+        internal static string PropertySelection_Parameter {
+            get {
+                return ResourceManager.GetString("PropertySelection_Parameter", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Parameter was not found. Refresh the tool and try again..
         /// </summary>
         internal static string PropertySelection_ParameterNotFound {
@@ -6252,6 +7764,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Parameters.
+        /// </summary>
+        internal static string PropertySelection_Parameters {
+            get {
+                return ResourceManager.GetString("PropertySelection_Parameters", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Could not read model properties..
         /// </summary>
@@ -6288,6 +7809,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Show.
+        /// </summary>
+        internal static string PropertySelection_ShowCountPrefix {
+            get {
+                return ResourceManager.GetString("PropertySelection_ShowCountPrefix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to in Revit.
+        /// </summary>
+        internal static string PropertySelection_ShowCountSuffix {
+            get {
+                return ResourceManager.GetString("PropertySelection_ShowCountSuffix", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Showing {0} selected elements..
         /// </summary>
@@ -6334,6 +7873,33 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Include.
+        /// </summary>
+        internal static string PropertySelection_UseValue {
+            get {
+                return ResourceManager.GetString("PropertySelection_UseValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Count.
+        /// </summary>
+        internal static string PropertySelection_ValueCount {
+            get {
+                return ResourceManager.GetString("PropertySelection_ValueCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Values in scope.
+        /// </summary>
+        internal static string PropertySelection_ValueGroups {
+            get {
+                return ResourceManager.GetString("PropertySelection_ValueGroups", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Could not load values..
         /// </summary>
         internal static string PropertySelection_ValueLoadFailed {
@@ -6343,6 +7909,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Values.
+        /// </summary>
+        internal static string PropertySelection_Values {
+            get {
+                return ResourceManager.GetString("PropertySelection_Values", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Loaded {0} values for {1}..
         /// </summary>
         internal static string PropertySelection_ValuesLoaded {
@@ -6351,6 +7926,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Annotation.
+        /// </summary>
+        internal static string Rebar_Annotation {
+            get {
+                return ResourceManager.GetString("Rebar_Annotation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Annotation types.
+        /// </summary>
+        internal static string Rebar_AnnotationTypes {
+            get {
+                return ResourceManager.GetString("Rebar_AnnotationTypes", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Apply.
         /// </summary>
@@ -6531,6 +8124,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Dimension offset factor.
+        /// </summary>
+        internal static string Rebar_DistanceFactor {
+            get {
+                return ResourceManager.GetString("Rebar_DistanceFactor", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The active document has changed. Load data again..
         /// </summary>
@@ -6946,6 +8548,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Existing shapes in this view are kept..
+        /// </summary>
+        internal static string Rebar_KeepExistingHint {
+            get {
+                return ResourceManager.GetString("Rebar_KeepExistingHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Line style.
         /// </summary>
         internal static string Rebar_LineStyle {
@@ -7018,6 +8629,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to With valid settings, Rebar Shape starts selection directly in the active view..
+        /// </summary>
+        internal static string Rebar_OneClickHint {
+            get {
+                return ResourceManager.GetString("Rebar_OneClickHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Overwrite.
         /// </summary>
         internal static string Rebar_Overwrite {
@@ -7081,6 +8701,42 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bar.
+        /// </summary>
+        internal static string Rebar_PlacementBar {
+            get {
+                return ResourceManager.GetString("Rebar_PlacementBar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rebar placement.
+        /// </summary>
+        internal static string Rebar_PlacementBars {
+            get {
+                return ResourceManager.GetString("Rebar_PlacementBars", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick insertion point.
+        /// </summary>
+        internal static string Rebar_PlacementPoint {
+            get {
+                return ResourceManager.GetString("Rebar_PlacementPoint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Step.
+        /// </summary>
+        internal static string Rebar_PlacementStep {
+            get {
+                return ResourceManager.GetString("Rebar_PlacementStep", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to PNG ready.
         /// </summary>
         internal static string Rebar_Ready {
@@ -7126,6 +8782,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Placing the same bar replaces its previous shape in this view..
+        /// </summary>
+        internal static string Rebar_ReplaceExistingHint {
+            get {
+                return ResourceManager.GetString("Rebar_ReplaceExistingHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Search.
         /// </summary>
         internal static string Rebar_Search {
@@ -7170,6 +8835,42 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Shape illustration.
+        /// </summary>
+        internal static string Rebar_ShapeIllustration {
+            get {
+                return ResourceManager.GetString("Rebar_ShapeIllustration", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select a rebar to draw. Press Esc to finish..
+        /// </summary>
+        internal static string Rebar_ShapePickBar {
+            get {
+                return ResourceManager.GetString("Rebar_ShapePickBar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick the insertion point. Press Esc to finish..
+        /// </summary>
+        internal static string Rebar_ShapePickPoint {
+            get {
+                return ResourceManager.GetString("Rebar_ShapePickPoint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick the insertion point to replace the previous shape for this bar in this view. Press Esc to finish..
+        /// </summary>
+        internal static string Rebar_ShapePickReplacePoint {
+            get {
+                return ResourceManager.GetString("Rebar_ShapePickReplacePoint", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Show PNG preview.
         /// </summary>
@@ -7882,6 +9583,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Active view.
+        /// </summary>
+        internal static string ShadedOnPlane_ActiveView {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ActiveView", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Analyzing linked elements.
         /// </summary>
         internal static string ShadedOnPlane_AnalyzingLinks {
@@ -7918,6 +9628,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pick elements in the model or a linked file to list the shadow sources..
+        /// </summary>
+        internal static string ShadedOnPlane_ChooseSources {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ChooseSources", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Cleared linked elements..
         /// </summary>
         internal static string ShadedOnPlane_ClearedLinks {
@@ -7936,11 +9655,38 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clear model elements.
+        /// </summary>
+        internal static string ShadedOnPlane_ClearHost {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ClearHost", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Clear linked elements.
+        /// </summary>
+        internal static string ShadedOnPlane_ClearLinks {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ClearLinks", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Shaded On Plane was not committed. Revit may have undone the created DirectShape..
         /// </summary>
         internal static string ShadedOnPlane_CommitFailed {
             get {
                 return ResourceManager.GetString("ShadedOnPlane_CommitFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Projection context.
+        /// </summary>
+        internal static string ShadedOnPlane_Context {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_Context", resourceCulture);
             }
         }
         
@@ -8026,6 +9772,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open the model used when this window was opened, or reopen the tool from the current model..
+        /// </summary>
+        internal static string ShadedOnPlane_ModelChanged {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ModelChanged", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Model Elements.
         /// </summary>
         internal static string ShadedOnPlane_ModelElements {
@@ -8107,6 +9862,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pick model elements.
+        /// </summary>
+        internal static string ShadedOnPlane_PickModel {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_PickModel", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Pick elements to calculate shaded area..
         /// </summary>
         internal static string ShadedOnPlane_PickPrompt {
@@ -8115,6 +9879,33 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick from links.
+        /// </summary>
+        internal static string ShadedOnPlane_PickSourceLink {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_PickSourceLink", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick in model.
+        /// </summary>
+        internal static string ShadedOnPlane_PickSourceModel {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_PickSourceModel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Elevation {0:N2} m.
+        /// </summary>
+        internal static string ShadedOnPlane_PlaneElevation {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_PlaneElevation", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to {0}: {1}/{2}. Issues: {3}.
         /// </summary>
@@ -8125,6 +9916,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Project shadows.
+        /// </summary>
+        internal static string ShadedOnPlane_ProjectAction {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ProjectAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Projection plane.
+        /// </summary>
+        internal static string ShadedOnPlane_ProjectionPlane {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ProjectionPlane", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Select elements and run shaded area calculation..
         /// </summary>
         internal static string ShadedOnPlane_Ready {
@@ -8133,6 +9942,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh view.
+        /// </summary>
+        internal static string ShadedOnPlane_RefreshView {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_RefreshView", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Created shaded area on {0}..
         /// </summary>
@@ -8188,6 +10006,33 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Area (m²).
+        /// </summary>
+        internal static string ShadedOnPlane_SourceArea {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_SourceArea", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Individual areas appear after projection and may overlap..
+        /// </summary>
+        internal static string ShadedOnPlane_SourceAreaHint {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_SourceAreaHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Shadow sources.
+        /// </summary>
+        internal static string ShadedOnPlane_SourcesTab {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_SourcesTab", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Could not get {0}..
         /// </summary>
         internal static string ShadedOnPlane_StatusGetItemsFailed {
@@ -8233,6 +10078,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Altitude {0:N1}° · Azimuth {1:N1}°.
+        /// </summary>
+        internal static string ShadedOnPlane_SunAngles {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_SunAngles", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sun position.
+        /// </summary>
+        internal static string ShadedOnPlane_SunPosition {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_SunPosition", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Shaded On Plane.
         /// </summary>
         internal static string ShadedOnPlane_Title {
@@ -8242,6 +10105,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Combined area (m²).
+        /// </summary>
+        internal static string ShadedOnPlane_TotalArea {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_TotalArea", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not transform linked element solid into host coordinates..
         /// </summary>
         internal static string ShadedOnPlane_TransformFailed {
@@ -8250,6 +10122,33 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to The active 3D view or its sun settings changed. Refresh the view before running..
+        /// </summary>
+        internal static string ShadedOnPlane_ViewChanged {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ViewChanged", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · Sun altitude {1:N1}° · Azimuth {2:N1}°.
+        /// </summary>
+        internal static string ShadedOnPlane_ViewSunContext {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ViewSunContext", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · Open a 3D view in Revit and refresh before running..
+        /// </summary>
+        internal static string ShadedOnPlane_ViewWarning {
+            get {
+                return ResourceManager.GetString("ShadedOnPlane_ViewWarning", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Status.
         /// </summary>
@@ -8323,6 +10222,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Decision.
+        /// </summary>
+        internal static string Tool1_Decision {
+            get {
+                return ResourceManager.GetString("Tool1_Decision", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Decision Details:.
         /// </summary>
         internal static string Tool1_DecisionDetails {
@@ -8349,6 +10257,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Effort.
+        /// </summary>
+        internal static string Tool1_Effort {
+            get {
+                return ResourceManager.GetString("Tool1_Effort", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to {0}: priority {1} (score {2}), risk {3} (score {4}), effort {5} → {6}..
         /// </summary>
@@ -8377,6 +10294,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Name | priority=high | risk=low | effort=2.
+        /// </summary>
+        internal static string Tool1_InputSyntax {
+            get {
+                return ResourceManager.GetString("Tool1_InputSyntax", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fill in sample items.
+        /// </summary>
+        internal static string Tool1_LoadSample {
+            get {
+                return ResourceManager.GetString("Tool1_LoadSample", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to {0}: priority, risk, or effort is missing..
         /// </summary>
         internal static string Tool1_MissingFields {
@@ -8403,6 +10338,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Priority.
+        /// </summary>
+        internal static string Tool1_Priority {
+            get {
+                return ResourceManager.GetString("Tool1_Priority", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to high.
         /// </summary>
@@ -8476,6 +10420,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Model: {0} · Revit {1}.
+        /// </summary>
+        internal static string Tool1_RevitInfo {
+            get {
+                return ResourceManager.GetString("Tool1_RevitInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Revit Version: {0} (via Adapter Pattern).
         /// </summary>
         internal static string Tool1_RevitVersionDetail {
@@ -8484,6 +10437,51 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Risk.
+        /// </summary>
+        internal static string Tool1_Risk {
+            get {
+                return ResourceManager.GetString("Tool1_Risk", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Run sample.
+        /// </summary>
+        internal static string Tool1_RunSample {
+            get {
+                return ResourceManager.GetString("Tool1_RunSample", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Score.
+        /// </summary>
+        internal static string Tool1_Score {
+            get {
+                return ResourceManager.GetString("Tool1_Score", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tool 1 · Work item scoring.
+        /// </summary>
+        internal static string Tool1_ScoringTitle {
+            get {
+                return ResourceManager.GetString("Tool1_ScoringTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a sample.
+        /// </summary>
+        internal static string Tool1_SelectTemplate {
+            get {
+                return ResourceManager.GetString("Tool1_SelectTemplate", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Skipped a blank line..
         /// </summary>
@@ -8502,6 +10500,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Load the sample or enter your own work items, then run the tool to review each item&apos;s score and decision..
+        /// </summary>
+        internal static string Tool1_StitchHelp {
+            get {
+                return ResourceManager.GetString("Tool1_StitchHelp", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Evaluated {0} items. Total priority score: {1}. {2}..
         /// </summary>
@@ -8538,6 +10545,24 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Item.
+        /// </summary>
+        internal static string Tool1_WorkItem {
+            get {
+                return ResourceManager.GetString("Tool1_WorkItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to One work item per line.
+        /// </summary>
+        internal static string Tool1_WorkItems {
+            get {
+                return ResourceManager.GetString("Tool1_WorkItems", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Create beam section dimensions.
         /// </summary>
@@ -8926,6 +10951,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add parameter pair.
+        /// </summary>
+        internal static string WallFinishing_ConfigurePairs {
+            get {
+                return ResourceManager.GetString("WallFinishing_ConfigurePairs", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Can not copy parameter value: {0}.
         /// </summary>
         internal static string WallFinishing_CopyError {
@@ -8962,6 +10996,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Create finish walls.
+        /// </summary>
+        internal static string WallFinishing_CreateWalls {
+            get {
+                return ResourceManager.GetString("WallFinishing_CreateWalls", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Creating wall finishing from room boundaries..
         /// </summary>
         internal static string WallFinishing_Creating {
@@ -8980,6 +11023,24 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Custom height (mm).
+        /// </summary>
+        internal static string WallFinishing_CustomHeightMm {
+            get {
+                return ResourceManager.GetString("WallFinishing_CustomHeightMm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pick rooms in the model or use the current selection..
+        /// </summary>
+        internal static string WallFinishing_EmptyRooms {
+            get {
+                return ResourceManager.GetString("WallFinishing_EmptyRooms", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to  Expected {0}..
         /// </summary>
         internal static string WallFinishing_ExpectedWalls {
@@ -8997,6 +11058,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to By host.
+        /// </summary>
+        internal static string WallFinishing_HostHeight {
+            get {
+                return ResourceManager.GetString("WallFinishing_HostHeight", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Add rooms to begin..
         /// </summary>
@@ -9088,6 +11158,15 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No parameter pairs.
+        /// </summary>
+        internal static string WallFinishing_NoParameterPairs {
+            get {
+                return ResourceManager.GetString("WallFinishing_NoParameterPairs", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to No wall finishing segment can be created..
         /// </summary>
         internal static string WallFinishing_NoSegment {
@@ -9142,6 +11221,33 @@ namespace VToolsV4.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show the affected room or wall. Check which walls were already created before rerunning any rooms..
+        /// </summary>
+        internal static string WallFinishing_ReportRecovery {
+            get {
+                return ResourceManager.GetString("WallFinishing_ReportRecovery", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Room boundaries.
+        /// </summary>
+        internal static string WallFinishing_RoomBoundaries {
+            get {
+                return ResourceManager.GetString("WallFinishing_RoomBoundaries", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to By room.
+        /// </summary>
+        internal static string WallFinishing_RoomHeight {
+            get {
+                return ResourceManager.GetString("WallFinishing_RoomHeight", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Issue.
         /// </summary>
         internal static string WallFinishing_RoomIssue {
@@ -9168,6 +11274,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Show the room in Revit and check its enclosing walls and room separators. To refresh the boundary status, clear the list and add the room again..
+        /// </summary>
+        internal static string WallFinishing_RoomRecovery {
+            get {
+                return ResourceManager.GetString("WallFinishing_RoomRecovery", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Wall Finishing By Room failed..
         /// </summary>
@@ -9366,6 +11481,15 @@ namespace VToolsV4.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Pick rooms.
+        /// </summary>
+        internal static string WallFinishingByRoom_PickRooms {
+            get {
+                return ResourceManager.GetString("WallFinishingByRoom_PickRooms", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to  room(s) ready.
         /// </summary>
