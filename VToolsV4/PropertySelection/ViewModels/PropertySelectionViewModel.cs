@@ -352,7 +352,7 @@ namespace VToolsV4.PropertySelection.ViewModels
             try
             {
                 List<PropertySelectionValue> selectedValues = GetLoadedValues()
-                    .Where(x => x.IsEnabled && x.IsSelected && x.ElementCount > 0)
+                    .Where(x => x.IsEnabled && x.IsSelected)
                     .ToList();
 
                 List<long> filteredIds = BuildFilteredElementIds(selectedValues);
